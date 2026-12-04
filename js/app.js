@@ -122,12 +122,16 @@
     var tussen = function (x) { return Math.max(0, Math.min(1, x)); };
     return uur < 12 ? tussen((op + half - uur) / (2 * half)) : tussen((uur - (onder - half)) / (2 * half));
   }
-  /* De maan staat zoals ze vannacht echt staat: 0 = nieuwe maan, 0.5 = volle maan.
-     Gerekend vanaf de nieuwe maan van 6 januari 2000; een maanmaand duurt 29,53 dagen. */
+  /* De maan staat zoals ze vannacht echt staat: 0 = nieuwe maan, 0.5 = volle maan. */
   function maanStand(d) {
     var q = /[?&]maan=([0-9.]+)/.exec(location.search); // om een stand te bekijken: index.html?maan=0.5
     if (q) return parseFloat(q[1]) % 1;
-    var p = ((d.getTime() / 864e5 - 10962.76) / 29.530588853) % 1;
+    // Hoek tussen maan en zon aan de hemel (vereenvoudigde reeksen; klopt op ongeveer een uur)
+    var t = d.getTime() / 864e5 - 10957.5, g = Math.PI / 180, sin = function (x) { return Math.sin(x * g); };
+    var zonM = 357.528 + 0.9856003 * t, zon = 280.46 + 0.9856474 * t + 1.915 * sin(zonM) + 0.02 * sin(2 * zonM);
+    var L = 218.316 + 13.176396 * t, M = 134.963 + 13.064993 * t, F = 93.272 + 13.22935 * t, D = L - (280.46 + 0.9856474 * t);
+    var maan = L + 6.289 * sin(M) - 1.274 * sin(M - 2 * D) + 0.658 * sin(2 * D) + 0.214 * sin(2 * M) - 0.186 * sin(zonM) - 0.114 * sin(2 * F);
+    var p = ((maan - zon) / 360) % 1;
     return p < 0 ? p + 1 : p;
   }
   var maanGetekend = -1;
@@ -158,7 +162,7 @@
     el.nachtLucht.style.opacity = n; el.nachtTuin.style.opacity = n;
     el.zon.style.opacity = S.weer === 'storm' ? 0 : 1 - n; el.maan.style.opacity = S.weer === 'storm' ? 0 : n;
     var stand = tekenMaan();
-    el.hemel.setAttribute('aria-label', S.isNacht ? T.maan[stand] : T.vast.zon);
+    el.hemel.setAttribute('aria-label', T.adem.knop + ' · ' + (S.isNacht ? T.maan[stand] : T.vast.zon));
     el.schemer.style.opacity = 4 * n * (1 - n) * 0.9;
     el.scherm.classList.toggle('nacht', S.isNacht);
     G.nacht(S.isNacht);
@@ -208,7 +212,18 @@
     var d = S.deck % 3, storm = S.weer === 'storm', vast = function (n) { return metWind && S.weer !== 'windstil' ? n : 'none'; };
     S.dek = dekLijst();
     // Wolkjes van ver weg: klein, vaag, met drie puntjes
+    // Ze zoeken een plek waar niets voor hangt, anders raak je ze kwijt achter een grote wolk
+    var bezet = S.dek.filter(function (w) { return !w.verborgen; }).map(function (w) { return [w.left - 6, w.top, w.w + 46, w.h]; });
+    bezet.push([256, 64, 134, 124]); // zon of maan
+    if (S.isNacht) V.sterren.forEach(function (s) { bezet.push([s.left, s.top - 6, 190, 56]); });
+    if (storm || d !== 1) bezet.push([84, 520, 240, 78]);
+    if (P.wolken.length) bezet.push([56, 350, 290, 190]);
+    var plekken = [[150, 78], [4, 222], [286, 318], [8, 96], [282, 204], [6, 330], [270, 420], [10, 440], [150, 250], [286, 470], [140, 400], [20, 500]];
+    var raakt = function (x, y, br, ho) { return bezet.reduce(function (som, r) { var ox = Math.min(x + br + 14, r[0] + r[2]) - Math.max(x, r[0]), oy = Math.min(y + ho, r[1] + r[3]) - Math.max(y, r[1]); return som + (ox > 0 && oy > 0 ? ox * oy : 0); }, 0); };
     [[150, 78, 88, 1, 34], [4, 222, 108, -1, 46], [286, 318, 96, 1, 40]].forEach(function (p, i) {
+      var hoog = Math.max(48, Math.round(p[2] * VORM[V.ver[d][i][0]][1])), beste = null;
+      plekken.forEach(function (q) { var x = Math.min(q[0], 386 - p[2]), r = raakt(x, q[1], p[2], hoog); if (!beste || r < beste[2]) beste = [x, q[1], r]; });
+      p[0] = beste[0]; p[1] = beste[1]; bezet.push([p[0], p[1], p[2] + 14, hoog]);
       var c = V.ver[d][i], o = { id: 'f' + d + i, beeld: VORM[c[0]][0], tekst: c[1], meta: vul(T.wolk.verMeta, { taal: c[2] }) };
       var b = h('button', { class: 'kaal wolk ver' + (S.weg[o.id] ? ' weg' : ''), 'aria-label': T.wolk.verAria, style: 'left:' + p[0] + 'px;width:' + p[2] + 'px;height:' + Math.max(48, Math.round(p[2] * VORM[c[0]][1])) + 'px;animation:' + vast(binnen(i + 2, p[4] + 14, true)), onclick: function () { openWolk(o); } },
         h('img', { class: 'wolkbeeld', src: A + VORM[c[0]][0] + '.png', alt: '', style: 'transform:scaleX(' + p[3] + ')' }),
@@ -229,7 +244,7 @@
         h('span', null, h('img', { src: A + 'weer/blad.png', alt: '', style: 'width:18px' }), app.label));
       ab.dataset.y = 520; wolkEl[app.id] = ab; dek.appendChild(ab);
     }
-    S.dek.forEach(function (w, i) { dek.appendChild(maakWolk(w, vast(binnen(i, 14 + i * 3)))); });
+    S.dek.forEach(function (w, i) { dek.appendChild(maakWolk(w, vast(binnen(i, 22)))); }); // allemaal even snel: zo schuiven ze niet over elkaar
     zetY();
   }
   function vlaag(kost) {
@@ -303,7 +318,7 @@
   function voegEigen(w, nieuw) {
     var n = w.n, o = { id: w.id, eigen: true, beeld: 'wolken/' + ['wolk2', 'wolk1', 'wolk3'][w.n % 3], tekst: w.tekst, meta: w.tuin ? T.wolk.tuinMeta : T.wolk.jouwMeta };
     var breed = [220, 196, 180][n % 3];
-    var b = h('button', { class: 'kaal wolk eigenwolk', title: T.wolk.vanJou, style: 'left:' + (60 + (n % 2) * 50) + 'px;width:' + breed + 'px;height:' + [107, 100, 103][n % 3] + 'px;animation:' + (nieuw ? 'stijg 2.4s ease-out both, ' : '') + 'drijf 18s ease-in-out ' + (nieuw ? 2.4 : 0) + 's infinite alternate', onclick: function () { openWolk(o); } },
+    var b = h('button', { class: 'kaal wolk eigenwolk', title: T.wolk.vanJou, style: 'left:' + (60 + (n % 2) * 50) + 'px;width:' + breed + 'px;height:' + [107, 100, 103][n % 3] + 'px;animation:' + (nieuw ? 'stijg 2.4s ease-out both, ' : '') + 'drijf 22s ease-in-out ' + (nieuw ? 2.4 : 0) + 's infinite alternate', onclick: function () { openWolk(o); } },
       h('img', { class: 'wolkbeeld', src: A + 'wolken/' + ['wolk2', 'wolk1', 'wolk3'][n % 3] + '.png', alt: '' }),
       h('img', { class: 'teken', alt: '' }),
       h('span', { class: 'flard', style: 'top:59%' }, flard(w.tekst, 4)));
@@ -558,7 +573,7 @@
     tekenVast();
     zet(el.onder, [S.open && laagWolk(vers), S.opgegraven && laagOpgegraven(vers)], vers);
     tekenDagboek(vers);
-    zet(el.boven, [S.stap === 'kies' && laagKies(vers), S.stap === 'bewaar' && laagBewaar(vers), S.stap === 'bordje' && laagBordje(vers), S.bewerk && laagBewerk(vers), S.menu && laagMenu(vers), S.pad && laagPad(vers), S.info === 'hulp' && laagHulp(vers), S.info === 'privacy' && laagPrivacy(vers), P.welkom && !S.info && laagWelkom()], vers);
+    zet(el.boven, [S.stap === 'kies' && laagKies(vers), S.stap === 'bewaar' && laagBewaar(vers), S.stap === 'bordje' && laagBordje(vers), S.bewerk && laagBewerk(vers), S.menu && laagMenu(vers), S.adem && laagAdem(vers), S.pad && laagPad(vers), S.info === 'hulp' && laagHulp(vers), S.info === 'privacy' && laagPrivacy(vers), P.welkom && !S.info && laagWelkom()], vers);
   }
   function tekenVast() {
     el.muntTal.textContent = P.munten;
@@ -1019,6 +1034,7 @@
       h('div', { class: 'twee' }, T.weer.keuzes.map(function (w) {
         return h('button', { class: 'weerknop' + (S.weer === w.soort ? ' gekozen' : ''), 'aria-pressed': S.weer === w.soort ? 'true' : 'false', onclick: function () { beginWeer(w.soort); } }, w.naam, h('small', null, w.uitleg));
       })),
+      rij(T.adem.knop, T.adem.hint, '›', beginAdem),
       h('span', { class: 'kopje' }, T.menu.instellingen),
       rij(T.slot.menu, T.slot.menuUitleg, P.pin ? T.slot.ingesteld : T.slot.nietIngesteld, function () { S.pad = 'kies'; S.padVoor = null; S.padIn = ''; S.padMelding = P.pin ? T.slot.nieuw : ''; teken(true); }),
       rij(T.menu.groot, '', P.groot ? T.vast.aan : T.vast.uit, function () { P.groot = !P.groot; bewaar(); teken(); }),
@@ -1037,6 +1053,14 @@
         h('button', { class: 'groteknop licht', onclick: function () { S.opnieuw = false; teken(); } }, T.menu.opnieuwNee))
         : rij(T.menu.opnieuw, T.menu.opnieuwUitleg, '', function () { S.opnieuw = true; teken(); }),
       h('div', { style: 'height:10px;flex-shrink:0' }));
+  }
+  /* Ademmoment: een wolkje ademt, zachte golven gaan mee. Zonder stem of opdrachten; tik om te stoppen. */
+  function beginAdem() { G.fx('tik'); S.menu = false; S.adem = true; teken(true); }
+  function laagAdem(vers) {
+    return h('button', { id: 'adem', class: 'kaal laag' + (vers ? ' nieuw' : ''), 'aria-label': T.adem.stop, onclick: function () { S.adem = false; teken(); } },
+      h('span', { class: 'golven', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'),
+        h('img', { src: A + 'wolken/wolk1.png', alt: '' })),
+      h('span', { class: 'ademtekst' }, T.adem.uitleg));
   }
   function laagHulp(vers) {
     return h('div', { class: 'laag blad' + (vers ? ' nieuw' : ''), 'data-rol': 'hulp', role: 'dialog', 'aria-modal': 'true' },
@@ -1075,7 +1099,7 @@
       el.schemer = h('div', { id: 'schemer', 'aria-hidden': 'true' }),
       el.tint = h('div', { id: 'tint', 'aria-hidden': 'true' }), el.regen = h('div', { id: 'regen', 'aria-hidden': 'true' }),
       el.lucht = h('div', { id: 'lucht' },
-        el.hemel = h('div', { id: 'hemel', class: 'kaal', role: 'img' }, el.zon = h('img', { id: 'zon', src: A + 'weer/zon.png', alt: '' }), el.maan = h('div', { id: 'maan' })),
+        el.hemel = h('button', { id: 'hemel', class: 'kaal', onclick: function () { beginAdem(); } }, el.zon = h('img', { id: 'zon', src: A + 'weer/zon.png', alt: '' }), el.maan = h('div', { id: 'maan' })),
         el.boog = h('button', { id: 'boog', class: 'kaal onzichtbaar', 'aria-label': T.vast.geefZon, onclick: function () { bericht(T.weer.zonDoor); } }, h('img', { src: A + 'weer/boog.png', alt: '' })),
         el.dek = h('div', { id: 'dek' }), el.eigen = h('div', { id: 'eigen' })),
       el.tuin = h('div', { id: 'tuin' }));

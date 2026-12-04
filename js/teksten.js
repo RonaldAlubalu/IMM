@@ -2,6 +2,7 @@
    Vertalen = dit bestand kopiëren en de teksten vervangen.
    {naam} tussen accolades wordt door de app ingevuld. */
 window.TEKST = {
+  adem: { knop: 'Ademmoment', hint: 'Even rustig ademen met een wolkje. Dit kan ook door op de zon of de maan te tikken.', uitleg: 'Adem mee met het wolkje. Tik om te stoppen.', stop: 'Ademmoment stoppen' },
   maan: { nieuw: 'Nieuwe maan', wasSikkel: 'Wassende maansikkel', eerste: 'Eerste kwartier', wassend: 'Wassende maan', vol: 'Volle maan', afnemend: 'Afnemende maan', laatste: 'Laatste kwartier', afSikkel: 'Afnemende maansikkel' },
   vast: {
     muntjes: 'Muntjes',

@@ -494,6 +494,8 @@ Wolkjes worden automatisch vertaald naar de taal van de lezer, zodat gedachten u
 
 ## Besluiten
 
+- Ademmoment (5 december 2026): zit nu al in de demo. Een wolkje ademt met zachte golven; het start via de zon of de maan en via het menu, waar ook de hint staat. Eén regel uitleg vervaagt na een paar tellen; verder zonder tekst of stem.
+- De maan (5 december 2026): staat in haar echte stand van die nacht, en alleen het verlichte deel is te zien. De app zegt niets over het begin van een maand als de ramadan: dat hangt af van waarneming en plaats.
 - Pincode vergeten (4 december 2026): je vraagt een code aan per e-mail en kiest daarmee een nieuwe pincode. De bladzijden blijven bewaard.
 - Muntjes: je verdient ze door zelf een wolkje te delen, en je krijgt er dagelijks een paar gratis. Er geldt een dagelijks maximum. Muntjes zijn niet te koop met echt geld.
 - Verwijzing naar hulp: ja, maar voorzichtig en niet geforceerd. Alleen bij echt ernstige signalen, alleen zichtbaar voor de schrijver, hooguit één zacht zinnetje dat je kunt negeren. Het is geen hulp-app en die indruk wekt de app ook niet.

@@ -192,6 +192,12 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.waitForTimeout(400);
     await foto('8-zon');
 
+    // Ademmoment: via de zon en via het menu
+    await page.locator('#hemel').click({ force: true });
+    ok('ademmoment opent via de zon', await page.locator('#adem').isVisible());
+    await foto('9-ademmoment');
+    await page.locator('#adem').click();
+    ok('ademmoment stopt met een tik', await page.locator('#adem').count() === 0);
     // Nacht: maan, sterren, uiltje
     await page.clock.setFixedTime(new Date('2026-06-15T23:30:00'));
     await page.reload();
