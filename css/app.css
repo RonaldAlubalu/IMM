@@ -27,9 +27,10 @@ input,textarea{user-select:text;-webkit-user-select:text}
 .kaal{position:absolute;border:0;padding:0;background:none}
 
 #hemel{width:112px;height:112px;left:262px}
-#hemel img{position:absolute;transition:opacity 1.6s ease}
+#hemel img,#maan{position:absolute;transition:opacity 1.6s ease}
 #zon{left:4px;top:4px;width:104px}
-#maan{left:16px;top:14px;width:82px;opacity:0}
+#maan{left:0;top:0;width:112px;height:112px;opacity:0}
+#maan svg{display:block;overflow:visible}
 
 .wolk{color:var(--lei-donker);transition:opacity 1.2s ease}
 .wolk.weg{opacity:0!important;pointer-events:none}
@@ -48,7 +49,9 @@ input,textarea{user-select:text;-webkit-user-select:text}
 .ver .wolkbeeld{filter:blur(.6px)}
 .nacht .ver .wolkbeeld,.storm .ver .wolkbeeld{filter:brightness(.8) saturate(.7) blur(.6px)}
 .wolk.tik .wolkbeeld,.wolk.tik .flard,.wolk.tik .puntjes{animation:deining .3s ease-out both}
-.eigenblad{position:absolute;left:44%;top:9px;width:20px;rotate:-18deg;filter:drop-shadow(0 2px 3px rgba(60,90,60,.25))}
+/* Je eigen wolkje: een warm randje licht, zodat je het terugvindt */
+.eigenwolk .wolkbeeld{filter:drop-shadow(0 0 5px rgba(255,205,140,.95)) drop-shadow(0 0 12px rgba(255,214,160,.55))}
+.nacht .eigenwolk .wolkbeeld,.storm .eigenwolk .wolkbeeld{filter:brightness(.82) saturate(.75) drop-shadow(0 0 5px rgba(255,214,150,.9)) drop-shadow(0 0 12px rgba(255,214,160,.5))}
 .wolk.dun{opacity:.3;transition:opacity 38s linear}
 .wolk.dun.weg{transition:opacity 2s ease}
 .puntjes{position:absolute;left:0;right:0;top:46%;text-align:center;font-size:20px;line-height:1;letter-spacing:5px;font-weight:600;color:#7C8A9A}

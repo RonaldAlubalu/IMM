@@ -2,6 +2,7 @@
    Vertalen = dit bestand kopiëren en de teksten vervangen.
    {naam} tussen accolades wordt door de app ingevuld. */
 window.TEKST = {
+  maan: { nieuw: 'Nieuwe maan', wasSikkel: 'Wassende maansikkel', eerste: 'Eerste kwartier', wassend: 'Wassende maan', vol: 'Volle maan', afnemend: 'Afnemende maan', laatste: 'Laatste kwartier', afSikkel: 'Afnemende maansikkel' },
   vast: {
     muntjes: 'Muntjes',
     menu: 'Menu en account',

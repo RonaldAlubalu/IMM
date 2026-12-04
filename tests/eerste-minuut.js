@@ -51,7 +51,7 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.locator('#schrijfveld').fill('Vandaag rook het buiten naar pas gemaaid gras.');
     await foto('3-schrijven');
     await page.getByRole('button', { name: 'Loslaten als wolk' }).click();
-    ok('5 eigen wolkje heeft een blaadje', await page.getByAltText('Van jou').isVisible());
+    ok('5 eigen wolkje heeft een warm randje', await page.locator('.eigenwolk').isVisible());
     ok('5 eigen wolkje drijft mee', await page.locator('.flard', { hasText: 'Vandaag rook het buiten' }).isVisible());
     ok('5 twee muntjes verdiend', await munten() === 12);
     await foto('5-eigen-wolkje');

@@ -122,12 +122,43 @@
     var tussen = function (x) { return Math.max(0, Math.min(1, x)); };
     return uur < 12 ? tussen((op + half - uur) / (2 * half)) : tussen((uur - (onder - half)) / (2 * half));
   }
+  /* De maan staat zoals ze vannacht echt staat: 0 = nieuwe maan, 0.5 = volle maan.
+     Gerekend vanaf de nieuwe maan van 6 januari 2000; een maanmaand duurt 29,53 dagen. */
+  function maanStand(d) {
+    var q = /[?&]maan=([0-9.]+)/.exec(location.search); // om een stand te bekijken: index.html?maan=0.5
+    if (q) return parseFloat(q[1]) % 1;
+    var p = ((d.getTime() / 864e5 - 10962.76) / 29.530588853) % 1;
+    return p < 0 ? p + 1 : p;
+  }
+  var maanGetekend = -1;
+  function tekenMaan() {
+    var p = maanStand(new Date()), naam = ['nieuw', 'wasSikkel', 'eerste', 'wassend', 'vol', 'afnemend', 'laatste', 'afSikkel'][Math.round(p * 8) % 8];
+    if (Math.abs(p - maanGetekend) < 0.002) return naam;
+    maanGetekend = p;
+    var was = p < 0.5, f = was ? p : 1 - p, r = 40, rx = Math.abs(Math.cos(2 * Math.PI * f)) * r;
+    // Verlichte kant: de rechterhelft, plus of min de schaduwgrens (een halve ellips)
+    var pad = 'M0,-' + r + 'A' + r + ',' + r + ' 0 0 1 0,' + r + 'A' + rx.toFixed(2) + ',' + r + ' 0 0 ' + (f < 0.25 ? 0 : 1) + ' 0,-' + r + 'Z';
+    var licht = (1 - Math.cos(2 * Math.PI * p)) / 2;
+    el.maan.innerHTML = '<svg viewBox="-56 -56 112 112" width="112" height="112" aria-hidden="true">' +
+      '<defs><radialGradient id="maanverf" cx="38%" cy="34%" r="80%"><stop offset="0" stop-color="#FFF9E3"/><stop offset=".6" stop-color="#F7E7AE"/><stop offset="1" stop-color="#E9CF86"/></radialGradient>' +
+      '<filter id="maanzacht" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".7"/></filter>' +
+      '<filter id="maangloed" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>' +
+      '<clipPath id="maanvorm"><path d="' + pad + '"/></clipPath></defs>' +
+      '<g transform="rotate(-18)' + (was ? '' : ' scale(-1,1)') + '">' +
+      '<path d="' + pad + '" fill="#FFE9A8" opacity="' + (0.25 + 0.4 * licht).toFixed(2) + '" filter="url(#maangloed)"/>' +
+      '<circle r="' + r + '" fill="#C9D2EA" opacity=".09"/>' +
+      '<g filter="url(#maanzacht)"><path d="' + pad + '" fill="url(#maanverf)"/>' +
+      '<g clip-path="url(#maanvorm)" fill="#D9BE7C" opacity=".28"><ellipse cx="-12" cy="-12" rx="11" ry="9"/><ellipse cx="9" cy="-20" rx="7" ry="5"/><ellipse cx="14" cy="6" rx="10" ry="12"/><ellipse cx="-14" cy="16" rx="8" ry="6"/><ellipse cx="2" cy="24" rx="5" ry="4"/></g></g>' +
+      '</g></svg>';
+    return naam;
+  }
   function zetTijd() {
     var n = nachtWaarde(), was = S.isNacht;
     S.isNacht = n > 0.5;
     el.nachtLucht.style.opacity = n; el.nachtTuin.style.opacity = n;
     el.zon.style.opacity = S.weer === 'storm' ? 0 : 1 - n; el.maan.style.opacity = S.weer === 'storm' ? 0 : n;
-    el.hemel.setAttribute('aria-label', S.isNacht ? T.vast.maan : T.vast.zon);
+    var stand = tekenMaan();
+    el.hemel.setAttribute('aria-label', S.isNacht ? T.maan[stand] : T.vast.zon);
     el.schemer.style.opacity = 4 * n * (1 - n) * 0.9;
     el.scherm.classList.toggle('nacht', S.isNacht);
     G.nacht(S.isNacht);
@@ -272,10 +303,9 @@
   function voegEigen(w, nieuw) {
     var n = w.n, o = { id: w.id, eigen: true, beeld: 'wolken/' + ['wolk2', 'wolk1', 'wolk3'][w.n % 3], tekst: w.tekst, meta: w.tuin ? T.wolk.tuinMeta : T.wolk.jouwMeta };
     var breed = [220, 196, 180][n % 3];
-    var b = h('button', { class: 'kaal wolk', style: 'left:' + (60 + (n % 2) * 50) + 'px;width:' + breed + 'px;height:' + [107, 100, 103][n % 3] + 'px;animation:' + (nieuw ? 'stijg 2.4s ease-out both, ' : '') + 'drijf 18s ease-in-out ' + (nieuw ? 2.4 : 0) + 's infinite alternate', onclick: function () { openWolk(o); } },
+    var b = h('button', { class: 'kaal wolk eigenwolk', title: T.wolk.vanJou, style: 'left:' + (60 + (n % 2) * 50) + 'px;width:' + breed + 'px;height:' + [107, 100, 103][n % 3] + 'px;animation:' + (nieuw ? 'stijg 2.4s ease-out both, ' : '') + 'drijf 18s ease-in-out ' + (nieuw ? 2.4 : 0) + 's infinite alternate', onclick: function () { openWolk(o); } },
       h('img', { class: 'wolkbeeld', src: A + 'wolken/' + ['wolk2', 'wolk1', 'wolk3'][n % 3] + '.png', alt: '' }),
       h('img', { class: 'teken', alt: '' }),
-      h('img', { class: 'eigenblad', src: A + 'weer/blad.png', alt: T.wolk.vanJou }),
       h('span', { class: 'flard', style: 'top:59%' }, flard(w.tekst, 4)));
     if (Date.now() - w.gemaakt > LEVEN - DUN) b.classList.add('dun');
     b.dataset.y = 416 - (n % 3) * 34;
@@ -1045,7 +1075,7 @@
       el.schemer = h('div', { id: 'schemer', 'aria-hidden': 'true' }),
       el.tint = h('div', { id: 'tint', 'aria-hidden': 'true' }), el.regen = h('div', { id: 'regen', 'aria-hidden': 'true' }),
       el.lucht = h('div', { id: 'lucht' },
-        el.hemel = h('div', { id: 'hemel', class: 'kaal', role: 'img' }, el.zon = h('img', { id: 'zon', src: A + 'weer/zon.png', alt: '' }), el.maan = h('img', { id: 'maan', src: A + 'weer/maan.png', alt: '' })),
+        el.hemel = h('div', { id: 'hemel', class: 'kaal', role: 'img' }, el.zon = h('img', { id: 'zon', src: A + 'weer/zon.png', alt: '' }), el.maan = h('div', { id: 'maan' })),
         el.boog = h('button', { id: 'boog', class: 'kaal onzichtbaar', 'aria-label': T.vast.geefZon, onclick: function () { bericht(T.weer.zonDoor); } }, h('img', { src: A + 'weer/boog.png', alt: '' })),
         el.dek = h('div', { id: 'dek' }), el.eigen = h('div', { id: 'eigen' })),
       el.tuin = h('div', { id: 'tuin' }));
