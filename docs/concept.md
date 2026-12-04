@@ -499,6 +499,10 @@ Wolkjes worden automatisch vertaald naar de taal van de lezer, zodat gedachten u
 - Verdienmodel: de basis is gratis. Inkomsten komen uit het gedrukte boek, per bestelling. Eventueel later een familieabonnement voor gedeelde dagboeken en onbeperkte opslag van stemopnames.
 - Volgorde: eerst een demo met het hele landschap en voorbeeldwolkjes, om het beeld te schetsen. Bij de echte bouw eerst het dagboek met levenslijn, "Waar was je toen?" en de tuin; daarna de wolkenlucht.
 - Samenwerking met scholen, musea en heemkundekringen: ja, als dat kan.
+- Besloten op 4 december 2026: "Loslaten als wolk" vanuit de tuin vraagt eerst om bevestiging.
+- Besloten op 4 december 2026: de instelling "De wind komt van" vervalt. Diepte is afstand; dat is genoeg.
+- Besloten op 4 december 2026: zelf afdrukken als pdf is gratis, in lagere resolutie en met het standaard lettertype en de standaard lijstjes. Het gedrukte boek is betaald, in hoge kwaliteit en in de eigen stijl.
+- Besloten op 4 december 2026: bijzondere dagen herhalen standaard niet; 30 dagen om een verwijderd moment terug te halen is akkoord.
 
 ## Demo
 

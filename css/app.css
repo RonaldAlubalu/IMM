@@ -34,7 +34,13 @@ input,textarea{user-select:text;-webkit-user-select:text}
 .wolk{color:var(--lei-donker);transition:opacity 1.2s ease}
 .wolk.weg{opacity:0!important;pointer-events:none}
 .wolkbeeld{position:absolute;left:0;top:0;width:100%;height:100%;transition:filter 1.6s ease}
-.nacht .wolkbeeld{filter:brightness(.8) saturate(.7)}
+.nacht .wolkbeeld,.storm .wolkbeeld{filter:brightness(.8) saturate(.7)}
+#tint,#regen{position:absolute;left:0;top:0;width:390px;height:1688px;pointer-events:none}
+#tint{transition:background 2.2s ease}
+#regen{opacity:0;transition:opacity 2.2s ease;background-image:repeating-linear-gradient(98deg,transparent 0 17px,rgba(255,255,255,.2) 17px 18px);background-size:120px 120px;animation:regen .7s linear infinite}
+#boog{left:45px;width:300px;height:140px;opacity:.8;transition:opacity 2.2s ease}
+#boog img{width:300px}
+.flits{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 .teken{position:absolute;right:6px;top:-10px;width:46px;opacity:0;transition:opacity .8s ease}
 .flard{position:absolute;left:30px;right:28px;text-align:center;font-size:var(--snip);line-height:1.3;font-weight:600}
 .ver{opacity:.62}
@@ -68,6 +74,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
 #munten img{width:28px;height:28px}
 #menuknop{width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center}
 #wind{position:absolute;bottom:170px;width:56px;height:56px;border-radius:28px;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease}
+#stormknop{position:absolute;bottom:170px;width:68px;height:68px;border-radius:34px;background:rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center}
 #wind img{position:absolute;right:-4px;top:-4px;width:22px;height:22px}
 #onder{position:absolute;left:16px;right:16px;bottom:24px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
 #onder>*{pointer-events:auto}
@@ -134,6 +141,13 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 #open.nieuw{animation:dek .6s ease both}
 #open.nieuw .zoom{animation:zoomin .75s cubic-bezier(.2,.75,.25,1) both}
 #open.nieuw>:not(.zoom){animation:verschijn .45s ease .4s both}
+#open.dicht,#open.blaas{animation:dekweg .42s ease both;pointer-events:none}
+#open.dicht .zoom{animation:zoomuit .42s cubic-bezier(.5,0,.8,.4) both}
+#open.blaas .zoom{animation:uit .42s ease-in both}
+#open.dicht>:not(.zoom),#open.blaas>:not(.zoom){animation:verdwijn .2s ease both}
+.weerknop{min-height:64px;padding:8px 14px;border:0;border-radius:18px;background:#fff;text-align:left;font-size:17px;font-weight:700}
+.weerknop.gekozen{background:var(--lei);color:#fff}
+.weerknop small{display:block;font-size:14px;font-weight:600}
 .gedachte{font-family:Lora,Georgia,serif;font-size:var(--gedachte);line-height:1.4;font-weight:500;color:var(--lei-donker);white-space:pre-line;user-select:text;-webkit-user-select:text}
 .meta{font-size:16px;font-weight:700;color:#4A5565}
 .voorlees{align-self:flex-start;height:48px;padding:0 18px 0 12px;border:2px solid var(--lei);border-radius:24px;background:#fff;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700}
@@ -212,6 +226,12 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 @keyframes rijs{from{transform:translateY(240px);opacity:0}to{transform:translateY(0);opacity:1}}
 @keyframes zoomin{0%{transform:translate(var(--dx),var(--dy)) scale(var(--k));opacity:0}35%{opacity:.55}100%{transform:none;opacity:1}}
 @keyframes dek{from{background-color:rgba(235,243,250,0)}to{background-color:rgba(235,243,250,.82)}}
+@keyframes zoomuit{from{transform:none;opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(var(--k));opacity:0}}
+@keyframes dekweg{from{background-color:rgba(235,243,250,.82)}to{background-color:rgba(235,243,250,0)}}
+@keyframes verdwijn{from{opacity:1}to{opacity:0}}
+@keyframes regen{from{background-position:0 0}to{background-position:-18px 120px}}
+@keyframes flits{0%,91%,100%{opacity:0}93%{opacity:.2}95%{opacity:.03}96.5%{opacity:.14}}
+@keyframes zap{0%{opacity:0}12%{opacity:.45}100%{opacity:0}}
 @keyframes verschijn{from{opacity:0}to{opacity:1}}
 @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes vervaag{0%{opacity:0}8%,78%{opacity:1}100%{opacity:0}}

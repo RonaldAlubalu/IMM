@@ -52,13 +52,13 @@ Een rustige app in één getekend landschap: een **lucht** waar anonieme gedacht
 - Diertjes kopen of uitnodigen met muntjes.
 - Andermans tuin bezoeken (vrienden of willekeurige tuin): alleen als concept in het document.
 
-## Open vragen (vraag de eigenaar, niet zelf beslissen)
+## Besloten door de eigenaar (4 december 2026)
 
-- Bevestiging vóór "Loslaten als wolk"?
-- Instelling "De wind komt van" schrappen?
-- Zelf afdrukken als pdf: gratis of betaald?
-- Bijzondere dagen standaard jaarlijks herhalen? (voorstel: uit)
-- Hersteltermijn van 30 dagen voor verwijderde momenten akkoord?
+- **Loslaten als wolk** uit de tuin vraagt eerst om bevestiging: daarna is het echt weg.
+- De instelling **"De wind komt van" is geschrapt**. Afstand zie je aan de diepte: grote wolkjes van dichtbij, kleine vage van ver weg.
+- **Zelf afdrukken als pdf is gratis**, maar eenvoudig: lagere resolutie, standaard lettertype en standaard lijstjes. Het gedrukte boek is betaald, in hoge kwaliteit en in je eigen stijl.
+- **Bijzondere dagen herhalen standaard niet** elk jaar; de gebruiker zet dat per dag zelf aan.
+- **30 dagen** om een verwijderd moment terug te halen is akkoord.
 
 ## De code van de demo
 
@@ -70,7 +70,7 @@ Gewone HTML, CSS en JavaScript, zonder bouwstap: `index.html` openen is genoeg.
 - `css/app.css` – opmaak. Het scherm is 390 punten breed en wordt als geheel geschaald; de hoogte beweegt mee met de telefoon (700 tot 844).
 - `tests/eerste-minuut.js` – loopt de zeven stappen van "De eerste minuut" na op drie schermmaten. Draai dit na elke wijziging en bekijk de schermafbeeldingen.
 
-Nog niet gebouwd (staat wel in het prototype): het weer bij mij (storm, zon, windstil), ademmoment, winkeltje en stickers, delen met anderen, pincode, zijwaarts wandelen door de tuin.
+Nog niet gebouwd (staat wel in het prototype): ademmoment, winkeltje en stickers, delen met anderen, pincode, zijwaarts wandelen door de tuin.
 
 ## Werkwijze
 

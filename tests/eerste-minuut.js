@@ -88,7 +88,31 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.locator('.plant', { hasText: 'Zwaar moment' }).last().click();
     ok('7 opgraven toont de tekst', await tekst('afscheid nam van mijn werk').isVisible());
     await foto('7-opgegraven');
+    await page.getByRole('button', { name: 'Loslaten als wolk' }).click();
+    ok('7 loslaten vraagt eerst om bevestiging', await tekst('Weet je het zeker?').isVisible());
+    await page.getByRole('button', { name: 'Nee, bewaren' }).click();
     await page.getByRole('button', { name: 'Terugleggen' }).click();
+
+    // Vegen met een vinger (of slepen met de muis): omlaag naar de lucht, omhoog naar de tuin
+    const veeg = async (x1, y1, x2, y2) => {
+      if (naam === 'computer') { await page.mouse.move(x1, y1); await page.mouse.down(); await page.mouse.move(x2, y2, { steps: 6 }); await page.mouse.up(); return; }
+      const cdp = await ctx.newCDPSession(page), punt = (x, y) => [{ x, y, id: 1 }];
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: punt(x1, y1) });
+      for (let i = 1; i <= 6; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: punt(x1 + (x2 - x1) * i / 6, y1 + (y2 - y1) * i / 6) });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    };
+    const mx = viewport.width / 2, my = viewport.height / 2;
+    const wissel = () => page.locator('#onder .balkknop').last().textContent();
+    await veeg(mx, my - 150, mx, my + 150);
+    ok('vegen omlaag brengt je naar de lucht', (await wissel()).trim() === 'Tuin');
+    await veeg(mx, my + 150, mx, my - 150);
+    ok('vegen omhoog brengt je naar de tuin', (await wissel()).trim() === 'Lucht');
+
+    // Vasthouden op de deelknop opent het schrijfvel om in te spreken
+    const d = await page.locator('#deel').boundingBox();
+    await page.mouse.move(d.x + d.width / 2, d.y + d.height / 2); await page.mouse.down(); await page.clock.runFor(700); await page.mouse.up();
+    ok('vasthouden opent het schrijfvel', await page.locator('#schrijfveld').isVisible());
+    await page.getByRole('button', { name: 'Annuleren' }).click();
 
     // Bewaren in het dagboek, en alles blijft na herladen
     await page.locator('#deel').click();
@@ -98,15 +122,43 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.locator('#mleeftijd').fill('6 jaar');
     await page.locator('#mjaar').fill('1971');
     await page.locator('#mtitel').fill('De rode fiets');
+    await page.locator('input[type=file]').setInputFiles(path.join(__dirname, '..', 'assets', 'achtergronden', 'tuin-dag.jpg'));
+    await page.locator('.fotorij img').waitFor();
+    await page.locator('#mbij').fill('De tuin van vroeger');
     await foto('8-bewaren');
     await page.getByRole('button', { name: 'Opslaan in het dagboek' }).click();
     ok('dagboek opent op de nieuwe bladzijde', await tekst('De rode fiets').isVisible() && await tekst('rond 1977').isVisible());
+    ok('de foto staat op de bladzijde', await page.locator('.bladzijde .foto').isVisible());
+    if (naam !== 'computer') {
+      const b = await page.locator('.leesvlak').boundingBox();
+      await veeg(b.x + b.width - 40, b.y + 60, b.x + 40, b.y + 60);
+      ok('vegen in het dagboek slaat de bladzijde om', await tekst('3 van 4').isVisible());
+    }
     await foto('8-nieuwe-bladzijde');
     await page.reload();
     ok('na herladen geen welkom meer', await page.getByRole('button', { name: 'Ik begrijp het' }).count() === 0);
     await page.getByRole('button', { name: 'Dagboek', exact: true }).click();
     ok('na herladen staat het moment er nog', await tekst('1 van 4').isVisible());
     await page.getByRole('button', { name: 'Sluiten' }).click();
+
+    // Het weer bij mij: storm
+    await page.getByRole('button', { name: 'Menu en account' }).click();
+    await page.locator('.weerknop', { hasText: 'Storm' }).click();
+    ok('storm: bericht en drie regen- en donderwolkjes', await tekst('Het stormt bij jou').isVisible() && await page.locator('#dek .wolk .flard').count() === 3);
+    await page.waitForTimeout(400);
+    await foto('8-storm');
+    await page.locator('#deel').click();
+    await page.locator('#schrijfveld').fill('Ik ben het zo zat.');
+    await page.getByRole('button', { name: 'Laat het wegflitsen' }).click();
+    ok('storm: wegflitsen, niet gedeeld en niet bewaard', await tekst('Weg. Niet gedeeld, niet bewaard.').isVisible());
+    await page.locator('#stormknop').click();
+    await page.waitForTimeout(300);
+    if (await page.locator('#stormknop').isVisible()) await page.locator('#stormknop').click();
+    ok('storm weggeblazen', await tekst('Je blies de storm weg').isVisible() && !(await page.locator('#stormknop').isVisible()));
+    await page.getByRole('button', { name: 'Menu en account' }).click();
+    await page.locator('.weerknop', { hasText: 'Zon' }).click();
+    await page.waitForTimeout(400);
+    await foto('8-zon');
 
     // Nacht: maan, sterren, uiltje
     await page.clock.setFixedTime(new Date('2026-06-15T23:30:00'));

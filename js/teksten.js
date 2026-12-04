@@ -10,6 +10,8 @@ window.TEKST = {
     tuin: 'Tuin',
     lucht: 'Lucht',
     wind: 'Nieuwe wolken voor 1 muntje',
+    blaasStorm: 'Blaas de storm weg',
+    geefZon: 'Geef wat zon door aan iemand bij wie het stormt',
     tip: 'Tik om te typen · houd vast om te spreken',
     zon: 'De zon',
     maan: 'De maan',
@@ -76,7 +78,29 @@ window.TEKST = {
     naarDagboek: 'Bewaren in het dagboek',
     naarWolk: 'Loslaten als wolk',
     ookBewaren: 'Bewaar de gedachte ook in mijn dagboek',
-    naarTuin: 'Geef het een plekje in de tuin'
+    naarTuin: 'Geef het een plekje in de tuin',
+    wegflitsen: 'Laat het wegflitsen',
+    wegflitsenUitleg: 'Niet gedeeld, niet bewaard'
+  },
+  weer: {
+    kop: 'Het weer bij mij vandaag',
+    keuzes: [
+      { soort: 'gewoon', naam: 'Gewoon', uitleg: 'Een dag als alle andere' },
+      { soort: 'storm', naam: 'Storm', uitleg: 'Het mag even razen' },
+      { soort: 'zon', naam: 'Zon', uitleg: 'Een stralende dag' },
+      { soort: 'windstil', naam: 'Windstil', uitleg: 'Even niets' }
+    ],
+    stormStart: 'Het stormt bij jou. Alles mag er zijn.',
+    kreegZon: 'Iemand stuurde je wat zon',
+    trektVoorbij: 'De storm trekt voorbij',
+    weggeblazen: 'Je blies de storm weg',
+    blaasZacht: 'Blaas zacht in de microfoon…',
+    nogEens: 'Tik nog eens om de storm weg te blazen',
+    zonStart: 'Vandaag schijnt de zon bij jou',
+    zonDoor: 'Je zon is doorgegeven aan iemand bij wie het stormt',
+    windstilStart: 'Windstil. Ook dat mag er zijn.',
+    klaartOp: 'De lucht klaart op',
+    weg: 'Weg. Niet gedeeld, niet bewaard.'
   },
   bewaar: {
     titel: 'Wanneer was dit?',
@@ -118,7 +142,10 @@ window.TEKST = {
     alleenJij: 'Alleen jij kunt dit lezen.',
     terugleggen: 'Terugleggen',
     loslaten: 'Loslaten als wolk',
-    loslatenUitleg: 'Anoniem, en het lost vanzelf op. Daarna is het echt weg.',
+    loslatenUitleg: 'Anoniem, en het lost vanzelf op',
+    loslatenZeker: 'Weet je het zeker? Als wolk lost het vanzelf op, en daarna is het echt weg. Het plantje verdwijnt uit je tuin.',
+    loslatenJa: 'Ja, loslaten',
+    loslatenNee: 'Nee, bewaren',
     naarDagboek: 'Terug naar mijn dagboek',
     losgelaten: 'Uit je tuin gehaald en losgelaten als wolk',
     uitDeTuin: 'Uit de tuin',
@@ -204,7 +231,9 @@ window.TEKST = {
     mensen: 'Mensen',
     gedachten: 'Gedachten',
     pdf: 'Zelf afdrukken als pdf',
+    pdfUitleg: 'Gratis · eenvoudige kwaliteit, standaard lettertype en lijstjes',
     boek: 'Bestel een gedrukt boek',
+    boekUitleg: 'Hoge kwaliteit, in je eigen stijl',
     pdfDemo: 'In de echte app krijg je nu een pdf om zelf af te drukken. In deze demo gebeurt er nog niets.',
     boekDemo: 'In de echte app kies je nu een omslag en bestel je het boek. In deze demo gebeurt er nog niets.'
   },
@@ -308,6 +337,13 @@ window.VOORBEELD = {
     { id: 's1', left: 196, top: 238, tekst: 'Mijn zoon belde zomaar, alleen om te vragen hoe het ging.' },
     { id: 's2', left: 110, top: 410, tekst: 'Vandaag zou mama jarig zijn geweest.' }
   ],
+  /* Bij storm drijven er een paar regen- en donderwolkjes van anderen voorbij, als herkenning */
+  storm: [
+    ['storm2', 20, 150, 230, 1, 'Net · donderwolkje', 'Ik ben zo boos dat niemand vroeg hoe het met mij ging.'],
+    ['rain2', 170, 300, 200, -1, 'Vanavond · regenwolkje', 'Het huis is zo stil sinds de kinderen de deur uit zijn.'],
+    ['regen', 24, 440, 220, 1, 'Vanmiddag · regenwolkje', 'Ik mis mijn vader vandaag meer dan anders.']
+  ],
+  stormHaiku: 'Regen op het raam\nde thee wordt langzaam kouder\nniemand heeft haast nu',
   haiku: 'Wasgoed aan de lijn\nde wind probeert elk hemd aan\nen laat ze weer los',
   vraag: 'Welke geur brengt je terug naar vroeger?',
   planten: [

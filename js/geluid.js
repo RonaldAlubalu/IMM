@@ -45,7 +45,7 @@ window.GELUID = (function () {
     a = null;
   }
 
-  /* Kleine effecten: 'tik' (knop of wolkje), 'blad' (bladzijde, windvlaag), 'schep' (aarde) */
+  /* Kleine effecten: 'tik' (knop of wolkje), 'blad' (bladzijde, windvlaag), 'schep' (aarde), 'donder' */
   function fx(soort) {
     if (!a || a.ctx.state !== 'running') return;
     try {
@@ -58,7 +58,11 @@ window.GELUID = (function () {
         return;
       }
       var n = ctx.createBufferSource(), f = ctx.createBiquadFilter(); n.buffer = a.buf; n.connect(f); f.connect(g);
-      if (soort === 'blad') {
+      if (soort === 'donder') {
+        f.type = 'lowpass'; f.frequency.setValueAtTime(160, t);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.4, t + 0.15); g.gain.exponentialRampToValueAtTime(0.001, t + 1.9);
+        n.start(t); n.stop(t + 2);
+      } else if (soort === 'blad') {
         f.type = 'bandpass'; f.Q.value = 0.8; f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(3800, t + 0.28);
         g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.06); g.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
         n.start(t); n.stop(t + 0.36);
