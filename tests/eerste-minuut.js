@@ -51,6 +51,7 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.locator('#schrijfveld').fill('Vandaag rook het buiten naar pas gemaaid gras.');
     await foto('3-schrijven');
     await page.getByRole('button', { name: 'Loslaten als wolk' }).click();
+    ok('5 eigen wolkje heeft een blaadje', await page.getByAltText('Van jou').isVisible());
     ok('5 eigen wolkje drijft mee', await page.locator('.flard', { hasText: 'Vandaag rook het buiten' }).isVisible());
     ok('5 twee muntjes verdiend', await munten() === 12);
     await foto('5-eigen-wolkje');
@@ -86,7 +87,14 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     for (const c of '1111') await page.getByRole('button', { name: 'Cijfer ' + c }).click();
     ok('privé: verkeerde pincode opent niet', await tekst('Dat klopt niet').isVisible());
     await foto('6-pincode');
-    for (const c of '1234') await page.getByRole('button', { name: 'Cijfer ' + c }).click();
+    await page.getByRole('button', { name: 'Pincode vergeten?' }).click();
+    await page.getByRole('button', { name: 'Stuur mij een code' }).click();
+    await foto('6-pincode-vergeten');
+    await page.getByRole('button', { name: 'Nieuwe pincode kiezen' }).click();
+    for (const c of '4321') await page.getByRole('button', { name: 'Cijfer ' + c }).click();
+    ok('privé: na pincode vergeten blijft de bladzijde dicht', await tekst('Deze bladzijde is afgeschermd').isVisible());
+    await page.getByRole('button', { name: 'Openen met pincode' }).click();
+    for (const c of '4321') await page.getByRole('button', { name: 'Cijfer ' + c }).click();
     ok('privé: juiste pincode opent de bladzijde', await tekst('De Elfstedentocht').isVisible() && await tekst('afgeschermd met pincode').isVisible());
     await page.getByRole('button', { name: 'Volgende' }).click();
     ok('6 "Waar was je toen?": de WK-finale van 2010', await tekst('De WK-finale tegen Spanje').isVisible() && await tekst('11 juli 2010').isVisible());

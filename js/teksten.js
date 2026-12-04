@@ -45,6 +45,7 @@ window.TEKST = {
     geenMuntjeWind: 'Je muntjes zijn op. Deel een gedachte en je krijgt er weer twee.',
     nieuweDag: 'Een nieuwe dag. Je kreeg 3 muntjes.',
     jouwWolkje: 'Dit is jouw wolkje',
+    vanJou: 'Van jou',
     jouwMeta: 'Zojuist · van jou · lost vanzelf op',
     tuinMeta: 'Zojuist · van jou · uit je tuin · lost vanzelf op',
     verstuurd: '{gebaar}, verstuurd zonder naam',
@@ -157,7 +158,13 @@ window.TEKST = {
     menuUitleg: 'Voor afgeschermde bladzijden',
     ingesteld: 'Ingesteld',
     nietIngesteld: 'Niet ingesteld',
-    gewijzigd: 'Je pincode is gewijzigd'
+    gewijzigd: 'Je pincode is gewijzigd',
+    vergeten: 'Pincode vergeten?',
+    vergetenTitel: 'Pincode vergeten',
+    vergetenUitleg: 'We sturen een code naar je e-mailadres. Daarmee kies je een nieuwe pincode. Je bladzijden blijven bewaard.',
+    vergetenStuur: 'Stuur mij een code',
+    vergetenDemo: 'In deze demo wordt er geen e-mail verstuurd. Je kunt meteen een nieuwe pincode kiezen.',
+    vergetenKies: 'Nieuwe pincode kiezen'
   },
   delen: {
     knop: 'Deel met…',

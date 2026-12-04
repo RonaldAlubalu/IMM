@@ -494,6 +494,7 @@ Wolkjes worden automatisch vertaald naar de taal van de lezer, zodat gedachten u
 
 ## Besluiten
 
+- Pincode vergeten (4 december 2026): je vraagt een code aan per e-mail en kiest daarmee een nieuwe pincode. De bladzijden blijven bewaard.
 - Muntjes: je verdient ze door zelf een wolkje te delen, en je krijgt er dagelijks een paar gratis. Er geldt een dagelijks maximum. Muntjes zijn niet te koop met echt geld.
 - Verwijzing naar hulp: ja, maar voorzichtig en niet geforceerd. Alleen bij echt ernstige signalen, alleen zichtbaar voor de schrijver, hooguit één zacht zinnetje dat je kunt negeren. Het is geen hulp-app en die indruk wekt de app ook niet.
 - Reacties: alleen vaste gebaren, geen vrije tekst. Later uitbreiden kan altijd.

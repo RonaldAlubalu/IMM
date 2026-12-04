@@ -44,11 +44,17 @@ input,textarea{user-select:text;-webkit-user-select:text}
 .teken{position:absolute;right:6px;top:-10px;width:46px;opacity:0;transition:opacity .8s ease}
 .flard{position:absolute;left:22px;right:22px;transform:translateY(-50%);text-align:center;text-wrap:balance;font-family:Lora,Georgia,serif;font-size:var(--snip);line-height:1.28;font-weight:500;text-shadow:0 0 6px rgba(255,255,255,.85),0 0 2px rgba(255,255,255,.7)}
 .storm .flard{text-shadow:none}
-.ver{opacity:.62}
+.ver{opacity:.55}
+.ver .wolkbeeld{filter:blur(.6px)}
+.nacht .ver .wolkbeeld,.storm .ver .wolkbeeld{filter:brightness(.8) saturate(.7) blur(.6px)}
+.wolk.tik .wolkbeeld,.wolk.tik .flard,.wolk.tik .puntjes{animation:deining .3s ease-out both}
+.eigenblad{position:absolute;left:44%;top:9px;width:20px;rotate:-18deg;filter:drop-shadow(0 2px 3px rgba(60,90,60,.25))}
+.wolk.dun{opacity:.3;transition:opacity 38s linear}
+.wolk.dun.weg{transition:opacity 2s ease}
 .puntjes{position:absolute;left:0;right:0;top:46%;text-align:center;font-size:20px;line-height:1;letter-spacing:5px;font-weight:600;color:#7C8A9A}
 .eigenlucht{left:84px;width:222px;height:78px}
 .eigenlucht span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;font-family:Lora,Georgia,serif;font-size:17px;font-weight:500;color:#4A5B6E}
-.ster{width:210px;display:flex;align-items:center;gap:8px;text-align:left;color:#fff;font-size:16px;line-height:21px;font-weight:700;transition:opacity 1.6s ease}
+.ster{width:210px;display:flex;align-items:center;gap:8px;text-align:left;color:#fff;font-family:Lora,Georgia,serif;font-size:16px;line-height:21px;font-weight:600;text-wrap:balance;transition:opacity 1.6s ease}
 .ster img{width:40px;filter:drop-shadow(0 0 10px rgba(255,220,140,.9))}
 
 /* Tuin */
@@ -229,7 +235,9 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 #welkom{background:rgba(235,243,250,.9);justify-content:center;padding:0 24px}
 #welkom .vel{padding:28px 24px 22px;border-radius:32px;background:var(--papier);box-shadow:0 14px 30px rgba(60,90,120,.2);display:flex;flex-direction:column;gap:14px}
 
-@keyframes drijf{from{transform:translateX(0)}to{transform:translateX(34px)}}
+@keyframes drijf{from{transform:translate(0,0)}to{transform:translate(34px,-5px)}}
+@keyframes drijfver{from{transform:translateX(0)}to{transform:translateX(13px)}}
+@keyframes deining{0%{scale:1}45%{scale:1.07}100%{scale:1.03}}
 @keyframes waai{0%{transform:translateX(-430px);opacity:.12}45%{opacity:.5}100%{transform:translateX(0)}}
 @keyframes uit{from{transform:translateX(0);opacity:1}to{transform:translateX(470px) translateY(-24px);opacity:0}}
 @keyframes bries{0%{transform:translateX(-240px);opacity:0}25%{opacity:1}100%{transform:translateX(480px);opacity:0}}
