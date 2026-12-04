@@ -63,9 +63,31 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     ok('6 dagboek ligt op het bankje', await page.locator('#boek').isVisible());
     await foto('6-tuin');
     await page.locator('#boek').click();
-    ok('6 dagboek open met levenslijn', await tekst('1 van 3').isVisible());
+    ok('6 dagboek open met levenslijn', await tekst('1 van 4').isVisible());
     await foto('6-dagboek');
+    // Delen en privé: een gedeelde herinnering van Anna, een afgeschermde bladzijde, zelf delen
+    await page.getByRole('button', { name: 'Deel met…' }).click();
+    await page.getByRole('button', { name: /^Opa/ }).click();
+    ok('delen: wacht tot de ander accepteert', await tekst('Gedeeld met Opa · nog niet geaccepteerd').isVisible());
+    await page.clock.runFor(7500);
+    ok('delen: de ander voegt een eigen stuk toe', await tekst('aanvulling van Opa').isVisible());
+    await foto('6-gedeeld');
     await page.getByRole('button', { name: 'Volgende' }).click();
+    ok('delen: Anna wil een herinnering delen', await tekst('Anna wil deze herinnering met je delen.').isVisible());
+    await page.getByRole('button', { name: 'Accepteren' }).click();
+    await page.locator('#mijndeel').fill('Ik weet vooral nog dat mijn slaapzak nat was.');
+    await page.getByRole('button', { name: 'Mijn deel toevoegen' }).click();
+    ok('delen: mijn deel staat erbij', await tekst('Jouw deel').isVisible() && await tekst('mijn slaapzak nat was').isVisible());
+    await foto('6-gedeeld-door-anna');
+    await page.getByRole('button', { name: 'Volgende' }).click();
+    ok('privé: bladzijde is afgeschermd, titel verborgen', await tekst('Deze bladzijde is afgeschermd').isVisible() && await tekst('De Elfstedentocht').count() === 0);
+    await foto('6-afgeschermd');
+    await page.getByRole('button', { name: 'Openen met pincode' }).click();
+    for (const c of '1111') await page.getByRole('button', { name: 'Cijfer ' + c }).click();
+    ok('privé: verkeerde pincode opent niet', await tekst('Dat klopt niet').isVisible());
+    await foto('6-pincode');
+    for (const c of '1234') await page.getByRole('button', { name: 'Cijfer ' + c }).click();
+    ok('privé: juiste pincode opent de bladzijde', await tekst('De Elfstedentocht').isVisible() && await tekst('afgeschermd met pincode').isVisible());
     await page.getByRole('button', { name: 'Volgende' }).click();
     ok('6 "Waar was je toen?": de WK-finale van 2010', await tekst('De WK-finale tegen Spanje').isVisible() && await tekst('11 juli 2010').isVisible());
     await foto('6-wk-finale');
@@ -125,20 +147,22 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.locator('input[type=file]').setInputFiles(path.join(__dirname, '..', 'assets', 'achtergronden', 'tuin-dag.jpg'));
     await page.locator('.fotorij img').waitFor();
     await page.locator('#mbij').fill('De tuin van vroeger');
+    await page.getByRole('button', { name: 'Vrienden' }).click();
     await foto('8-bewaren');
     await page.getByRole('button', { name: 'Opslaan in het dagboek' }).click();
     ok('dagboek opent op de nieuwe bladzijde', await tekst('De rode fiets').isVisible() && await tekst('rond 1977').isVisible());
+    ok('zichtbaarheid staat op de bladzijde', await tekst('Zichtbaar voor mijn vrienden').isVisible());
     ok('de foto staat op de bladzijde', await page.locator('.bladzijde .foto').isVisible());
     if (naam !== 'computer') {
       const b = await page.locator('.leesvlak').boundingBox();
       await veeg(b.x + b.width - 40, b.y + 60, b.x + 40, b.y + 60);
-      ok('vegen in het dagboek slaat de bladzijde om', await tekst('3 van 4').isVisible());
+      ok('vegen in het dagboek slaat de bladzijde om', await tekst('3 van 5').isVisible());
     }
     await foto('8-nieuwe-bladzijde');
     await page.reload();
     ok('na herladen geen welkom meer', await page.getByRole('button', { name: 'Ik begrijp het' }).count() === 0);
     await page.getByRole('button', { name: 'Dagboek', exact: true }).click();
-    ok('na herladen staat het moment er nog', await tekst('1 van 4').isVisible());
+    ok('na herladen staat het moment er nog', await tekst('1 van 5').isVisible());
     await page.getByRole('button', { name: 'Sluiten' }).click();
 
     // Het weer bij mij: storm

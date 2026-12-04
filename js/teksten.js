@@ -128,6 +128,56 @@ window.TEKST = {
     jong: 'jong',
     vol: 'Het geheugen van deze demo is vol. Het moment is bewaard zonder foto.'
   },
+  zicht: {
+    vraag: 'Wie mag dit zien?',
+    kort: { ik: 'Alleen ik', vrienden: 'Vrienden', openbaar: 'Openbaar' },
+    uitleg: {
+      ik: 'Niemand anders ziet dit, ook niet wie je dagboek mag lezen.',
+      vrienden: 'Mensen die je zelf hebt uitgenodigd, kunnen dit lezen.',
+      openbaar: 'Iedereen kan dit lezen bij deze dag, anoniem of met je naam. Het wordt eerst nagekeken.'
+    },
+    label: { ik: 'Alleen ik', vrienden: 'Zichtbaar voor mijn vrienden', openbaar: 'Openbaar, bij deze dag' },
+    labelSlot: 'Alleen ik · afgeschermd met pincode',
+    labelGedeeld: 'Gedeeld door {naam} · voorbeeld',
+    afschermen: 'Extra afschermen met mijn pincode'
+  },
+  slot: {
+    titel: 'Afgeschermd moment',
+    kop: 'Deze bladzijde is afgeschermd',
+    uitleg: 'Alleen jij kunt haar openen, met je pincode.',
+    open: 'Openen met pincode',
+    kies: 'Kies een pincode van 4 cijfers',
+    voer: 'Voer je pincode in',
+    demo: 'In deze demo is de pincode 1234, tenzij je hem in het menu hebt gewijzigd.',
+    nieuw: 'Kies een nieuwe pincode van 4 cijfers.',
+    fout: 'Dat klopt niet. Probeer het nog eens.',
+    ingevoerd: '{n} van 4 cijfers ingevoerd',
+    cijfer: 'Cijfer {n}',
+    wissen: 'Wissen',
+    menu: 'Pincode',
+    menuUitleg: 'Voor afgeschermde bladzijden',
+    ingesteld: 'Ingesteld',
+    nietIngesteld: 'Niet ingesteld',
+    gewijzigd: 'Je pincode is gewijzigd'
+  },
+  delen: {
+    knop: 'Deel met…',
+    titel: 'Deel met…',
+    uitleg: 'Kies iemand. Die kan accepteren of niet, en er daarna een eigen stuk aan toevoegen. Jouw woorden kan niemand wijzigen.',
+    demo: 'In deze demo accepteert de ander na een paar tellen vanzelf, met een voorbeeldaanvulling.',
+    wacht: 'Gedeeld met {naam} · nog niet geaccepteerd',
+    aanvulling: 'Gedeelde herinnering · aanvulling van {naam}',
+    voorbeeld: 'Zo herinner ik het me ook. Alleen regende het volgens mij die dag, en jij had je rode laarzen aan.',
+    stoppen: 'Niet meer delen',
+    wil: '{naam} wil deze herinnering met je delen.',
+    accepteren: 'Accepteren',
+    nietNu: 'Niet nu',
+    hoeJij: 'Hoe herinner jij het je? Als je wilt',
+    toevoegen: 'Mijn deel toevoegen',
+    jouwDeel: 'Jouw deel',
+    verwijder: 'Mijn deel verwijderen',
+    blijft: 'Het deel van {naam} blijft staan. Dat kan alleen zij weghalen.'
+  },
   bordje: {
     titel: 'Wil je er een bordje bij zetten?',
     uitleg: 'Een bordje zegt alleen wat voor moment het was. Wat eronder ligt, kun alleen jij lezen.',
@@ -230,6 +280,7 @@ window.TEKST = {
     herinneringen: 'Herinneringen, met foto\'s',
     mensen: 'Mensen',
     gedachten: 'Gedachten',
+    slot: 'Ook wat een slotje heeft',
     pdf: 'Zelf afdrukken als pdf',
     pdfUitleg: 'Gratis · eenvoudige kwaliteit, standaard lettertype en lijstjes',
     boek: 'Bestel een gedrukt boek',
@@ -283,7 +334,7 @@ window.TEKST = {
     titel: 'Jouw gegevens',
     intro: 'In het kort. De volledige privacyverklaring volgt in de echte app. In deze demo blijft alles wat je invult in je eigen browser.',
     blokken: [
-      ['Je dagboek en je tuin zijn van jou', 'Niemand leest mee, tenzij je zelf iemand uitnodigt.'],
+      ['Je dagboek en je tuin zijn van jou', 'Niemand leest mee, tenzij je zelf iemand uitnodigt. Wat een slotje heeft, blijft ook dan dicht.'],
       ['Wolkjes zijn anoniem en tijdelijk', 'Er staat geen naam bij. Als een wolkje oplost, is het ook bij ons weg.'],
       ['Geen reclame, geen verkoop', 'We verkopen je gegevens niet en tonen geen advertenties. Inloggen gaat alleen met je e-mailadres.'],
       ['Jij houdt de regie', 'Je kunt alles inzien, downloaden en voorgoed verwijderen.']
@@ -353,13 +404,15 @@ window.VOORBEELD = {
   ],
   momenten: [
     { id: 'e1', leeftijd: '2 of 3 jaar', plek: 'Moezeldreef, Utrecht', titel: 'Mijn allereerste herinnering', tekst: 'Ik keek uit het raam van het appartement in Utrecht en zag beneden voor het eerst een fanfare over straat lopen.' },
-    { id: 'e2', datum: '1997-01-04', toen: true, titel: 'De Elfstedentocht', tekst: 'Met het hele gezin onder een deken voor de televisie, vanaf vijf uur in de ochtend.', wie: ['p1'] },
+    { id: 'e4', datum: '1989-08-05', etiket: 'Zomer 1989 · gedeeld door Anna', inkomend: 'Anna', titel: 'De tent in de regen', tekst: 'We zetten met zijn allen de tent op in de stromende regen. Papa bleef maar zeggen dat het zo droog werd.' },
+    { id: 'e2', datum: '1997-01-04', toen: true, slot: true, titel: 'De Elfstedentocht', tekst: 'Met het hele gezin onder een deken voor de televisie, vanaf vijf uur in de ochtend.', wie: ['p1'] },
     { id: 'e3', datum: '2010-07-11', toen: true, titel: 'De WK-finale tegen Spanje', tekst: '', steun: 'Nederland tegen Spanje in Johannesburg: 0–1, na verlenging. Heel Nederland kleurde die dag oranje.' }
   ],
   gedachten: [
     { id: 't1', tekst: 'Ik wil vaker gewoon even naar buiten kijken.', wanneer: 'Vorige week' }
   ],
   mensen: [
+    { id: 'p2', naam: 'Anna', wie: 'Mijn zus · voorbeeldpersoon', verhaal: 'Een voorbeeldpersoon in deze demo, om het delen te laten zien.', foto: '' },
     { id: 'p1', naam: 'Opa', wie: 'Mijn opa, kapper in Rotterdam', verhaal: 'Opa was kapper. Hij had ooit een kapperszaak in Rotterdam, De Onderduiker.\n\nHij knipte ook Bep van Klaveren, de bokser.', foto: '' }
   ],
   spreekVoorbeeld: 'Ineens dacht ik aan de zomers bij opa en oma.'

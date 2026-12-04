@@ -126,6 +126,16 @@ input[type=text],input[type=date]{height:56px;padding:0 14px;font-size:18px;font
 textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 .vink{display:flex;align-items:center;gap:12px;min-height:48px;font-size:16px;font-weight:700;cursor:pointer}
 .vink input{width:26px;height:26px;flex-shrink:0;accent-color:var(--warm)}
+.drie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex-shrink:0}
+.drie .keuze{min-height:56px;padding:4px 6px}
+.blok{padding:14px 16px;border-radius:16px;background:var(--zand);display:flex;flex-direction:column;gap:8px}
+.blok b{font-size:15px;font-weight:700;color:var(--warm)}
+.blok .serif{font-size:18px;line-height:27px;white-space:pre-line}
+.dicht{flex-grow:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:30px 10px;text-align:center;color:var(--warm)}
+#pad{padding:40px 28px 28px;background:var(--papier);align-items:center;gap:16px}
+#pad .stippen{font-size:30px;letter-spacing:12px;color:var(--warm)}
+#pad .toetsen{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#pad .toetsen button{height:76px;border:0;border-radius:24px;background:#fff;font-size:28px;font-weight:700}
 .twee{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex-shrink:0}
 .keuze{min-height:52px;padding:4px 8px;border:0;border-radius:16px;font-size:16px;font-weight:700;background:var(--zand)}
 .keuze.gekozen{background:var(--lei);color:#fff}
