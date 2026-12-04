@@ -139,16 +139,16 @@
     // Verlichte kant: de rechterhelft, plus of min de schaduwgrens (een halve ellips)
     var pad = 'M0,-' + r + 'A' + r + ',' + r + ' 0 0 1 0,' + r + 'A' + rx.toFixed(2) + ',' + r + ' 0 0 ' + (f < 0.25 ? 0 : 1) + ' 0,-' + r + 'Z';
     var licht = (1 - Math.cos(2 * Math.PI * p)) / 2;
+    // Alleen het verlichte deel is te zien; de donkere kant laat de app weg (besluit eigenaar, 5 december 2026)
+    var spiegel = was ? '' : ' transform="scale(-1,1)"';
     el.maan.innerHTML = '<svg viewBox="-56 -56 112 112" width="112" height="112" aria-hidden="true">' +
-      '<defs><radialGradient id="maanverf" cx="38%" cy="34%" r="80%"><stop offset="0" stop-color="#FFF9E3"/><stop offset=".6" stop-color="#F7E7AE"/><stop offset="1" stop-color="#E9CF86"/></radialGradient>' +
-      '<filter id="maanzacht" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".7"/></filter>' +
-      '<filter id="maangloed" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>' +
-      '<clipPath id="maanvorm"><path d="' + pad + '"/></clipPath></defs>' +
-      '<g transform="rotate(-18)' + (was ? '' : ' scale(-1,1)') + '">' +
-      '<path d="' + pad + '" fill="#FFE9A8" opacity="' + (0.25 + 0.4 * licht).toFixed(2) + '" filter="url(#maangloed)"/>' +
-      '<circle r="' + r + '" fill="#C9D2EA" opacity=".09"/>' +
-      '<g filter="url(#maanzacht)"><path d="' + pad + '" fill="url(#maanverf)"/>' +
-      '<g clip-path="url(#maanvorm)" fill="#D9BE7C" opacity=".28"><ellipse cx="-12" cy="-12" rx="11" ry="9"/><ellipse cx="9" cy="-20" rx="7" ry="5"/><ellipse cx="14" cy="6" rx="10" ry="12"/><ellipse cx="-14" cy="16" rx="8" ry="6"/><ellipse cx="2" cy="24" rx="5" ry="4"/></g></g>' +
+      '<defs><filter id="maangloed" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>' +
+      '<filter id="maanrand" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".9"/></filter>' +
+      '<mask id="maanvorm" maskUnits="userSpaceOnUse" x="-56" y="-56" width="112" height="112"><path d="' + pad + '" fill="#fff" filter="url(#maanrand)"' + spiegel + '/></mask></defs>' +
+      '<g transform="rotate(-18)">' +
+      '<path d="' + pad + '" fill="#FFE2A0" opacity="' + (0.3 + 0.35 * licht).toFixed(2) + '" filter="url(#maangloed)"' + spiegel + '/>' +
+      '<g mask="url(#maanvorm)"><image href="' + A + 'weer/volle-maan.png" x="-41" y="-41" width="82" height="82"/>' +
+      '<circle r="41" fill="#F8D98C" opacity="' + (0.34 - 0.2 * licht).toFixed(2) + '"/></g>' +
       '</g></svg>';
     return naam;
   }
