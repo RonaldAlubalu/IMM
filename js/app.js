@@ -227,7 +227,7 @@
       var ab = h('button', { class: 'kaal wolk eigenlucht' + (S.weg[app.id] ? ' weg' : ''), 'aria-label': T.wolk.luchtAria, style: 'animation:' + vast(binnen(3, 26)), onclick: function () { G.fx('tik'); vanaf(ab); S.open = app; S.gezegd = ''; teken(true); } },
         h('img', { class: 'wolkbeeld', src: A + 'wolken/veil2.png', alt: '' }),
         h('span', null, h('img', { src: A + 'weer/blad.png', alt: '', style: 'width:18px' }), app.label));
-      ab.dataset.y = 514; wolkEl[app.id] = ab; dek.appendChild(ab);
+      ab.dataset.y = 520; wolkEl[app.id] = ab; dek.appendChild(ab);
     }
     S.dek.forEach(function (w, i) { dek.appendChild(maakWolk(w, vast(binnen(i, 14 + i * 3)))); });
     zetY();
@@ -308,7 +308,7 @@
       h('img', { class: 'teken', alt: '' }),
       h('span', { class: 'flard', style: 'top:59%' }, flard(w.tekst, 4)));
     if (Date.now() - w.gemaakt > LEVEN - DUN) b.classList.add('dun');
-    b.dataset.y = 416 - (n % 3) * 34;
+    b.dataset.y = 426 - (n % 3) * 34;
     wolkEl[w.id] = b; el.eigen.appendChild(b); zetTeken(w.id); zetY();
   }
   function planWolk(w) {
@@ -1113,7 +1113,7 @@
       var dx = e.clientX - van[0], dy = e.clientY - van[1]; van = null;
       if (Math.abs(dy) < 60 || Math.abs(dy) < Math.abs(dx)) return;
       var naar = dy < 0 ? 'tuin' : 'lucht';
-      if (naar !== S.view) { S.view = naar; plaatsWereld(); tekenVast(); el.wereld.addEventListener('click', function stil(ev) { ev.stopPropagation(); el.wereld.removeEventListener('click', stil, true); }, true); setTimeout(function () { van = null; }, 0); }
+      if (naar !== S.view) { S.view = naar; plaatsWereld(); tekenVast(); el.wereld.addEventListener('click', function stil(ev) { ev.stopPropagation(); el.wereld.removeEventListener('click', stil, true); }, true); }
     });
 
     // Slepen met de muis mag geen plaatje oppakken: dan komt het vegen niet aan
