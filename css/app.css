@@ -50,7 +50,9 @@ input,textarea{user-select:text;-webkit-user-select:text}
 .nacht #boek span{background:rgba(255,214,140,.8)}
 #boek img{position:absolute;left:8px;top:6px;width:96px}
 #schep{left:34px;top:322px;width:100px;height:110px;display:flex;align-items:center;justify-content:center}
-#schep img{width:104px;transform:rotate(108deg)}
+#schep img{position:relative;width:104px;transform:rotate(108deg)}
+#schep span{position:absolute;left:22px;top:6px;width:56px;height:98px;border-radius:50%;background:rgba(255,214,140,.75);filter:blur(13px);opacity:0;transition:opacity 1.6s ease}
+.nacht #schep span{opacity:1}
 .plant{width:120px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .plant span{padding:3px 10px;border-radius:10px;background:rgba(255,255,255,.5);font-size:13px;line-height:16px;font-weight:700;color:#33414F;white-space:nowrap}
 .dier{transition:opacity .4s ease}
@@ -125,9 +127,13 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 
 /* Een wolkje geopend */
 #open{background:rgba(235,243,250,.82);justify-content:center;gap:12px;padding:0 24px}
-#open .wolkje{width:260px;align-self:center;margin-bottom:-66px}
-#open .vel{position:relative;padding:28px 26px 24px;border-radius:40px;background:#FDFDFE;box-shadow:0 14px 30px rgba(60,90,120,.2);display:flex;flex-direction:column;gap:16px}
-#open.nieuw .wolkje,#open.nieuw .vel{animation:pop .5s ease-out both}
+#open .zoom{display:flex;flex-direction:column;flex-shrink:0;--dx:0px;--dy:0px;--k:.4}
+#open .wolkje{width:270px;height:140px;object-fit:contain;object-position:center bottom;align-self:center;margin-bottom:-58px}
+#open .vel{position:relative;padding:28px 26px 24px;border-radius:40px;background:rgba(253,253,254,.94);box-shadow:0 14px 30px rgba(60,90,120,.2);display:flex;flex-direction:column;gap:16px}
+#open .vel.grijs{background:rgba(232,236,242,.94)}
+#open.nieuw{animation:dek .6s ease both}
+#open.nieuw .zoom{animation:zoomin .75s cubic-bezier(.2,.75,.25,1) both}
+#open.nieuw>:not(.zoom){animation:verschijn .45s ease .4s both}
 .gedachte{font-family:Lora,Georgia,serif;font-size:var(--gedachte);line-height:1.4;font-weight:500;color:var(--lei-donker);white-space:pre-line;user-select:text;-webkit-user-select:text}
 .meta{font-size:16px;font-weight:700;color:#4A5565}
 .voorlees{align-self:flex-start;height:48px;padding:0 18px 0 12px;border:2px solid var(--lei);border-radius:24px;background:#fff;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700}
@@ -204,6 +210,9 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 @keyframes bries{0%{transform:translateX(-240px);opacity:0}25%{opacity:1}100%{transform:translateX(480px);opacity:0}}
 @keyframes stijg{from{transform:translateY(240px);opacity:0}to{transform:translateY(0);opacity:1}}
 @keyframes rijs{from{transform:translateY(240px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes zoomin{0%{transform:translate(var(--dx),var(--dy)) scale(var(--k));opacity:0}35%{opacity:.55}100%{transform:none;opacity:1}}
+@keyframes dek{from{background-color:rgba(235,243,250,0)}to{background-color:rgba(235,243,250,.82)}}
+@keyframes verschijn{from{opacity:0}to{opacity:1}}
 @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes vervaag{0%{opacity:0}8%,78%{opacity:1}100%{opacity:0}}
 @keyframes puls{0%,100%{opacity:1}50%{opacity:.35}}

@@ -141,7 +141,7 @@
       var w = { id: 'c' + d + i, slot: i, k: c[0], meta: c[5] + T.wolk.anoniem, tekst: c[6] };
       if (S.isNacht && i === 0) { w.id = 'n' + d; w.meta = T.wolk.vannacht + T.wolk.anoniem; w.tekst = V.nacht[d]; }
       if (S.terug && S.terug.slot === i && !(S.isNacht && i === 0)) { w.id = S.terug.id; w.k = S.terug.k; w.meta = S.terug.meta; w.tekst = S.terug.tekst; }
-      w.left = c[1]; w.top = op(c[2]); w.w = c[3]; w.flip = c[4]; w.h = Math.round(c[3] * VORM[w.k][1]);
+      w.beeld = VORM[w.k][0]; w.left = c[1]; w.top = op(c[2]); w.w = c[3]; w.flip = c[4]; w.h = Math.round(c[3] * VORM[w.k][1]);
       w.ty = VORM[w.k][1] < 0.4 ? '24%' : VORM[w.k][1] > 0.9 ? '50%' : '42%';
       w.verborgen = (S.isNacht && (i === 1 || i === 3)) || (i === 3 && P.wolken.length > 0); // ruimte voor de sterren, of voor je eigen wolkje
       return w;
@@ -172,7 +172,7 @@
     S.dek = dekLijst();
     // Wolkjes van ver weg: klein, vaag, met drie puntjes
     [[150, 78, 88, 1, 34], [4, 222, 108, -1, 46], [286, 318, 96, 1, 40]].forEach(function (p, i) {
-      var c = V.ver[d][i], o = { id: 'f' + d + i, tekst: c[1], meta: vul(T.wolk.verMeta, { taal: c[2] }) };
+      var c = V.ver[d][i], o = { id: 'f' + d + i, beeld: VORM[c[0]][0], tekst: c[1], meta: vul(T.wolk.verMeta, { taal: c[2] }) };
       var b = h('button', { class: 'kaal wolk ver' + (S.weg[o.id] ? ' weg' : ''), 'aria-label': T.wolk.verAria, style: 'left:' + p[0] + 'px;width:' + p[2] + 'px;height:' + Math.max(48, Math.round(p[2] * VORM[c[0]][1])) + 'px;animation:' + vast(binnen(i + 2, p[4])), onclick: function () { openWolk(o); } },
         h('img', { class: 'wolkbeeld', src: A + VORM[c[0]][0] + '.png', alt: '', style: 'transform:scaleX(' + p[3] + ')' }),
         h('span', { class: 'puntjes', 'aria-hidden': 'true' }, '···'));
@@ -180,14 +180,14 @@
     });
     // Sterren: alleen 's nachts
     if (S.isNacht) V.sterren.forEach(function (s) {
-      var b = h('button', { class: 'kaal ster', style: 'left:' + s.left + 'px', onclick: function () { G.fx('tik'); S.open = { id: s.id, tekst: s.tekst, meta: T.wolk.sterMeta }; S.gezegd = ''; teken(true); } },
+      var b = h('button', { class: 'kaal ster', style: 'left:' + s.left + 'px', onclick: function () { G.fx('tik'); vanaf(b); S.open = { id: s.id, tekst: s.tekst, meta: T.wolk.sterMeta }; S.gezegd = ''; teken(true); } },
         h('img', { src: A + 'weer/ster.png', alt: '' }), h('span', null, flard(s.tekst)));
       b.dataset.y = s.top; dek.appendChild(b);
     });
     // Eén wolkje van de lucht zelf (niet bij elk wolkendek)
     if (d !== 1) {
       var app = d === 2 ? { id: 'app-v', app: 'vraag', label: T.wolk.vraag, tekst: V.vraag, meta: T.wolk.vraagMeta } : { id: 'app-h', app: 'haiku', label: T.wolk.haiku, tekst: V.haiku, meta: T.wolk.haikuMeta };
-      var ab = h('button', { class: 'kaal wolk eigenlucht' + (S.weg[app.id] ? ' weg' : ''), 'aria-label': T.wolk.luchtAria, style: 'animation:' + vast(binnen(3, 26)), onclick: function () { G.fx('tik'); S.open = app; S.gezegd = ''; teken(true); } },
+      var ab = h('button', { class: 'kaal wolk eigenlucht' + (S.weg[app.id] ? ' weg' : ''), 'aria-label': T.wolk.luchtAria, style: 'animation:' + vast(binnen(3, 26)), onclick: function () { G.fx('tik'); vanaf(ab); S.open = app; S.gezegd = ''; teken(true); } },
         h('img', { class: 'wolkbeeld', src: A + 'wolken/veil2.png', alt: '' }),
         h('span', null, h('img', { src: A + 'weer/blad.png', alt: '', style: 'width:18px' }), app.label));
       ab.dataset.y = 500; wolkEl[app.id] = ab; dek.appendChild(ab);
@@ -220,8 +220,14 @@
     return !S.open && !S.stap && !S.dagboek && !S.menu && !S.info && !P.welkom && !S.opgegraven && !S.bewerk && S.view === 'lucht' && !document.hidden;
   }
 
+  /* Waar het wolkje hing: van daaruit zoomt het geopende wolkje in */
+  function vanaf(e) {
+    if (!e) { S.van = null; return; }
+    var r = e.getBoundingClientRect(), s = el.scherm.getBoundingClientRect(), k = s.width / 390;
+    S.van = { dx: Math.round((r.left + r.width / 2 - s.left) / k - 195), dy: Math.round((r.top + r.height / 2 - s.top) / k - L.H / 2 + 60), k: Math.max(0.2, Math.min(0.7, r.width / k / 300)) };
+  }
   function openWolk(w) {
-    G.fx('tik');
+    G.fx('tik'); vanaf(wolkEl[w.id]);
     if (w.eigen) { S.open = w; S.gezegd = T.wolk.jouwWolkje; teken(true); return; }
     var betaald = S.betaald[w.id];
     if (!betaald && P.munten < 1) { S.open = { id: 'leeg', leeg: true, tekst: T.wolk.muntjesOp, meta: T.wolk.muntjesOpMeta }; S.gezegd = ''; teken(true); return; }
@@ -242,7 +248,7 @@
 
   /* ---------- Eigen wolkjes ---------- */
   function voegEigen(w, nieuw) {
-    var n = w.n, o = { id: w.id, eigen: true, tekst: w.tekst, meta: w.tuin ? T.wolk.tuinMeta : T.wolk.jouwMeta };
+    var n = w.n, o = { id: w.id, eigen: true, beeld: 'wolken/' + ['wolk2', 'wolk1', 'wolk3'][w.n % 3], tekst: w.tekst, meta: w.tuin ? T.wolk.tuinMeta : T.wolk.jouwMeta };
     var breed = [220, 196, 180][n % 3];
     var b = h('button', { class: 'kaal wolk', style: 'left:' + (60 + (n % 2) * 50) + 'px;width:' + breed + 'px;height:' + [107, 100, 103][n % 3] + 'px;animation:' + (nieuw ? 'stijg 2.4s ease-out both, ' : '') + 'drijf 18s ease-in-out ' + (nieuw ? 2.4 : 0) + 's infinite alternate', onclick: function () { openWolk(o); } },
       h('img', { class: 'wolkbeeld', src: A + 'wolken/' + ['wolk2', 'wolk1', 'wolk3'][n % 3] + '.png', alt: '' }),
@@ -287,7 +293,7 @@
   function bouwTuin(nieuwePlant) {
     var t = el.tuin; t.textContent = '';
     t.appendChild(h('button', { id: 'boek', class: 'kaal', 'aria-label': T.tuin.dagboekOpen, onclick: openDagboek }, h('span'), h('img', { src: A + 'tuin/dagboek-dicht.png', alt: '' })));
-    t.appendChild(h('button', { id: 'schep', class: 'kaal', 'aria-label': T.tuin.schep, onclick: function () { G.fx('schep'); beginSchrijven('plekje'); } }, h('img', { src: A + 'tuin/schepplat.png', alt: '' })));
+    t.appendChild(h('button', { id: 'schep', class: 'kaal', 'aria-label': T.tuin.schep, onclick: function () { G.fx('schep'); beginSchrijven('plekje'); } }, h('span'), h('img', { src: A + 'tuin/schepplat.png', alt: '' })));
     planten().forEach(function (p) {
       t.appendChild(h('button', { class: 'kaal plant', 'aria-label': p.bordje || T.tuin.plant, style: 'left:' + p.left + 'px;top:' + p.top + 'px;' + (p.id === nieuwePlant ? 'animation:pop 1s ease-out both' : ''), onclick: function () { G.fx('schep'); S.opgegraven = p; teken(true); } },
         h('img', { src: A + PLANT[p.soort][0] + '.png', alt: '', style: 'width:' + (p.eigen ? 44 : PLANT[p.soort][1]) + 'px' }),
@@ -480,13 +486,14 @@
 
   /* Een wolkje geopend */
   function laagWolk(vers) {
-    var o = S.open, gewoon = !o.eigen && !o.app && !o.leeg;
+    var o = S.open, gewoon = !o.eigen && !o.app && !o.leeg, v = S.van, beeld = o.beeld || 'wolken/wolk1';
     return h('div', { id: 'open', class: 'laag' + (vers ? ' nieuw' : ''), role: 'dialog', 'aria-modal': 'true' },
-      h('img', { class: 'wolkje', src: A + 'wolken/wolk1.png', alt: '' }),
-      h('div', { class: 'vel' },
-        h('p', { class: 'gedachte' }, o.tekst),
-        h('span', { class: 'meta' }, o.meta),
-        !o.leeg && h('button', { class: 'voorlees', onclick: function () { leesVoor(o.tekst); } }, ic('luid', 24), T.wolk.leesVoor)),
+      h('div', { class: 'zoom', style: v ? '--dx:' + v.dx + 'px;--dy:' + v.dy + 'px;--k:' + v.k : '' },
+        h('img', { class: 'wolkje', src: A + beeld + '.png', alt: '' }),
+        h('div', { class: 'vel' + (/regen|rain/.test(beeld) ? ' grijs' : '') },
+          h('p', { class: 'gedachte' }, o.tekst),
+          h('span', { class: 'meta' }, o.meta),
+          !o.leeg && h('button', { class: 'voorlees', onclick: function () { leesVoor(o.tekst); } }, ic('luid', 24), T.wolk.leesVoor))),
       h('span', { class: 'gezegd', role: 'status' }, S.gezegd),
       gewoon && !S.melden && [
         h('div', { class: 'twee' }, T.wolk.gebaren.map(function (g) {
