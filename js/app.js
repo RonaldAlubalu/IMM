@@ -65,6 +65,7 @@
   if (!P.gedachten) P.gedachten = V.gedachten.slice();
   if (!P.mensen) P.mensen = V.mensen.slice();
   else if ((oud || {}).versie !== 2 && !P.mensen.some(function (p) { return p.id === 'p2'; })) P.mensen.unshift(V.mensen[0]); // Anna hoort er sinds het delen bij
+  P.momenten.forEach(function (m) { if (m.zicht === 'openbaar') m.zicht = 'ik'; }); Object.keys(P.wijzig).forEach(function (k) { if (P.wijzig[k].zicht === 'openbaar') P.wijzig[k].zicht = 'ik'; }); // openbaar bestaat niet meer in het dagboek
   P.versie = 2;
   function bewaar() { try { localStorage.setItem(SLEUTEL, JSON.stringify(P)); return true; } catch (e) { return false; } }
   function nieuwId(letter) { return letter + (P.volg++); }
@@ -135,7 +136,7 @@
   /* ---------- De lucht ---------- */
   var VORM = { w1: ['wolken/wolk1', 0.508], w2: ['wolken/wolk2', 0.486], w3: ['wolken/wolk3', 0.572], regen: ['weer/regenwolk', 0.544], donder: ['weer/donderwolk', 0.503], storm2: ['weer/storm2', 0.588], cum1: ['wolken/cum1', 0.576], cum2: ['wolken/cum2', 0.659], cum3: ['wolken/cum3', 0.786], long1: ['wolken/long1', 0.322], long2: ['wolken/long2', 0.372], small1: ['wolken/small1', 0.487], small2: ['wolken/small2', 0.458], tower: ['wolken/tower', 1.057], rain2: ['weer/rain2', 0.579] };
   var TEKEN = { boog: 'weer/regenboog', zon: 'weer/zon', paraplu: 'weer/paraplu', ikook: 'wolken/small1' };
-  function flard(t, n) { return t.split(' ').slice(0, n || 4).join(' ') + '…'; }
+  function flard(t, n) { return t.split(' ').slice(0, n || 4).join(' ').replace(/[.,;:!?]+$/, '') + '…'; }
   function op(y) { return Math.round(84 + (y - 128) * 0.8); }
 
   function dekLijst() {
@@ -146,7 +147,7 @@
       else if (S.isNacht && i === 0) { w.id = 'n' + d; w.meta = T.wolk.vannacht + T.wolk.anoniem; w.tekst = V.nacht[d]; }
       if (!storm && S.terug && S.terug.slot === i && !(S.isNacht && i === 0)) { w.id = S.terug.id; w.k = S.terug.k; w.meta = S.terug.meta; w.tekst = S.terug.tekst; }
       w.beeld = VORM[w.k][0]; w.left = c[1]; w.top = op(c[2]); w.w = c[3]; w.flip = c[4]; w.h = Math.round(c[3] * VORM[w.k][1]);
-      w.ty = VORM[w.k][1] < 0.4 ? '24%' : VORM[w.k][1] > 0.9 ? '50%' : '42%';
+      w.ty = VORM[w.k][1] < 0.4 ? '57%' : VORM[w.k][1] > 0.9 ? '64%' : '59%'; // midden van de tekst, in de buik van de wolk
       w.verborgen = storm ? i === 2 && P.wolken.length > 0 : (S.isNacht && (i === 1 || i === 3)) || (i === 3 && P.wolken.length > 0); // ruimte voor de sterren, of voor je eigen wolkje
       return w;
     });
@@ -680,11 +681,11 @@
         h('button', { class: 'tekstknop', onclick: function () { S.stap = 'kies'; teken(true); } }, T.vast.terug)));
   }
 
-  /* Wie mag dit zien? Alleen ik (met of zonder pincode), vrienden of openbaar */
+  /* Wie mag dit zien? Alleen ik (met of zonder pincode), of vrienden. Openbaar delen hoort bij de wolkjes, niet bij het dagboek */
   function zichtKeuze(f) {
     return [
       h('span', { class: 'veld', style: 'font-size:16px;font-weight:700' }, T.zicht.vraag),
-      h('div', { class: 'drie' }, ['ik', 'vrienden', 'openbaar'].map(function (k) {
+      h('div', { class: 'twee' }, ['ik', 'vrienden'].map(function (k) {
         return h('button', { class: 'keuze' + (f.zicht === k ? ' gekozen' : ''), 'aria-pressed': f.zicht === k ? 'true' : 'false', onclick: function () { f.zicht = k; teken(); } }, T.zicht.kort[k]);
       })),
       h('span', { class: 'klein', style: 'font-size:15px;line-height:21px' }, T.zicht.uitleg[f.zicht]),
@@ -787,7 +788,7 @@
       ] : h('span', { class: 'verhaal' }, m.tekst),
       m.foto && h('img', { class: 'foto', src: m.foto, alt: T.dagboek.fotoAlt }),
       m.bijschrift && h('span', { class: 'bijschrift' }, m.bijschrift),
-      h('span', { class: 'klein', style: 'font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px' }, m.slot ? ic('slot', 16, 2.2) : null, m.slot ? T.zicht.labelSlot : m.inkomend ? vul(T.zicht.labelGedeeld, { naam: m.inkomend }) : T.zicht.label[m.zicht || 'ik']),
+      h('span', { class: 'klein', style: 'font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px' }, m.slot ? ic('slot', 16, 2.2) : null, m.slot ? T.zicht.labelSlot : m.inkomend ? vul(T.zicht.labelGedeeld, { naam: m.inkomend }) : T.zicht.label[m.zicht] || T.zicht.label.ik),
       met && deel.staat === 'wacht' && h('div', { class: 'blok' }, h('span', { class: 'lopend', style: 'font-size:16px;line-height:22px' }, vul(T.delen.wacht, { naam: met.naam }))),
       met && deel.staat === 'ok' && h('div', { class: 'blok' }, h('b', null, vul(T.delen.aanvulling, { naam: met.naam })), h('span', { class: 'serif' }, deel.tekst)),
       met && h('button', { class: 'meld', style: 'align-self:flex-start;padding:0', onclick: function () { delete P.delen[m.id]; bewaar(); teken(); } }, T.delen.stoppen),
@@ -921,7 +922,7 @@
   }
 
   /* Een moment wijzigen of verwijderen */
-  function beginBewerk(m) { S.bewerk = m.id; S.bf = { titel: m.titel, plek: m.plek || '', tekst: m.tekst || '', zicht: m.zicht || 'ik', slot: !!m.slot }; S.zeker = false; teken(true); }
+  function beginBewerk(m) { S.bewerk = m.id; S.bf = { titel: m.titel, plek: m.plek || '', tekst: m.tekst || '', zicht: m.zicht === 'vrienden' ? 'vrienden' : 'ik', slot: !!m.slot }; S.zeker = false; teken(true); }
   function laagBewerk(vers) {
     var f = S.bf, dicht = function () { S.bewerk = ''; S.bf = null; S.zeker = false; teken(); };
     return h('div', { class: 'laag schuif' + (vers ? ' nieuw' : ''), role: 'dialog', 'aria-modal': 'true' },

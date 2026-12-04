@@ -130,13 +130,12 @@ window.TEKST = {
   },
   zicht: {
     vraag: 'Wie mag dit zien?',
-    kort: { ik: 'Alleen ik', vrienden: 'Vrienden', openbaar: 'Openbaar' },
+    kort: { ik: 'Alleen ik', vrienden: 'Vrienden' },
     uitleg: {
       ik: 'Niemand anders ziet dit, ook niet wie je dagboek mag lezen.',
-      vrienden: 'Mensen die je zelf hebt uitgenodigd, kunnen dit lezen.',
-      openbaar: 'Iedereen kan dit lezen bij deze dag, anoniem of met je naam. Het wordt eerst nagekeken.'
+      vrienden: 'Mensen die je zelf hebt uitgenodigd, kunnen dit lezen.'
     },
-    label: { ik: 'Alleen ik', vrienden: 'Zichtbaar voor mijn vrienden', openbaar: 'Openbaar, bij deze dag' },
+    label: { ik: 'Alleen ik', vrienden: 'Zichtbaar voor mijn vrienden' },
     labelSlot: 'Alleen ik · afgeschermd met pincode',
     labelGedeeld: 'Gedeeld door {naam} · voorbeeld',
     afschermen: 'Extra afschermen met mijn pincode'

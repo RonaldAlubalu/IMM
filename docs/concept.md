@@ -83,6 +83,7 @@ Bij elke herinnering kies je wie hem mag zien, en je kunt er samen met iemand ee
 | Openbaar | Iedereen, bij de dag waar het over gaat | Anoniem of met naam, en altijd in te trekken |
 
 - Openbaar gedeelde herinneringen vormen samen het gezamenlijk geheugen van een dag. Besloten op 3 december 2026: ze staan alleen bij een dag, bij "Waar was je toen?", en niet in een tijdlijn om doorheen te scrollen.
+- Besloten op 4 december 2026: in het dagboek is er geen keuze "Openbaar". Een moment is alleen van jou of zichtbaar voor vrienden. Openbaar delen gebeurt met wolkjes; daar is de lucht voor. De rij "Openbaar" hierboven en de twee punten eromheen gelden daarom voorlopig niet.
 - Openbaar betekent meer moderatie dan bij wolkjes: langere tekst en foto's, vaak met andere mensen erop. Die worden nagekeken voordat ze zichtbaar zijn.
 
 Gedeelde herinnering:
