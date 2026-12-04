@@ -1,0 +1,330 @@
+/* Alle schermteksten en voorbeeldinhoud van de demo, op één plek.
+   Vertalen = dit bestand kopiëren en de teksten vervangen.
+   {naam} tussen accolades wordt door de app ingevuld. */
+window.TEKST = {
+  vast: {
+    muntjes: 'Muntjes',
+    menu: 'Menu en account',
+    dagboek: 'Dagboek',
+    deel: 'Deel een gedachte: tik om te typen, houd vast om te spreken',
+    tuin: 'Tuin',
+    lucht: 'Lucht',
+    wind: 'Nieuwe wolken voor 1 muntje',
+    tip: 'Tik om te typen · houd vast om te spreken',
+    zon: 'De zon',
+    maan: 'De maan',
+    sluiten: 'Sluiten',
+    terug: 'Terug',
+    annuleren: 'Annuleren',
+    opslaan: 'Opslaan',
+    aan: 'Aan',
+    uit: 'Uit'
+  },
+  wolk: {
+    anoniem: ' · anoniem',
+    vannacht: 'Vannacht',
+    verAria: 'Een gedachte van ver weg',
+    verMeta: 'Van ver weg · vertaald uit {taal}',
+    sterMeta: 'Een ster · raakte vandaag veel mensen',
+    luchtAria: 'Een wolkje van de lucht zelf',
+    haiku: 'Een haiku',
+    vraag: 'Een vraag',
+    haikuMeta: 'Van de lucht zelf · een haiku',
+    vraagMeta: 'Van de lucht zelf · een vraag',
+    haikuKnop: 'Bewaar in mijn dagboek',
+    vraagKnop: 'Vertel het in mijn dagboek',
+    haikuBewaard: 'Bewaard bij je gedachten',
+    haikuWanneer: 'een haiku uit de lucht',
+    leesVoor: 'Lees voor',
+    leesNiet: 'Voorlezen lukt niet in deze browser',
+    gafMuntje: 'Je gaf 1 muntje',
+    muntjesOp: 'Je muntjes zijn op. Deel zelf een gedachte en je krijgt er weer twee.',
+    muntjesOpMeta: 'Muntjes verdien je door te delen',
+    geenMuntjeWind: 'Je muntjes zijn op. Deel een gedachte en je krijgt er weer twee.',
+    nieuweDag: 'Een nieuwe dag. Je kreeg 3 muntjes.',
+    jouwWolkje: 'Dit is jouw wolkje',
+    jouwMeta: 'Zojuist · van jou · lost vanzelf op',
+    tuinMeta: 'Zojuist · van jou · uit je tuin · lost vanzelf op',
+    verstuurd: '{gebaar}, verstuurd zonder naam',
+    teruggenomen: '{gebaar} teruggenomen',
+    wegblazen: 'Wegblazen',
+    melden: 'Melden',
+    meldVraag: 'Waarom meld je dit wolkje?',
+    meldRedenen: ['Kwetsend of haatdragend', 'Bedreigend', 'Reclame of spam', 'Iets anders'],
+    gemeld: 'Dank je, we kijken ernaar. Het wolkje is uit jouw lucht.',
+    kreegBoog: 'Iemand stuurde je wolkje een regenboog',
+    opgelost: 'Je wolkje is opgelost. Een paar mensen werden er warm van.',
+    opgelostTuin: 'Je wolkje is opgelost. Het is losgelaten.',
+    weggedreven: 'Je wolkje is weggedreven.',
+    gebaren: [
+      { soort: 'boog', naam: 'Regenboog', uitleg: 'Wat mooi' },
+      { soort: 'zon', naam: 'Zonnestraal', uitleg: 'Wat warmte' },
+      { soort: 'paraplu', naam: 'Paraplu', uitleg: 'Ik schuil mee' },
+      { soort: 'ikook', naam: 'Ik ook', uitleg: 'Je bent niet alleen' }
+    ]
+  },
+  schrijf: {
+    titel: 'Waar denk je aan?',
+    titelPlekje: 'Waar wil je een plekje aan geven?',
+    titelDagboek: 'Wat wil je bewaren?',
+    spreken: 'Spreken in plaats van typen',
+    opname: 'Opname loopt · je woorden verschijnen hieronder',
+    spreektNiet: 'Inspreken lukt niet in deze browser. Typen kan altijd.',
+    plek: 'Typ hier je gedachte of herinnering…',
+    watDoen: 'Wat wil je ermee doen?',
+    eerstIets: 'Typ of vertel eerst iets.',
+    naarDagboek: 'Bewaren in het dagboek',
+    naarWolk: 'Loslaten als wolk',
+    ookBewaren: 'Bewaar de gedachte ook in mijn dagboek',
+    naarTuin: 'Geef het een plekje in de tuin'
+  },
+  bewaar: {
+    titel: 'Wanneer was dit?',
+    weetDag: 'Ik weet de dag',
+    leeftijd: 'Ongeveer mijn leeftijd',
+    datum: 'Datum',
+    speciaal: 'Dit is een speciale dag voor mij',
+    hoeOud: 'Hoe oud was je ongeveer?',
+    hoeOudPlek: 'Bijvoorbeeld: 2 of 3 jaar',
+    geboren: 'In welk jaar ben je geboren?',
+    geborenPlek: 'Bijvoorbeeld: 1971',
+    naam: 'Een titel, als je wilt',
+    naamPlek: 'Bijvoorbeeld: De fanfare',
+    waar: 'Waar was dit? Als je wilt',
+    waarPlek: 'Bijvoorbeeld: Moezeldreef, Utrecht',
+    wie: 'Wie hoort hierbij? Als je wilt',
+    foto: 'Foto toevoegen',
+    andereFoto: 'Andere foto',
+    fotoAlt: 'Gekozen foto',
+    watOpFoto: 'Wat zie je op de foto?',
+    watOpFotoPlek: 'Bijvoorbeeld: oma in de tuin, zomer 1974',
+    knop: 'Opslaan in het dagboek',
+    nieuweTitel: 'Nieuwe herinnering',
+    specialeTitel: 'Een speciale dag',
+    jong: 'jong',
+    vol: 'Het geheugen van deze demo is vol. Het moment is bewaard zonder foto.'
+  },
+  bordje: {
+    titel: 'Wil je er een bordje bij zetten?',
+    uitleg: 'Een bordje zegt alleen wat voor moment het was. Wat eronder ligt, kun alleen jij lezen.',
+    keuzes: ['Blij moment', 'Verdrietig moment', 'Zwaar moment', 'Dankbaar moment', 'Boos moment'],
+    geen: 'Geen bordje'
+  },
+  tuin: {
+    dagboekOpen: 'Dagboek openen',
+    schep: 'Geef iets een plekje',
+    plant: 'Een plekje in je tuin',
+    opgegraven: 'Opgegraven',
+    alleenJij: 'Alleen jij kunt dit lezen.',
+    terugleggen: 'Terugleggen',
+    loslaten: 'Loslaten als wolk',
+    loslatenUitleg: 'Anoniem, en het lost vanzelf op. Daarna is het echt weg.',
+    naarDagboek: 'Terug naar mijn dagboek',
+    losgelaten: 'Uit je tuin gehaald en losgelaten als wolk',
+    uitDeTuin: 'Uit de tuin',
+    robin: 'Roodborstje',
+    konijn: 'Konijntje',
+    vlinder: 'Vlinder',
+    uil: 'Uiltje'
+  },
+  dagboek: {
+    titel: 'Dagboek',
+    teller: '{nu} van {alle}',
+    inhoud: 'Inhoud',
+    leeg: 'Je dagboek is nog leeg. Tik onderaan op het plusje om je eerste herinnering te bewaren.',
+    vorige: 'Vorige',
+    volgende: 'Volgende',
+    nieuw: 'Nieuw moment toevoegen',
+    ikWas: 'Ik was ongeveer {leeftijd}',
+    rond: ' · rond {jaar}',
+    rondJaar: 'Rond {jaar}',
+    ongeveer: 'Ongeveer {leeftijd}',
+    waarWasJe: ' · Waar was je toen?',
+    speciaal: ' · speciale dag',
+    fotoAlt: 'Foto bij deze herinnering',
+    met: 'Met',
+    plekje: 'Geef het een plekje',
+    wijzigen: 'Wijzigen',
+    terughalen: 'Verwijderd moment terughalen',
+    waarWasJij: 'Waar was jij toen?',
+    vertel: 'Vertel waar je was',
+    wijzigTitel: 'Moment wijzigen',
+    veldTitel: 'Titel',
+    veldWaar: 'Waar was dit?',
+    veldTekst: 'Je herinnering',
+    zonderTitel: 'Zonder titel',
+    verwijderen: 'Verwijderen',
+    zeker: 'Weet je zeker dat je dit moment wilt verwijderen? Je kunt het nog 30 dagen terughalen.',
+    ja: 'Ja, verwijderen',
+    nee: 'Nee, bewaren'
+  },
+  inhoud: {
+    herinneringen: 'Herinneringen',
+    gedachten: 'Gedachten',
+    mensen: 'Mensen',
+    tijdlijn: 'Tijdlijn',
+    bladzijde: '1 bladzijde',
+    bladzijden: '{n} bladzijden',
+    gedachte: '1 gedachte',
+    gedachtenN: '{n} gedachten',
+    persoon: '1 persoon',
+    personen: '{n} personen',
+    vroegerNu: 'van vroeger naar nu',
+    alle: 'Alle herinneringen',
+    blz: 'blz. {n}',
+    afdrukken: 'Afdrukken of boek maken',
+    tijdlijnUitleg: 'Jouw leven, van vroeger naar nu.',
+    gedachtenUitleg: 'Je eigen gedachten die je wilde bewaren. Alleen voor jou.',
+    geenGedachten: 'Nog geen. Als je een gedachte loslaat als wolk, kun je aanvinken dat je hem ook hier wilt bewaren.',
+    jeGedachte: 'Je gedachte',
+    vandaag: 'Vandaag'
+  },
+  mensen: {
+    uitleg: 'De mensen in je herinneringen, elk met een eigen bladzijde.',
+    toevoegen: 'Persoon toevoegen',
+    nieuw: 'Nieuwe persoon',
+    wijzig: 'Persoon wijzigen',
+    hoeNoem: 'Hoe noem je deze persoon?',
+    hoeNoemPlek: 'Bijvoorbeeld: Opa',
+    wieVoorJou: 'Wie is dit voor jou?',
+    wieVoorJouPlek: 'Bijvoorbeeld: mijn oma',
+    verhaal: 'Wat wil je over deze persoon vertellen?',
+    zonderNaam: 'Zonder naam',
+    fotoAlt: 'Foto van deze persoon',
+    foto: 'Foto toevoegen',
+    andereFoto: 'Andere foto kiezen',
+    wijzigKnop: 'Naam of verhaal wijzigen',
+    herinneringenMet: 'Herinneringen met {naam}',
+    geen: 'Nog geen. Kies deze persoon bij "Wie hoort hierbij?" als je een moment bewaart.'
+  },
+  afdruk: {
+    titel: 'Afdrukken',
+    uitleg: 'Kies wat er in je boek komt.',
+    herinneringen: 'Herinneringen, met foto\'s',
+    mensen: 'Mensen',
+    gedachten: 'Gedachten',
+    pdf: 'Zelf afdrukken als pdf',
+    boek: 'Bestel een gedrukt boek',
+    pdfDemo: 'In de echte app krijg je nu een pdf om zelf af te drukken. In deze demo gebeurt er nog niets.',
+    boekDemo: 'In de echte app kies je nu een omslag en bestel je het boek. In deze demo gebeurt er nog niets.'
+  },
+  menu: {
+    titel: 'Menu',
+    account: 'Jouw account',
+    accountUitleg: 'Inloggen gaat met je e-mailadres en een code, zonder wachtwoord. Je blijft 30 dagen ingelogd. In deze demo hoeft dat niet.',
+    geboortejaar: 'Geboortejaar',
+    geboortejaarUitleg: 'Zo weet het dagboek waar een herinnering op je levenslijn hoort.',
+    instellingen: 'Instellingen',
+    groot: 'Grote letters',
+    geluid: 'Geluid',
+    geluidUitleg: 'Zachte wind, en krekels in de nacht',
+    knopje: 'Wolkenknopje',
+    links: 'Links',
+    rechts: 'Rechts',
+    openOp: 'De app opent op',
+    demo: 'Voor de demo',
+    nacht: 'Dag of nacht bekijken',
+    nachtUitleg: 'In de app volgt dit de klok',
+    nachtKeuzes: { klok: 'Volgt de klok', dag: 'Dag', nacht: 'Nacht' },
+    diertje: 'Diertje bij het bankje',
+    diertjeUitleg: 'Tik om het volgende te zien',
+    opnieuw: 'Demo opnieuw beginnen',
+    opnieuwUitleg: 'Wist alles wat je in deze demo hebt ingevuld',
+    opnieuwVraag: 'Alles wat je hebt ingevuld wordt gewist. Weet je het zeker?',
+    opnieuwJa: 'Ja, opnieuw beginnen',
+    opnieuwNee: 'Nee, bewaren',
+    over: 'Over de app',
+    hulp: 'Hulp nodig?',
+    hulplijnen: 'Hulplijnen',
+    gegevens: 'Wat gebeurt er met je gegevens?',
+    privacy: 'Privacy'
+  },
+  hulp: {
+    titel: 'Hulp nodig?',
+    intro: 'Deze app is een plek om te delen en te bewaren. Het is geen vervanging van professionele hulp. Gaat het niet goed met je, zoek dan altijd hulp bij een mens.',
+    lijnen: [
+      { kop: 'Direct gevaar', tekst: 'Bel het alarmnummer.', bel: [['Bel 112', '112']] },
+      { kop: '113 Zelfmoordpreventie', tekst: 'Dag en nacht, anoniem. Chatten kan via 113.nl.', bel: [['Bel 113', '113'], ['Bel gratis 0800-0113', '08000113']] },
+      { kop: 'De Luisterlijn', tekst: 'Dag en nacht een luisterend oor, voor als je je verhaal kwijt wilt.', bel: [['Bel 088 0767 000', '0880767000']] },
+      { kop: 'Je huisarts', tekst: 'Voor alles wat langer speelt. Buiten kantoortijd is er de huisartsenpost.', bel: [] }
+    ],
+    voet: 'Dit zijn Nederlandse nummers. In andere landen toont de app de hulplijnen van dat land.'
+  },
+  privacy: {
+    titel: 'Jouw gegevens',
+    intro: 'In het kort. De volledige privacyverklaring volgt in de echte app. In deze demo blijft alles wat je invult in je eigen browser.',
+    blokken: [
+      ['Je dagboek en je tuin zijn van jou', 'Niemand leest mee, tenzij je zelf iemand uitnodigt.'],
+      ['Wolkjes zijn anoniem en tijdelijk', 'Er staat geen naam bij. Als een wolkje oplost, is het ook bij ons weg.'],
+      ['Geen reclame, geen verkoop', 'We verkopen je gegevens niet en tonen geen advertenties. Inloggen gaat alleen met je e-mailadres.'],
+      ['Jij houdt de regie', 'Je kunt alles inzien, downloaden en voorgoed verwijderen.']
+    ]
+  },
+  welkom: {
+    titel: 'Welkom',
+    een: 'Een rustige plek voor je herinneringen en gedachten.',
+    twee: 'Deze app is geen vervanging van professionele hulp. Gaat het niet goed met je, zoek dan altijd hulp bij je huisarts of een hulplijn.',
+    begrepen: 'Ik begrijp het',
+    hulplijnen: 'Bekijk de hulplijnen',
+    gegevens: 'Wat gebeurt er met mijn gegevens?'
+  }
+};
+
+/* Voorbeeldinhoud, geschreven door de makers. Geen gedachten van echte gebruikers. */
+window.VOORBEELD = {
+  /* Per wolkje: vorm, links, boven, breedte, spiegelen (1 of -1), wanneer, tekst */
+  dekken: [
+    [
+      ['cum1', 10, 140, 236, 1, 'Vanochtend', 'Mijn dochter fietste vandaag voor het eerst zonder zijwieltjes.'],
+      ['small1', 220, 272, 156, 1, 'Een uur geleden', 'Waarom ruikt regen op warm asfalt zo lekker?'],
+      ['rain2', 20, 368, 204, 1, 'Vanmiddag · regenwolkje', 'Ik mis mijn vader vandaag meer dan anders.'],
+      ['long2', 138, 508, 240, 1, 'Zojuist', 'Ineens dacht ik aan de keuken van mijn oma.']
+    ],
+    [
+      ['long1', 16, 158, 250, 1, 'Vanochtend', 'De buurvrouw bracht zomaar soep. Ik ben er de hele dag blij van.'],
+      ['w2', 172, 258, 200, 1, 'Een uur geleden', 'Ik heb vandaag niets gedaan en het was precies genoeg.'],
+      ['cum2', 14, 372, 168, 1, 'Vanmiddag', 'De geur van zonnebrand, en ik ben weer acht op de camping.'],
+      ['regen', 116, 478, 236, -1, 'Zojuist · regenwolkje', 'Iedereen lijkt te weten wat hij wil. Ik nog steeds niet.']
+    ],
+    [
+      ['tower', 14, 128, 150, 1, 'Vanochtend', 'Na drie jaar eindelijk weer gezongen in een koor.'],
+      ['w1', 150, 290, 215, -1, 'Een uur geleden', 'Zou mijn kat weten dat het maandag is?'],
+      ['regen', 14, 408, 180, 1, 'Vanavond · regenwolkje', 'Het huis is zo stil sinds de kinderen de deur uit zijn.'],
+      ['cum3', 196, 470, 176, 1, 'Zojuist', 'Dat liedje op de radio. Meteen terug op de achterbank van onze oude auto.']
+    ]
+  ],
+  /* 's Nachts drijft er per wolkendek één nachtgedachte mee */
+  nacht: [
+    'Ik kan niet slapen, mijn hoofd zit vol.',
+    'Drie uur \'s nachts en ik bedenk antwoorden op een gesprek van vorige week.',
+    'Morgen is het gesprek. Ik wou dat het al voorbij was.'
+  ],
+  ver: [
+    [['small1', 'Mijn grootmoeder leerde me rijst wassen. Vandaag deed ik het voor het eerst alleen.', 'het Japans'], ['small2', 'De zee was vanochtend zo stil dat ik mijn eigen adem hoorde.', 'het Portugees'], ['long1', 'Mijn broer is vader geworden. Ik huil al de hele dag van geluk.', 'het Spaans']],
+    [['long1', 'Het regende op de markt en iedereen deelde zijn afdak met vreemden.', 'het Hindi'], ['small1', 'Ik heb vandaag mijn oude leraar bedankt. Hij wist nog wie ik was.', 'het Turks'], ['small2', 'Eerste sneeuw. Mijn hond begreep er niets van.', 'het Fins']],
+    [['small2', 'Ik mis de geur van het brood van mijn moeder.', 'het Arabisch'], ['long1', 'Vandaag voor het eerst alleen naar het café gegaan. Het was fijn.', 'het Koreaans'], ['small1', 'Mijn dochter vroeg of de maan ons volgt.', 'het Italiaans']]
+  ],
+  sterren: [
+    { id: 's1', left: 196, top: 238, tekst: 'Mijn zoon belde zomaar, alleen om te vragen hoe het ging.' },
+    { id: 's2', left: 110, top: 410, tekst: 'Vandaag zou mama jarig zijn geweest.' }
+  ],
+  haiku: 'Wasgoed aan de lijn\nde wind probeert elk hemd aan\nen laat ze weer los',
+  vraag: 'Welke geur brengt je terug naar vroeger?',
+  planten: [
+    { id: 'p1', soort: 'sprietje', left: 14, top: 596, w: 54, bordje: 'Zwaar moment', tekst: 'De ruzie met mijn broer, die we nooit hebben uitgepraat.' },
+    { id: 'p2', soort: 'bloem', left: 136, top: 536, w: 62, bordje: 'Dankbaar moment', tekst: 'Het jaar dat alles tegenzat, en wat het me toch gebracht heeft.' },
+    { id: 'p3', soort: 'boom', left: 262, top: 470, w: 108, bordje: 'Verdrietig moment', tekst: 'Het afscheid van ons oude huis.' }
+  ],
+  momenten: [
+    { id: 'e1', leeftijd: '2 of 3 jaar', plek: 'Moezeldreef, Utrecht', titel: 'Mijn allereerste herinnering', tekst: 'Ik keek uit het raam van het appartement in Utrecht en zag beneden voor het eerst een fanfare over straat lopen.' },
+    { id: 'e2', datum: '1997-01-04', toen: true, titel: 'De Elfstedentocht', tekst: 'Met het hele gezin onder een deken voor de televisie, vanaf vijf uur in de ochtend.', wie: ['p1'] },
+    { id: 'e3', datum: '2010-07-11', toen: true, titel: 'De WK-finale tegen Spanje', tekst: '', steun: 'Nederland tegen Spanje in Johannesburg: 0–1, na verlenging. Heel Nederland kleurde die dag oranje.' }
+  ],
+  gedachten: [
+    { id: 't1', tekst: 'Ik wil vaker gewoon even naar buiten kijken.', wanneer: 'Vorige week' }
+  ],
+  mensen: [
+    { id: 'p1', naam: 'Opa', wie: 'Mijn opa, kapper in Rotterdam', verhaal: 'Opa was kapper. Hij had ooit een kapperszaak in Rotterdam, De Onderduiker.\n\nHij knipte ook Bep van Klaveren, de bokser.', foto: '' }
+  ],
+  spreekVoorbeeld: 'Ineens dacht ik aan de zomers bij opa en oma.'
+};

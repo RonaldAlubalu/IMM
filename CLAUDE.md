@@ -60,6 +60,18 @@ Een rustige app in één getekend landschap: een **lucht** waar anonieme gedacht
 - Bijzondere dagen standaard jaarlijks herhalen? (voorstel: uit)
 - Hersteltermijn van 30 dagen voor verwijderde momenten akkoord?
 
+## De code van de demo
+
+Gewone HTML, CSS en JavaScript, zonder bouwstap: `index.html` openen is genoeg.
+
+- `js/teksten.js` – alle schermteksten (`TEKST`) en de voorbeeldinhoud (`VOORBEELD`). Nieuwe tekst komt hier, nooit los in `app.js`.
+- `js/app.js` – de logica. `P` is wat in de browser bewaard blijft (`localStorage`), `S` is de stand van het scherm. `teken()` tekent de lagen opnieuw; de wolkjes en de tuin worden apart opgebouwd (`bouwDek`, `bouwTuin`) zodat hun beweging niet opnieuw begint.
+- `js/geluid.js` – wind, krekels en kleine effecten, nagemaakt in code.
+- `css/app.css` – opmaak. Het scherm is 390 punten breed en wordt als geheel geschaald; de hoogte beweegt mee met de telefoon (700 tot 844).
+- `tests/eerste-minuut.js` – loopt de zeven stappen van "De eerste minuut" na op drie schermmaten. Draai dit na elke wijziging en bekijk de schermafbeeldingen.
+
+Nog niet gebouwd (staat wel in het prototype): het weer bij mij (storm, zon, windstil), ademmoment, winkeltje en stickers, delen met anderen, pincode, zijwaarts wandelen door de tuin.
+
 ## Werkwijze
 
 - De eigenaar is Nederlandstalig; antwoord in het Nederlands, kort en met het antwoord eerst.

@@ -1,0 +1,218 @@
+/* In My Memory – demo. Maten in "ontwerppunten": het scherm is 390 breed en wordt als geheel geschaald. */
+@font-face{font-family:Nunito;src:url(../assets/lettertypes/nunito-latin-wght-normal.woff2) format('woff2');font-weight:200 1000;font-display:swap}
+@font-face{font-family:Lora;src:url(../assets/lettertypes/lora-latin-wght-normal.woff2) format('woff2');font-weight:400 700;font-display:swap}
+
+:root{--lei:#3D4B5C;--lei-donker:#33414F;--papier:#FBF6EA;--zand:#EFE7D4;--warm:#7A4A3E;--bruin:#5A5142;--snip:15px;--gedachte:25px;--tekst:18px}
+.groot{--snip:17px;--gedachte:30px;--tekst:21px}
+
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#DCE8F0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--lei);-webkit-text-size-adjust:100%}
+button{font-family:inherit;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
+button:active{filter:brightness(.94)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid #7FA9CC;outline-offset:2px}
+a{color:var(--lei)}
+h1,p{margin:0}
+
+#scherm{position:absolute;width:390px;overflow:hidden;transform-origin:0 0;background:#BFD9EC;user-select:none;-webkit-user-select:none}
+#scherm.kader{border-radius:44px;box-shadow:0 0 0 10px #2E3742,0 24px 60px rgba(43,51,64,.3)}
+input,textarea{user-select:text;-webkit-user-select:text}
+
+/* De wereld: luchttegel boven, tuintegel onder */
+#wereld{position:absolute;left:0;top:0;width:390px;height:1688px;transition:transform 1s ease;touch-action:none}
+.tegel{position:absolute;left:0;width:390px;height:844px;object-fit:cover;pointer-events:none}
+.nachttegel{opacity:0;transition:opacity 1.6s ease}
+#schemer{position:absolute;left:0;top:0;width:390px;height:1688px;pointer-events:none;opacity:0;transition:opacity 1.6s ease;background:linear-gradient(180deg,rgba(255,170,150,.18) 0,rgba(255,176,120,.5) 42%,rgba(255,190,140,.2) 60%,rgba(255,190,150,.12) 100%)}
+#lucht{position:absolute;left:0;width:390px}
+#tuin{position:absolute;left:0;top:844px;width:390px;height:844px}
+.kaal{position:absolute;border:0;padding:0;background:none}
+
+#hemel{width:112px;height:112px;left:262px}
+#hemel img{position:absolute;transition:opacity 1.6s ease}
+#zon{left:4px;top:4px;width:104px}
+#maan{left:16px;top:14px;width:82px;opacity:0}
+
+.wolk{color:var(--lei-donker);transition:opacity 1.2s ease}
+.wolk.weg{opacity:0!important;pointer-events:none}
+.wolkbeeld{position:absolute;left:0;top:0;width:100%;height:100%;transition:filter 1.6s ease}
+.nacht .wolkbeeld{filter:brightness(.8) saturate(.7)}
+.teken{position:absolute;right:6px;top:-10px;width:46px;opacity:0;transition:opacity .8s ease}
+.flard{position:absolute;left:30px;right:28px;text-align:center;font-size:var(--snip);line-height:1.3;font-weight:600}
+.ver{opacity:.62}
+.puntjes{position:absolute;left:0;right:0;top:46%;text-align:center;font-size:20px;line-height:1;letter-spacing:5px;font-weight:600;color:#7C8A9A}
+.eigenlucht{left:84px;width:222px;height:78px}
+.eigenlucht span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;font-family:Lora,Georgia,serif;font-size:17px;font-weight:500;color:#4A5B6E}
+.ster{width:210px;display:flex;align-items:center;gap:8px;text-align:left;color:#fff;font-size:16px;line-height:21px;font-weight:700;transition:opacity 1.6s ease}
+.ster img{width:40px;filter:drop-shadow(0 0 10px rgba(255,220,140,.9))}
+
+/* Tuin */
+#boek{left:186px;top:222px;width:112px;height:92px}
+#boek span{position:absolute;left:6px;top:8px;width:100px;height:76px;border-radius:50%;background:rgba(255,240,190,.55);filter:blur(14px);transition:background 1.6s ease}
+.nacht #boek span{background:rgba(255,214,140,.8)}
+#boek img{position:absolute;left:8px;top:6px;width:96px}
+#schep{left:34px;top:322px;width:100px;height:110px;display:flex;align-items:center;justify-content:center}
+#schep img{width:104px;transform:rotate(108deg)}
+.plant{width:120px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.plant span{padding:3px 10px;border-radius:10px;background:rgba(255,255,255,.5);font-size:13px;line-height:16px;font-weight:700;color:#33414F;white-space:nowrap}
+.dier{transition:opacity .4s ease}
+.onzichtbaar{opacity:0!important;pointer-events:none!important}
+#vuurvliegjes{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
+#vuurvliegjes img{position:absolute;filter:drop-shadow(0 0 8px rgba(255,230,120,.95))}
+
+/* Vaste knoppen */
+.zacht{background:rgba(255,255,255,.68);border:0;color:var(--lei)}
+#boven{position:absolute;left:16px;right:16px;top:16px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+#boven>*{pointer-events:auto}
+#munten{display:flex;align-items:center;gap:6px;height:44px;padding:0 14px 0 8px;border-radius:22px;font-size:17px;font-weight:700}
+#munten img{width:28px;height:28px}
+#menuknop{width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center}
+#wind{position:absolute;bottom:170px;width:56px;height:56px;border-radius:28px;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease}
+#wind img{position:absolute;right:-4px;top:-4px;width:22px;height:22px}
+#onder{position:absolute;left:16px;right:16px;bottom:24px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+#onder>*{pointer-events:auto}
+.balkknop{width:92px;height:64px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:15px;font-weight:700}
+.balkknop svg{transition:transform .6s ease}
+#deel{width:88px;height:88px;border:3px solid rgba(255,255,255,.8);border-radius:44px;background:rgba(246,210,191,.9);color:#4A2F28;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(43,51,64,.12);touch-action:none;-webkit-touch-callout:none}
+.zweef{position:absolute;left:16px;right:16px;display:flex;justify-content:center;pointer-events:none}
+.zweef span{padding:9px 16px;border-radius:18px;background:rgba(255,255,255,.72);font-size:16px;line-height:22px;font-weight:700;text-align:center;color:var(--lei-donker)}
+#bericht{top:76px}
+#tip{bottom:124px}
+#tip span{background:rgba(255,255,255,.6);font-size:15px}
+#bries{position:absolute;inset:0;pointer-events:none}
+#bries img{position:absolute;left:0;opacity:0}
+
+/* Lagen boven het landschap */
+.houder{position:absolute;inset:0;pointer-events:none}
+.houder>*{pointer-events:auto}
+.laag{position:absolute;inset:0;box-sizing:border-box;display:flex;flex-direction:column}
+.blad{padding:20px;background:var(--papier);gap:12px;overflow-y:auto}
+.blad.nieuw{animation:pop .3s ease-out both}
+.kop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0}
+.kop h1,.titel{font-family:Lora,Georgia,serif;font-size:26px;font-weight:600;color:var(--lei-donker)}
+.sluit{height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--lei);font-size:16px;font-weight:700;color:#fff;flex-shrink:0}
+.uitleg{font-size:16px;line-height:23px;font-weight:600;color:var(--bruin)}
+.klein{font-size:14px;line-height:20px;font-weight:600;color:var(--bruin)}
+.kopje{margin-top:6px;font-size:16px;font-weight:700;color:var(--bruin)}
+.lopend{font-size:17px;line-height:25px;font-weight:600}
+.groteknop{min-height:58px;flex-shrink:0;padding:6px 14px;border:0;border-radius:20px;font-size:18px;font-weight:700}
+.warm{background:var(--warm);color:#fff}
+.donker{background:var(--lei);color:#fff}
+.licht{background:#fff;color:var(--lei);border:2px solid #8A7B5C}
+.blauw{background:#fff;box-shadow:inset 0 0 0 2px #7FA9CC;color:#1F3A55}
+.groen{background:#fff;box-shadow:inset 0 0 0 2px #6FA36A;color:#24482A}
+.groteknop small{display:block;font-size:14px;font-weight:600}
+.tekstknop{min-height:44px;flex-shrink:0;border:0;background:none;font-size:16px;font-weight:700;color:#4A5565}
+.pil{min-height:48px;padding:0 16px;border:2px solid #8A7B5C;border-radius:24px;background:#fff;font-size:16px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.pil.zand{border:0;background:var(--zand)}
+.pil.gekozen{border:0;background:var(--lei);color:#fff}
+.rij{min-height:60px;flex-shrink:0;padding:8px 18px;border:0;border-radius:18px;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;font-size:17px;font-weight:700}
+.rij small{display:block;font-size:14px;font-weight:600;color:var(--bruin)}
+.rij b{font-size:16px;font-weight:700;color:#6B3A2E;white-space:nowrap}
+.kaart{padding:16px 18px;border-radius:18px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.kaart.zand{background:var(--zand)}
+.kaart strong{font-size:18px;font-weight:700}
+.bel{align-self:flex-start;min-height:48px;padding:0 18px;border-radius:24px;background:var(--lei);color:#fff;display:flex;align-items:center;font-size:17px;font-weight:700;text-decoration:none}
+label.veld{font-size:16px;font-weight:700}
+input[type=text],input[type=date],textarea{box-sizing:border-box;width:100%;flex-shrink:0;border:2px solid #C9BC9E;border-radius:16px;background:#fff;font-family:Nunito,system-ui,sans-serif;color:var(--lei-donker)}
+input[type=text],input[type=date]{height:56px;padding:0 14px;font-size:18px;font-weight:600}
+textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
+.vink{display:flex;align-items:center;gap:12px;min-height:48px;font-size:16px;font-weight:700;cursor:pointer}
+.vink input{width:26px;height:26px;flex-shrink:0;accent-color:var(--warm)}
+.twee{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex-shrink:0}
+.keuze{min-height:52px;padding:4px 8px;border:0;border-radius:16px;font-size:16px;font-weight:700;background:var(--zand)}
+.keuze.gekozen{background:var(--lei);color:#fff}
+.wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.verborgen{position:absolute;width:1px;height:1px;opacity:0}
+
+/* Een wolkje geopend */
+#open{background:rgba(235,243,250,.82);justify-content:center;gap:12px;padding:0 24px}
+#open .wolkje{width:260px;align-self:center;margin-bottom:-66px}
+#open .vel{position:relative;padding:28px 26px 24px;border-radius:40px;background:#FDFDFE;box-shadow:0 14px 30px rgba(60,90,120,.2);display:flex;flex-direction:column;gap:16px}
+#open.nieuw .wolkje,#open.nieuw .vel{animation:pop .5s ease-out both}
+.gedachte{font-family:Lora,Georgia,serif;font-size:var(--gedachte);line-height:1.4;font-weight:500;color:var(--lei-donker);white-space:pre-line;user-select:text;-webkit-user-select:text}
+.meta{font-size:16px;font-weight:700;color:#4A5565}
+.voorlees{align-self:flex-start;height:48px;padding:0 18px 0 12px;border:2px solid var(--lei);border-radius:24px;background:#fff;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700}
+.gezegd{min-height:24px;text-align:center;font-size:17px;font-weight:700;color:var(--lei-donker)}
+.gebaar{min-height:66px;padding:6px 10px;border:0;border-radius:20px;background:#fff;display:flex;align-items:center;gap:10px;text-align:left;font-size:15px;font-weight:700}
+.gebaar.gekozen{box-shadow:inset 0 0 0 2px #7FA9CC}
+.gebaar img{width:46px;flex-shrink:0}
+.gebaar small{display:block;font-size:13px;font-weight:700;color:#4A5565}
+.rond{height:56px;border-radius:28px;font-size:17px;font-weight:700}
+.rond.rand{border:2px solid #5B6676;background:rgba(255,255,255,.8)}
+.rond.vol{border:0;background:var(--lei);color:#fff}
+.meld{align-self:center;min-height:44px;padding:0 16px;border:0;background:none;font-size:15px;font-weight:700;color:#4A5565;text-decoration:underline}
+.reden{min-height:52px;padding:0 18px;border:0;border-radius:18px;background:#fff;text-align:left;font-size:17px;font-weight:700}
+
+/* Opgegraven */
+#gegraven{background:rgba(40,60,40,.45);justify-content:center;padding:0 24px}
+#gegraven .vel{padding:26px;border-radius:32px;background:var(--papier);display:flex;flex-direction:column;gap:14px}
+#gegraven.nieuw .vel{animation:pop .4s ease-out both}
+.etiket{font-size:15px;font-weight:700;color:#8A2A25;text-transform:uppercase;letter-spacing:.2px}
+
+/* Schrijfvel */
+.schuif{background:rgba(43,51,64,.45);justify-content:flex-end}
+.schuif .vel{box-sizing:border-box;max-height:calc(100% - 32px);overflow-y:auto;padding:22px 20px 20px;border-radius:32px 32px 0 0;background:var(--papier);display:flex;flex-direction:column;gap:12px}
+.schuif.nieuw .vel{animation:rijs .45s ease-out both}
+.mic{width:52px;height:52px;flex-shrink:0;border:0;border-radius:26px;background:#F6D2BF;color:#4A2F28;display:flex;align-items:center;justify-content:center}
+.mic.loopt{background:#E9B49C}
+.opname{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;color:#6B3A2E}
+.opname i{width:14px;height:14px;border-radius:7px;background:#C9795F;animation:puls 1.4s ease-in-out infinite}
+.fotorij{display:flex;gap:12px;align-items:center}
+.fotorij img{width:84px;height:84px;border-radius:14px;object-fit:cover;border:4px solid #fff;box-shadow:0 3px 8px rgba(43,51,64,.2)}
+.fotoknop{flex-grow:1;min-height:56px;padding:0 16px;border-radius:16px;border:2px dashed #8A7B5C;background:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;font-weight:700;cursor:pointer;position:relative}
+
+/* Dagboek */
+#dagboek{position:absolute;inset:0;box-sizing:border-box;padding:20px 20px 0;background:var(--papier);display:flex;flex-direction:column;gap:16px;transform:perspective(1400px) rotateY(-96deg);transform-origin:left center;opacity:0;pointer-events:none;transition:transform .7s ease,opacity .45s ease;overflow:hidden}
+#dagboek.open{transform:perspective(1400px) rotateY(0);opacity:1;pointer-events:auto}
+#dagboek .rug{height:10px;margin:-20px -20px 0;background:#A8322C;flex-shrink:0}
+#dagboek h1{line-height:1.1}
+#dagboek h1 small{display:block;font-family:Nunito,sans-serif;font-size:15px;font-weight:700;color:var(--bruin)}
+.lint{height:44px;padding:0 16px 0 12px;border:0;border-radius:22px;background:var(--zand);display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700}
+.leesvlak{flex-grow:1;min-height:0;overflow-y:auto;perspective:1200px}
+.bladzijde{box-sizing:border-box;min-height:100%;padding:20px 18px 20px 22px;border-radius:6px 18px 18px 6px;background:#FFFDF6;box-shadow:inset 7px 0 10px -7px rgba(90,70,40,.3),0 2px 8px rgba(90,70,40,.1);display:flex;flex-direction:column;gap:10px;transform-origin:left center}
+.bladzijde.n{animation:blzn .45s ease-out both}
+.bladzijde.p{animation:blzp .45s ease-out both}
+.bladzijde .plek{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:600;color:var(--bruin)}
+.bladzijde h2{margin:0;font-family:Lora,Georgia,serif;font-size:20px;line-height:1.3;font-weight:600;color:var(--lei-donker)}
+.bladzijde .verhaal{font-size:var(--tekst);line-height:1.45;font-weight:600;white-space:pre-line;user-select:text;-webkit-user-select:text}
+.bladzijde .foto{width:100%;max-height:220px;object-fit:cover;box-sizing:border-box;border:6px solid #fff;border-radius:14px;box-shadow:0 3px 10px rgba(43,51,64,.18)}
+.bijschrift{font-size:16px;font-weight:600;color:var(--bruin)}
+.pil.tuinpil{border-color:#4E7A4A;color:#24482A;padding-left:12px}
+.leegboek{margin-top:40px;text-align:center;font-family:Lora,Georgia,serif;font-size:22px;line-height:32px;color:var(--bruin)}
+.blader{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:20px;flex-shrink:0}
+.blader .zij{height:60px;padding:0 18px;border:0;border-radius:20px;background:var(--zand);display:flex;align-items:center;gap:6px;font-size:17px;font-weight:700}
+.blader .zij.dof{opacity:.35}
+.plus{width:64px;height:64px;flex-shrink:0;border:3px solid #fff;border-radius:32px;background:#F6D2BF;color:#4A2F28;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(90,70,40,.18)}
+.sprong{position:absolute;inset:0;z-index:2}
+.hoofdstuk{min-height:60px;flex-shrink:0;padding:8px 16px;border:0;border-bottom:2px dotted #D9CDB2;background:none;display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-align:left;font-family:Lora,Georgia,serif;font-size:21px;font-weight:600;color:var(--lei-donker)}
+.hoofdstuk.regel{min-height:56px;font-size:19px;font-weight:500}
+.hoofdstuk small{font-family:Nunito,sans-serif;font-size:16px;font-weight:700;color:var(--bruin);white-space:nowrap}
+.lijn{display:flex;flex-direction:column;border-left:3px solid #D9CDB2;margin-left:10px}
+.lijn button{position:relative;min-height:76px;padding:10px 8px 10px 24px;border:0;background:none;display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:left;color:var(--lei-donker)}
+.lijn i{position:absolute;left:-10px;top:28px;width:14px;height:14px;border-radius:50%;background:var(--warm);border:3px solid var(--papier)}
+.lijn b{font-size:20px;font-weight:700;color:var(--warm)}
+.lijn span{font-family:Lora,Georgia,serif;font-size:18px;font-weight:500}
+.persoonrij{min-height:68px;flex-shrink:0;padding:10px 16px;border:0;border-radius:18px;background:#fff;text-align:left;font-family:Lora,Georgia,serif;font-size:20px;font-weight:600;color:var(--lei-donker)}
+.persoonrij small{display:block;font-family:Nunito,sans-serif;font-size:15px;font-weight:600;color:var(--bruin)}
+.serif{font-family:Lora,Georgia,serif;font-weight:500;color:var(--lei-donker)}
+
+#welkom{background:rgba(235,243,250,.9);justify-content:center;padding:0 24px}
+#welkom .vel{padding:28px 24px 22px;border-radius:32px;background:var(--papier);box-shadow:0 14px 30px rgba(60,90,120,.2);display:flex;flex-direction:column;gap:14px}
+
+@keyframes drijf{from{transform:translateX(0)}to{transform:translateX(34px)}}
+@keyframes waai{from{transform:translateX(-430px)}to{transform:translateX(0)}}
+@keyframes uit{from{transform:translateX(0);opacity:1}to{transform:translateX(470px) translateY(-24px);opacity:0}}
+@keyframes bries{0%{transform:translateX(-240px);opacity:0}25%{opacity:1}100%{transform:translateX(480px);opacity:0}}
+@keyframes stijg{from{transform:translateY(240px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes rijs{from{transform:translateY(240px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes vervaag{0%{opacity:0}8%,78%{opacity:1}100%{opacity:0}}
+@keyframes puls{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes blzn{from{transform:translateX(46px) rotateY(-28deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes blzp{from{transform:translateX(-46px) rotateY(28deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes vlieg{0%{transform:translate(0,0) scaleX(-1);opacity:1}100%{transform:translate(300px,-250px) scaleX(-1);opacity:0}}
+@keyframes vliegterug{0%{transform:translate(300px,-250px);opacity:0}20%{opacity:1}92%{transform:translate(0,0);opacity:1}100%{transform:translate(0,0);opacity:0}}
+@keyframes hupweg{0%{transform:translate(0,0) scaleX(-1);opacity:1}25%{transform:translate(-85px,-20px) scaleX(-1)}50%{transform:translate(-170px,0) scaleX(-1)}75%{transform:translate(-255px,-20px) scaleX(-1);opacity:1}100%{transform:translate(-350px,0) scaleX(-1);opacity:0}}
+@keyframes hupterug{0%{transform:translate(-350px,0);opacity:0}25%{transform:translate(-255px,-20px);opacity:1}50%{transform:translate(-170px,0)}75%{transform:translate(-85px,-20px)}92%{transform:translate(0,0);opacity:1}100%{transform:translate(0,0);opacity:0}}
+@keyframes fladder{0%{transform:translate(0,0)}25%{transform:translate(120px,-40px)}50%{transform:translate(230px,30px)}75%{transform:translate(110px,90px)}100%{transform:translate(0,0)}}
+@keyframes klap{from{transform:scaleX(1)}to{transform:scaleX(.3)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
