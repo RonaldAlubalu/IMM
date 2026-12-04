@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>In My Memory, interactief prototype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:wght@500;600&family=Nunito:wght@600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#3D4B5C}a:hover{color:#10151C}
+button{font-family:inherit;cursor:pointer}
+button:active{filter:brightness(.92)}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(34px)}}
+@keyframes blow0{from{transform:translateX(-430px)}to{transform:translateX(0)}}
+@keyframes blow1{from{transform:translateX(-430px)}to{transform:translateX(0)}}
+@keyframes tipfade{0%{opacity:0}8%,75%{opacity:1}100%{opacity:0}}
+@keyframes note0{0%{opacity:0}8%,78%{opacity:1}100%{opacity:0}}
+@keyframes note1{0%{opacity:0}8%,78%{opacity:1}100%{opacity:0}}
+@keyframes rain{from{background-position:0 0}to{background-position:-18px 120px}}
+@keyframes flash{0%,91%,100%{opacity:0}93%{opacity:.26}95%{opacity:.04}96.5%{opacity:.18}}
+@keyframes zap0{0%{opacity:0}12%{opacity:.5}100%{opacity:0}}
+@keyframes zap1{0%{opacity:0}12%{opacity:.5}100%{opacity:0}}
+@keyframes out{from{transform:translateX(0);opacity:1}to{transform:translateX(470px) translateY(-24px);opacity:0}}
+@keyframes breeze{0%{transform:translateX(-240px);opacity:0}25%{opacity:1}100%{transform:translateX(480px);opacity:0}}
+@keyframes fly{0%{transform:translate(0,0) scaleX(-1);opacity:1}100%{transform:translate(300px,-250px) scaleX(-1);opacity:0}}
+@keyframes flyback{0%{transform:translate(300px,-250px);opacity:0}20%{opacity:1}92%{transform:translate(0,0);opacity:1}100%{transform:translate(0,0);opacity:0}}
+@keyframes pgn0{from{transform:translateX(46px) rotateY(-28deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes pgn1{from{transform:translateX(46px) rotateY(-28deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes pgp0{from{transform:translateX(-46px) rotateY(28deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes pgp1{from{transform:translateX(-46px) rotateY(28deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes hopaway{0%{transform:translate(0,0) scaleX(-1);opacity:1}25%{transform:translate(-85px,-20px) scaleX(-1)}50%{transform:translate(-170px,0) scaleX(-1)}75%{transform:translate(-255px,-20px) scaleX(-1);opacity:1}100%{transform:translate(-350px,0) scaleX(-1);opacity:0}}
+@keyframes hopback{0%{transform:translate(-350px,0);opacity:0}25%{transform:translate(-255px,-20px);opacity:1}50%{transform:translate(-170px,0)}75%{transform:translate(-85px,-20px)}92%{transform:translate(0,0);opacity:1}100%{transform:translate(0,0);opacity:0}}
+@keyframes flutter{0%{transform:translate(0,0)}25%{transform:translate(120px,-40px)}50%{transform:translate(230px,30px)}75%{transform:translate(110px,90px)}100%{transform:translate(0,0)}}
+@keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.3)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes rise{from{transform:translateY(240px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes breathe{0%,100%{transform:scale(.7)}50%{transform:scale(1.25)}}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; font-family: Nunito, system-ui, sans-serif; color: #3D4B5C; background: #BFD9EC">
+
+<div style="position: absolute; left: 0; top: 0; width: 390px; height: 1688px; transform: translateY({{worldY}}px); transition: transform 1s ease">
+<img src="/_blob/f6e563f5f11201f77da427b37c50e281" alt="" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; object-fit: cover">
+<img src="/_blob/dc06ef32fb5b2a61924c9bf897572bac" alt="" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; object-fit: cover; opacity: {{nightOpacity}}; transition: opacity 1.6s ease">
+<img src="/_blob/04cdd270db5700ceef271efbcfca4113" alt="" style="position: absolute; left: 0; top: 844px; width: 390px; height: 844px; object-fit: cover">
+<img src="/_blob/6fa8b25ad0104ef4ed20b898e07283d2" alt="" style="position: absolute; left: 0; top: 844px; width: 390px; height: 844px; object-fit: cover; opacity: {{nightOpacity}}; transition: opacity 1.6s ease">
+
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 1688px; background: {{skyTint}}; transition: background 2.2s ease; pointer-events: none"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 1688px; background-image: repeating-linear-gradient(98deg, transparent 0 17px, rgba(255,255,255,0.2) 17px 18px); background-size: 120px 120px; opacity: {{rainOp}}; transition: opacity 2.2s ease; animation: rain 0.7s linear infinite; pointer-events: none"></div>
+<button aria-label="Geef wat zon door aan iemand bij wie het stormt" onClick="{{ passSun }}" style="position: absolute; left: 45px; top: 440px; width: 300px; height: 140px; border: 0; padding: 0; background: none; opacity: {{bowOp}}; pointer-events: {{bowPe}}; transition: opacity 2.2s ease">
+<img src="/_blob/61938c5b9fb35c98d499f2421cc37cd0" alt="" style="width: 300px">
+</button>
+
+<button aria-label="Ademmoment starten" onClick="{{ startBreath }}" style="position: absolute; left: 262px; top: 70px; width: 112px; height: 112px; border: 0; padding: 0; background: none">
+<img src="/_blob/b6011e68fe1e1565c18986e418fbb9d8" alt="" style="position: absolute; left: 4px; top: 4px; width: 104px; opacity: {{dayOpacity}}; transition: opacity 1.6s ease">
+<img src="/_blob/48c96cb763cecb79e70d0c043a132360" alt="" style="position: absolute; left: 16px; top: 14px; width: 82px; opacity: {{nightOpacity}}; transition: opacity 1.6s ease">
+</button>
+
+<sc-for list="{{ fars }}" as="far" hint-placeholder-count="3">
+<button aria-label="Een gedachte van ver weg" onClick="{{ far.open }}" style="position: absolute; left: {{far.left}}px; top: {{far.top}}px; width: {{far.w}}px; height: {{far.h}}px; border: 0; padding: 0; background: none; opacity: {{far.opacity}}; pointer-events: {{far.pe}}; transition: opacity 1.2s ease; animation: {{far.anim}}">
+<img src="{{ far.img }}" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform: scaleX({{far.flip}}); filter: {{cloudFilter}}; transition: filter 1.6s ease">
+<span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 46%; text-align: center; font-size: 20px; line-height: 1; letter-spacing: 5px; font-weight: 600; color: #7C8A9A">···</span>
+</button>
+</sc-for>
+
+<sc-for list="{{ stars }}" as="star" hint-placeholder-count="2">
+<button onClick="{{ star.open }}" style="position: absolute; left: {{star.left}}px; top: {{star.top}}px; width: 210px; border: 0; padding: 0; background: none; display: flex; align-items: center; gap: 8px; text-align: left; color: #FFFFFF; opacity: {{nightOpacity}}; pointer-events: {{starPe}}; transition: opacity 1.6s ease">
+<img src="/_blob/0659748aafda72a50a2b3a3d7c329062" alt="" style="width: 40px; filter: drop-shadow(0 0 10px rgba(255,220,140,0.9))">
+<span style="font-size: 16px; line-height: 21px; font-weight: 700">{{star.snippet}}</span>
+</button>
+</sc-for>
+
+<button aria-label="Een wolkje van de lucht zelf" onClick="{{ openApp }}" style="position: absolute; left: 84px; top: 500px; width: 222px; height: 78px; border: 0; padding: 0; background: none; opacity: {{appOp}}; pointer-events: {{appPe}}; transition: opacity 1.2s ease; animation: {{appAnim}}">
+<img src="/_blob/635e38e8a70d8531527c3ec6a27047d3" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; filter: {{cloudFilter}}">
+<span style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 6px; font-family: Lora, Georgia, serif; font-style: italic; font-size: 17px; font-weight: 500; color: #4A5B6E">
+<img src="/_blob/3352d802bd67b750c3a8176f6268693c" alt="" style="width: 18px">
+{{appLabel}}
+</span>
+</button>
+
+<sc-for list="{{ clouds }}" as="cloud" hint-placeholder-count="4">
+<button onClick="{{ cloud.open }}" style="position: absolute; left: {{cloud.left}}px; top: {{cloud.top}}px; width: {{cloud.w}}px; height: {{cloud.h}}px; border: 0; padding: 0; background: none; color: #33414F; animation: {{cloud.anim}}; opacity: {{cloud.opacity}}; pointer-events: {{cloud.pe}}; transition: opacity 1.2s ease">
+<img src="{{ cloud.img }}" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform: scaleX({{cloud.flip}}); filter: {{cloudFilter}}; transition: filter 1.6s ease">
+<img src="{{ cloud.badgeImg }}" alt="" style="position: absolute; right: 6px; top: -10px; width: 46px; opacity: {{cloud.badge}}; transition: opacity 0.8s ease">
+<span style="position: absolute; left: 30px; right: 28px; top: {{cloud.ty}}; text-align: center; font-size: {{fsSnip}}px; line-height: 1.3; font-weight: 600; color: {{cloud.ink}}">{{cloud.snippet}}</span>
+</button>
+</sc-for>
+
+<div style="position: absolute; left: 0; top: 844px; width: 390px; height: 844px">
+<button aria-label="Dagboek openen" onClick="{{ openDiary }}" style="position: absolute; left: 186px; top: 222px; width: 112px; height: 92px; border: 0; padding: 0; background: none">
+<span style="position: absolute; left: 6px; top: 8px; width: 100px; height: 76px; border-radius: 50%; background: rgba(255,240,190,0.55); filter: blur(14px)"></span>
+<img src="/_blob/e9d9cf186efdc5f3f91fbb740fdde301" alt="" style="position: absolute; left: 8px; top: 6px; width: 96px">
+</button>
+<button aria-label="Geef iets een plekje" onClick="{{ startPlace }}" style="position: absolute; left: 34px; top: 322px; width: 100px; height: 110px; border: 0; padding: 0; background: none; display: flex; align-items: center; justify-content: center">
+<img src="/_blob/02be609c37c4875a65ee325dc15e616b" alt="" style="width: 104px; transform: rotate(108deg)">
+</button>
+<sc-for list="{{ plants }}" as="plant" hint-placeholder-count="3">
+<button onClick="{{ plant.dig }}" style="position: absolute; left: {{plant.left}}px; top: {{plant.top}}px; width: {{plant.box}}px; border: 0; padding: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 4px; animation: {{plant.anim}}">
+<img src="{{ plant.img }}" alt="" style="width: {{plant.w}}px">
+<span style="padding: 3px 10px; border-radius: 10px; background: rgba(255,255,255,0.5); font-size: 13px; line-height: 16px; font-weight: 700; color: #26331F; white-space: nowrap">{{plant.sign}}</span>
+</button>
+</sc-for>
+<button aria-label="Konijntje" onClick="{{ rabbitTap }}" style="position: absolute; left: 280px; top: 636px; width: 70px; height: 72px; border: 0; padding: 0; background: none; opacity: {{rabbitOp}}; pointer-events: {{rabbitPe}}; transition: opacity 0.3s ease">
+<img src="/_blob/74c0e4bc129e7f5026b5c74cb4850783" alt="" style="width: 64px">
+</button>
+<img src="/_blob/4232a7ac1f48a22fc068fcc876dc0d43" alt="" style="position: absolute; left: 274px; top: 650px; width: 78px; opacity: 0; pointer-events: none; animation: {{rabbitHop}}">
+<div aria-hidden="true" style="position: absolute; left: 40px; top: 470px; width: 44px; opacity: {{flyOp}}; transition: opacity 1s ease; pointer-events: none; animation: flutter 16s ease-in-out infinite">
+<img src="/_blob/2cd7f3c073deb34348abf6a91ad1c0a5" alt="" style="width: 44px; animation: flap 0.45s ease-in-out infinite alternate">
+</div>
+<button aria-label="Uiltje" onClick="{{ owlTap }}" style="position: absolute; left: 40px; top: 148px; width: 56px; height: 66px; border: 0; padding: 0; background: none; opacity: {{owlOp}}; pointer-events: {{owlPe}}; transition: opacity 1.6s ease">
+<img src="{{ owlImg }}" alt="" style="width: 46px">
+</button>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; opacity: {{nightOpacity}}; transition: opacity 1.6s ease; pointer-events: none">
+<img src="/_blob/d9349aa55d1f929d9af70cde39cb25ee" alt="" style="position: absolute; left: 200px; top: 520px; width: 26px; filter: drop-shadow(0 0 8px rgba(255,230,120,0.95)); animation: flutter 24s ease-in-out infinite, pulse 2.6s ease-in-out infinite">
+<img src="/_blob/d9349aa55d1f929d9af70cde39cb25ee" alt="" style="position: absolute; left: 70px; top: 600px; width: 22px; filter: drop-shadow(0 0 8px rgba(255,230,120,0.95)); animation: flutter 31s ease-in-out -9s infinite, pulse 3.1s ease-in-out infinite">
+</div>
+<button aria-label="Roodborstje" onClick="{{ robinTap }}" style="position: absolute; left: 38px; top: 164px; width: 58px; height: 48px; border: 0; padding: 0; background: none; opacity: {{robinOp}}; pointer-events: {{robinPe}}; transition: opacity 0.4s ease">
+<img src="/_blob/cd725cbb5e1d904e17eb6bfec8ac5c3f" alt="" style="width: 48px">
+</button>
+<img src="/_blob/d4f42cddcfaac65deed7a29d8ab18539" alt="" style="position: absolute; left: 30px; top: 140px; width: 66px; opacity: 0; pointer-events: none; animation: {{robinFly}}">
+</div>
+</div>
+
+<div style="position: absolute; left: 16px; right: 16px; top: 16px; display: flex; justify-content: space-between; align-items: center">
+<div style="display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px 0 8px; border-radius: 22px; background: rgba(255,255,255,0.68)" aria-label="Muntjes">
+<img src="/_blob/1335cf6011b8f4a08b51a96e5c0f7df4" alt="" style="width: 28px; height: 28px">
+<span style="font-size: 17px; font-weight: 700">{{coins}}</span>
+</div>
+<button aria-label="Menu en account" onClick="{{ openMenu }}" style="width: 48px; height: 48px; border: 0; border-radius: 24px; background: rgba(255,255,255,0.68); color: #3D4B5C; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.5"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>
+</button>
+</div>
+
+<sc-if value="{{ calmSky }}" hint-placeholder-val="{{ true }}">
+<button aria-label="Nieuwe wolken voor 1 muntje" onClick="{{ refresh }}" style="position: absolute; {{sideProp}}: 14px; top: 618px; width: 56px; height: 56px; border: 0; border-radius: 28px; background: rgba(255,255,255,0.68); color: #3D4B5C; display: flex; align-items: center; justify-content: center; box-shadow: none">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h6"></path></svg>
+<img src="/_blob/1335cf6011b8f4a08b51a96e5c0f7df4" alt="" style="position: absolute; right: -4px; top: -4px; width: 22px; height: 22px">
+</button>
+</sc-if>
+
+<sc-if value="{{ gust }}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
+<img src="/_blob/53c6258c14de24b261f60a39b9418715" alt="" style="position: absolute; left: 0; top: 200px; width: 280px; opacity: 0; animation: breeze 1.7s ease-in-out both">
+<img src="/_blob/53c6258c14de24b261f60a39b9418715" alt="" style="position: absolute; left: 0; top: 430px; width: 210px; opacity: 0; animation: breeze 1.6s ease-in-out 0.25s both">
+</div>
+</sc-if>
+
+<sc-if value="{{ stormy }}" hint-placeholder-val="{{ false }}">
+<button aria-label="Blaas de storm weg" onClick="{{ blowStorm }}" style="position: absolute; {{sideProp}}: 14px; top: 606px; width: 68px; height: 68px; border: 0; border-radius: 34px; background: rgba(255,255,255,0.75); color: #3D4B5C; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h6"></path></svg>
+</button>
+</sc-if>
+
+<div aria-hidden="true" style="position: absolute; inset: 0; background: #FFFFFF; opacity: 0; pointer-events: none; animation: {{flashAnim}}"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: #FFFFFF; opacity: 0; pointer-events: none; animation: {{zapAnim}}"></div>
+
+<sc-if value="{{ hasNote }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 16px; right: 16px; top: 76px; display: flex; justify-content: center; pointer-events: none; animation: {{noteAnim}}">
+<span style="padding: 9px 16px; border-radius: 18px; background: rgba(255,255,255,0.72); font-size: 16px; line-height: 22px; font-weight: 700; text-align: center; color: #33414F">{{note}}</span>
+</div>
+</sc-if>
+
+<sc-if value="{{ tip }}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 0; right: 0; bottom: 124px; display: flex; justify-content: center; pointer-events: none; animation: tipfade 6s ease-in-out both">
+<span style="padding: 8px 16px; border-radius: 18px; background: rgba(255,255,255,0.6); font-size: 15px; font-weight: 700; text-align: center">Tik om te typen · houd vast om te spreken</span>
+</div>
+</sc-if>
+
+<div style="position: absolute; left: 16px; right: 16px; bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end">
+<button onClick="{{ openDiary }}" style="width: 92px; height: 64px; border: 0; border-radius: 20px; background: rgba(255,255,255,0.68); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 15px; font-weight: 700; color: #3D4B5C">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"></path><path d="M9 4v16"></path></svg>
+Dagboek
+</button>
+<button aria-label="Deel een gedachte: tik om te typen, houd vast om te spreken" onClick="{{ shareClick }}" onPointerDown="{{ shareDown }}" onPointerUp="{{ shareUp }}" onPointerLeave="{{ shareUp }}" onContextMenu="{{ noMenu }}" style="width: 88px; height: 88px; border: 3px solid rgba(255,255,255,0.8); border-radius: 44px; background: rgba(246,210,191,0.9); color: #4A2F28; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(43,51,64,0.12); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none">
+<svg aria-hidden="true" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"></path><path d="M14 7l3 3"></path></svg>
+</button>
+<button onClick="{{ switchView }}" style="width: 92px; height: 64px; border: 0; border-radius: 20px; background: rgba(255,255,255,0.68); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 15px; font-weight: 700; color: #3D4B5C">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate({{arrowRot}}deg); transition: transform 0.6s ease"><path d="M12 5v14M6 13l6 6 6-6"></path></svg>
+{{switchLabel}}
+</button>
+</div>
+
+<sc-if value="{{ hasOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(235,243,250,0.82); display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 0 24px">
+<img src="/_blob/a05b90526804c1d74a48e282f2140601" alt="" style="width: 260px; align-self: center; margin-bottom: -66px; animation: pop 0.5s ease-out both">
+<div style="position: relative; padding: 28px 26px 24px; border-radius: 40px; background: #FDFDFE; box-shadow: 0 14px 30px rgba(60,90,120,0.2); display: flex; flex-direction: column; gap: 16px; animation: pop 0.5s ease-out both">
+<p style="margin: 0; font-family: Lora, Georgia, serif; font-size: {{fsThought}}px; line-height: 1.4; font-weight: 500; color: #33414F; white-space: pre-line">{{open.text}}</p>
+<span style="font-size: 16px; font-weight: 700; color: #4A5565">{{open.meta}}</span>
+<button onClick="{{ readAloud }}" style="align-self: flex-start; height: 48px; padding: 0 18px 0 12px; border: 2px solid #3D4B5C; border-radius: 24px; background: #FFFFFF; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: #3D4B5C">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6l-5 4z"></path><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"></path></svg>
+Lees voor
+</button>
+</div>
+<span style="min-height: 24px; text-align: center; font-size: 17px; font-weight: 700; color: #33414F">{{sent}}</span>
+<sc-if value="{{ showGestures }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button onClick="{{ sendRainbow }}" style="min-height: 66px; padding: 6px 10px; border: 0; border-radius: 20px; background: #FFFFFF; display: flex; align-items: center; gap: 10px; text-align: left; font-size: 15px; font-weight: 700; color: #3D4B5C"><img src="/_blob/9d3c51382ab0fb959a94f27ad0a9d5c8" alt="" style="width: 52px; flex-shrink: 0"><span>Regenboog<span style="display: block; font-size: 13px; font-weight: 700; color: #4A5565">Wat mooi</span></span></button>
+<button onClick="{{ sendSun }}" style="min-height: 66px; padding: 6px 10px; border: 0; border-radius: 20px; background: #FFFFFF; display: flex; align-items: center; gap: 10px; text-align: left; font-size: 15px; font-weight: 700; color: #3D4B5C"><img src="/_blob/b6011e68fe1e1565c18986e418fbb9d8" alt="" style="width: 42px; flex-shrink: 0"><span>Zonnestraal<span style="display: block; font-size: 13px; font-weight: 700; color: #4A5565">Wat warmte</span></span></button>
+<button onClick="{{ sendUmbrella }}" style="min-height: 66px; padding: 6px 10px; border: 0; border-radius: 20px; background: #FFFFFF; display: flex; align-items: center; gap: 10px; text-align: left; font-size: 15px; font-weight: 700; color: #3D4B5C"><img src="/_blob/5f6b457cb26ece5ea3da034f28534fd4" alt="" style="width: 42px; flex-shrink: 0"><span>Paraplu<span style="display: block; font-size: 13px; font-weight: 700; color: #4A5565">Ik schuil mee</span></span></button>
+<button onClick="{{ sendMe }}" style="min-height: 66px; padding: 6px 10px; border: 0; border-radius: 20px; background: #FFFFFF; display: flex; align-items: center; gap: 10px; text-align: left; font-size: 15px; font-weight: 700; color: #3D4B5C"><img src="/_blob/a9154338ce0a06f3179994493da237be" alt="" style="width: 50px; flex-shrink: 0"><span>Ik ook<span style="display: block; font-size: 13px; font-weight: 700; color: #4A5565">Je bent niet alleen</span></span></button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button onClick="{{ blow }}" style="height: 56px; border: 2px solid #5B6676; border-radius: 28px; background: rgba(255,255,255,0.8); font-size: 17px; font-weight: 700; color: #3D4B5C">Wegblazen</button>
+<button onClick="{{ closeOpen }}" style="height: 56px; border: 0; border-radius: 28px; background: #3D4B5C; font-size: 17px; font-weight: 700; color: #FFFFFF">Sluiten</button>
+</div>
+<button onClick="{{ startReport }}" style="align-self: center; min-height: 44px; padding: 0 16px; border: 0; background: none; font-size: 15px; font-weight: 700; color: #4A5565; text-decoration: underline">Melden</button>
+</sc-if>
+<sc-if value="{{ reporting }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 17px; font-weight: 700; color: #33414F">Waarom meld je dit wolkje?</span>
+<button onClick="{{ report }}" style="min-height: 52px; padding: 0 18px; border: 0; border-radius: 18px; background: #FFFFFF; text-align: left; font-size: 17px; font-weight: 700; color: #3D4B5C">Kwetsend of haatdragend</button>
+<button onClick="{{ report }}" style="min-height: 52px; padding: 0 18px; border: 0; border-radius: 18px; background: #FFFFFF; text-align: left; font-size: 17px; font-weight: 700; color: #3D4B5C">Bedreigend</button>
+<button onClick="{{ report }}" style="min-height: 52px; padding: 0 18px; border: 0; border-radius: 18px; background: #FFFFFF; text-align: left; font-size: 17px; font-weight: 700; color: #3D4B5C">Reclame of spam</button>
+<button onClick="{{ report }}" style="min-height: 52px; padding: 0 18px; border: 0; border-radius: 18px; background: #FFFFFF; text-align: left; font-size: 17px; font-weight: 700; color: #3D4B5C">Iets anders</button>
+<button onClick="{{ stopReport }}" style="min-height: 44px; border: 0; background: none; font-size: 16px; font-weight: 700; color: #4A5565">Terug</button>
+</div>
+</sc-if>
+<sc-if value="{{ appOpen }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ appDo }}" style="height: 58px; border: 0; border-radius: 20px; background: #7A4A3E; font-size: 18px; font-weight: 700; color: #FFFFFF">{{appAction}}</button>
+<button onClick="{{ closeOpen }}" style="height: 56px; border: 0; border-radius: 28px; background: #3D4B5C; font-size: 17px; font-weight: 700; color: #FFFFFF">Sluiten</button>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasDug }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(40,60,40,0.45); display: flex; flex-direction: column; justify-content: center; padding: 0 24px">
+<div style="padding: 26px; border-radius: 32px; background: #FBF6EA; display: flex; flex-direction: column; gap: 14px; animation: pop 0.4s ease-out both">
+<span style="font-size: 15px; font-weight: 700; color: #8A2A25">OPGEGRAVEN · {{dug.sign}}</span>
+<p style="margin: 0; font-family: Lora, Georgia, serif; font-size: 23px; line-height: 32px; font-weight: 500; color: #33414F">{{dug.text}}</p>
+<span style="font-size: 16px; font-weight: 700; color: #5A5142">Alleen jij kunt dit lezen.</span>
+<button onClick="{{ closeDug }}" style="height: 56px; border: 0; border-radius: 28px; background: #3D4B5C; font-size: 17px; font-weight: 700; color: #FFFFFF">Terugleggen</button>
+<button onClick="{{ dugCloud }}" style="min-height: 60px; padding: 6px 12px; border: 0; border-radius: 22px; background: #FFFFFF; box-shadow: inset 0 0 0 2px #7FA9CC; font-size: 17px; font-weight: 700; color: #1F3A55">Loslaten als wolk<span style="display: block; font-size: 14px; font-weight: 600">Anoniem, en het lost vanzelf op</span></button>
+<button onClick="{{ dugDiary }}" style="min-height: 52px; border: 2px solid #8A7B5C; border-radius: 22px; background: #FFFFFF; font-size: 17px; font-weight: 700; color: #3D4B5C">Terug naar mijn dagboek</button>
+</div>
+</div>
+</sc-if>
+
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 20px 20px 0; background: #FBF6EA; display: flex; flex-direction: column; gap: 16px; transform: perspective(1400px) rotateY({{diaryRot}}deg); transform-origin: left center; opacity: {{diaryOp}}; pointer-events: {{diaryPe}}; transition: transform 0.7s ease, opacity 0.45s ease; overflow: hidden">
+<div style="height: 10px; margin: -20px -20px 0; background: #A8322C; flex-shrink: 0"></div>
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h1 style="margin: 0; font-family: Lora, Georgia, serif; font-size: 26px; font-weight: 600; color: #33414F">Dagboek <span style="font-family: Nunito, sans-serif; font-size: 16px; font-weight: 700; color: #5A5142">{{pageNo}}</span></h1>
+<div style="display: flex; gap: 8px">
+<button onClick="{{ openIndex }}" style="height: 44px; padding: 0 16px 0 12px; border: 0; border-radius: 22px; background: #EFE7D4; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: #3D4B5C">
+<svg aria-hidden="true" width="18" height="22" viewBox="0 0 20 24" fill="#7A4A3E"><path d="M5 2h10v20l-5-5-5 5z"></path></svg>
+Inhoud
+</button>
+<button onClick="{{ closeDiary }}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #3D4B5C; font-size: 16px; font-weight: 700; color: #FFFFFF">Sluiten</button>
+</div>
+</div>
+<div onTouchStart="{{ tStart }}" onTouchEnd="{{ tEnd }}" style="flex-grow: 1; min-height: 0; overflow-y: auto; perspective: 1200px">
+<sc-if value="{{ hasPage }}" hint-placeholder-val="{{ true }}">
+<div style="box-sizing: border-box; min-height: 100%; padding: 20px 18px 20px 22px; border-radius: 6px 18px 18px 6px; background: {{paperBg}}; transition: background 0.6s ease; box-shadow: inset 7px 0 10px -7px rgba(90,70,40,0.3), 0 2px 8px rgba(90,70,40,0.1); display: flex; flex-direction: column; gap: 10px; transform-origin: left center; animation: {{pageAnim}}">
+<span style="font-size: 15px; font-weight: 700; color: #8A2A25">{{pg.label}}</span>
+<sc-if value="{{ pg.shut }}" hint-placeholder-val="{{ false }}">
+<div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 30px 10px; text-align: center">
+<svg aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#7A4A3E" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+<span style="font-family: Lora, Georgia, serif; font-size: 22px; line-height: 31px; font-weight: 600; color: #33414F">Deze bladzijde is afgeschermd</span>
+<span style="font-size: 16px; line-height: 23px; font-weight: 600; color: #5A5142">Alleen jij kunt haar openen, met je pincode.</span>
+<button onClick="{{ askUnlock }}" style="height: 56px; padding: 0 24px; border: 0; border-radius: 20px; background: #7A4A3E; font-size: 17px; font-weight: 700; color: #FFFFFF">Openen met pincode</button>
+</div>
+</sc-if>
+<sc-if value="{{ pg.open }}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{ pg.hasPlace }}" hint-placeholder-val="{{ false }}">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 600; color: #5A5142"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.3"></circle></svg>{{pg.place}}</span>
+</sc-if>
+<span style="font-family: {{pgFont}}; font-size: {{pgTitleSize}}px; line-height: 1.3; font-weight: 600; color: #33414F">{{pg.title}}</span>
+<span style="font-family: {{pgTextFont}}; font-size: {{pgTextSize}}px; line-height: 1.45; font-weight: 600">{{pg.text}}</span>
+<sc-if value="{{ pg.hasPhoto }}" hint-placeholder-val="{{ false }}">
+<img src="{{ pg.photo }}" alt="Foto bij deze herinnering" style="width: 100%; max-height: 220px; object-fit: cover; box-sizing: border-box; {{frameCss}}">
+</sc-if>
+<sc-if value="{{ pg.hasCaption }}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 16px; font-style: italic; font-weight: 600; color: #5A5142">{{pg.caption}}</span>
+</sc-if>
+<span style="font-size: 15px; font-weight: 700; color: #5A5142">{{pg.visLabel}}</span>
+<sc-if value="{{ pg.shareWait }}" hint-placeholder-val="{{ false }}">
+<span style="padding: 10px 14px; border-radius: 14px; background: #EFE7D4; font-size: 16px; line-height: 22px; font-weight: 600; color: #3D4B5C">Gedeeld met {{pg.shareName}} · nog niet geaccepteerd</span>
+</sc-if>
+<sc-if value="{{ pg.shareOk }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 14px 16px; border-radius: 16px; background: #EFE7D4; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 15px; font-weight: 700; color: #7A4A3E">Gedeelde herinnering · aanvulling van {{pg.shareName}}</span>
+<span style="font-family: Lora, Georgia, serif; font-size: 18px; line-height: 27px; font-weight: 500; color: #33414F">{{pg.shareText}}</span>
+</div>
+</sc-if>
+<sc-if value="{{ pg.incAsk }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 14px 16px; border-radius: 16px; background: #EFE7D4; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 17px; line-height: 24px; font-weight: 700; color: #33414F">Anna wil deze herinnering met je delen.</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button onClick="{{ incAccept }}" style="height: 52px; border: 0; border-radius: 18px; background: #7A4A3E; font-size: 17px; font-weight: 700; color: #FFFFFF">Accepteren</button>
+<button onClick="{{ incDecline }}" style="height: 52px; border: 2px solid #8A7B5C; border-radius: 18px; background: #FFFFFF; font-size: 17px; font-weight: 700; color: #3D4B5C">Niet nu</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ pg.incAdd }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 14px 16px; border-radius: 16px; background: #EFE7D4; display: flex; flex-direction: column; gap: 10px">
+<label for="incdraft" style="font-size: 16px; font-weight: 700; color: #33414F">Hoe herinner jij het je? Als je wilt</label>
+<textarea id="incdraft" value="{{ incDraft }}" onChange="{{ setIncDraft }}" style="height: 96px; padding: 10px 12px; font-size: 17px; line-height: 1.4; resize: none; box-sizing: border-box; border: 2px solid #C9BC9E; border-radius: 16px; background: #FFFFFF; font-family: Nunito, sans-serif; color: #33414F;"></textarea>
+<button onClick="{{ incSave }}" style="height: 52px; border: 0; border-radius: 18px; background: #7A4A3E; font-size: 17px; font-weight: 700; color: #FFFFFF">Mijn deel toevoegen</button>
+</div>
+</sc-if>
+<sc-if value="{{ pg.hasMine }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 14px 16px; border-radius: 16px; background: #EFE7D4; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 15px; font-weight: 700; color: #7A4A3E">Jouw deel</span>
+<span style="font-family: Lora, Georgia, serif; font-size: 18px; line-height: 27px; font-weight: 500; color: #33414F; white-space: pre-line">{{pg.mine}}</span>
+<button onClick="{{ incRemove }}" style="align-self: flex-start; min-height: 44px; padding: 0 14px; border: 2px solid #8A2A25; border-radius: 22px; background: #FFFFFF; font-size: 15px; font-weight: 700; color: #8A2A25">Mijn deel verwijderen</button>
+<span style="font-size: 14px; line-height: 20px; font-weight: 600; color: #5A5142">Het deel van Anna blijft staan. Dat kan alleen zij weghalen.</span>
+</div>
+</sc-if>
+<sc-if value="{{ pg.hasWho }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="font-size: 15px; font-weight: 700; color: #5A5142">Met</span>
+<sc-for list="{{ pg.who }}" as="person" hint-placeholder-count="1">
+<button onClick="{{ person.open }}" style="min-height: 44px; padding: 0 14px; border: 0; border-radius: 22px; background: #EFE7D4; font-size: 16px; font-weight: 700; color: #3D4B5C">{{person.name}}</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ pg.hasStickers }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<sc-for list="{{ pg.stickers }}" as="st" hint-placeholder-count="2">
+<button aria-label="Sticker weghalen" onClick="{{ st.remove }}" style="width: 60px; height: 60px; border: 0; padding: 0; background: none; transform: rotate({{st.rot}}deg)"><img src="{{ st.img }}" alt="" style="max-width: 56px; max-height: 56px; filter: drop-shadow(0 2px 3px rgba(43,51,64,0.25))"></button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ pg.own }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button onClick="{{ pg.bury }}" style="min-height: 48px; padding: 0 16px 0 12px; border: 2px solid #4E7A4A; border-radius: 24px; background: #FFFFFF; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: #24482A">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"></path><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"></path><path d="M12 15c0-3-2-5-6-5 0 3 2 5 6 5z"></path></svg>
+Geef het een plekje
+</button>
+<button onClick="{{ pg.edit }}" style="min-height: 48px; padding: 0 16px; border: 2px solid #8A7B5C; border-radius: 24px; background: #FFFFFF; font-size: 16px; font-weight: 700; color: #3D4B5C">Wijzigen</button>
+<button onClick="{{ pg.share }}" style="min-height: 48px; padding: 0 16px; border: 2px solid #8A7B5C; border-radius: 24px; background: #FFFFFF; font-size: 16px; font-weight: 700; color: #3D4B5C">Deel met…</button>
+<button onClick="{{ pg.stick }}" style="min-height: 48px; padding: 0 16px; border: 2px solid #8A7B5C; border-radius: 24px; background: #FFFFFF; font-size: 16px; font-weight: 700; color: #3D4B5C">Sticker plakken</button>
+</div>
+</sc-if>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ noPage }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 40px 0 0; text-align: center; font-family: Lora, Georgia, serif; font-size: 22px; line-height: 32px; color: #5A5142">Je dagboek is nog leeg. Tik onderaan op het plusje om je eerste herinnering te bewaren.</p>
+</sc-if>
+</div>
+<sc-if value="{{ hasTrash }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ restore }}" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: #EFE7D4; font-size: 16px; font-weight: 700; color: #3D4B5C">Verwijderd moment terughalen</button>
+</sc-if>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 20px">
+<button onClick="{{ prevPage }}" style="height: 60px; padding: 0 18px; border: 0; border-radius: 20px; background: #EFE7D4; display: flex; align-items: center; gap: 6px; font-size: 17px; font-weight: 700; color: #3D4B5C; opacity: {{prevOp}}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>Vorige</button>
+<button aria-label="Nieuw moment toevoegen" onClick="{{ addHere }}" style="width: 64px; height: 64px; flex-shrink: 0; border: 3px solid #FFFFFF; border-radius: 32px; background: #F6D2BF; color: #4A2F28; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(90,70,40,0.18)">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+</button>
+<button onClick="{{ nextPage }}" style="height: 60px; padding: 0 18px; border: 0; border-radius: 20px; background: #EFE7D4; display: flex; align-items: center; gap: 6px; font-size: 17px; font-weight: 700; color: #3D4B5C; opacity: {{nextOp}}">Volgende<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+<sc-if value="{{ showIndex }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 20px; background: #FBF6EA; display: flex; flex-direction: column; gap: 10px; overflow-y: auto">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h1 style="margin: 0; font-family: Lora, Georgia, serif; font-size: 26px; font-weight: 600; color: #33414F">Inhoud</h1>
+<button onClick="{{ closeJump }}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #3D4B5C; font-size: 16px; font-weight: 700; color: #FFFFFF">Terug</button>
+</div>
+<button onClick="{{ closeJump }}" style="min-height: 60px; padding: 8px 16px; border: 0; border-bottom: 2px dotted #D9CDB2; background: none; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-align: left; font-family: Lora, Georgia, serif; font-size: 21px; font-weight: 600; color: #33414F"><span>Herinneringen</span><span style="font-family: Nunito, sans-serif; font-size: 16px; font-weight: 700; color: #5A5142; white-space: nowrap">{{memCount}}</span></button>
+<button onClick="{{ openThoughts }}" style="min-height: 60px; padding: 8px 16px; border: 0; border-bottom: 2px dotted #D9CDB2; background: none; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-align: left; font-family: Lora, Georgia, serif; font-size: 21px; font-weight: 600; color: #33414F"><span>Gedachten</span><span style="font-family: Nunito, sans-serif; font-size: 16px; font-weight: 700; color: #5A5142; white-space: nowrap">{{thoughtCount}}</span></button>
+<button onClick="{{ openPeople }}" style="min-height: 60px; padding: 8px 16px; border: 0; border-bottom: 2px dotted #D9CDB2; background: none; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-align: left; font-family: Lora, Georgia, serif; font-size: 21px; font-weight: 600; color: #33414F"><span>Mensen</span><span style="font-family: Nunito, sans-serif; font-size: 16px; font-weight: 700; color: #5A5142; white-space: nowrap">{{peopleCount}}</span></button>
+<button onClick="{{ openLine }}" style="min-height: 60px; padding: 8px 16px; border: 0; border-bottom: 2px dotted #D9CDB2; background: none; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-align: left; font-family: Lora, Georgia, serif; font-size: 21px; font-weight: 600; color: #33414F"><span>Tijdlijn</span><span style="font-family: Nunito, sans-serif; font-size: 16px; font-weight: 700; color: #5A5142; white-space: nowrap">van vroeger naar nu</span></button>
+<span style="margin-top: 14px; font-size: 16px; font-weight: 700; color: #5A5142">Alle herinneringen</span>
+<sc-for list="{{ toc }}" as="row" hint-placeholder-count="3">
+<button onClick="{{ row.go }}" style="min-height: 56px; padding: 8px 16px; border: 0; border-bottom: 2px dotted #D9CDB2; background: none; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-align: left; font-family: Lora, Georgia, serif; font-size: 19px; font-weight: 500; color: #33414F"><span>{{row.title}}</span><span style="font-family: Nunito, sans-serif; font-size: 16px; font-weight: 700; color: #5A5142; white-space: nowrap">blz. {{row.no}}</span></button>
+</sc-for>
+<button onClick="{{ openPrint }}" style="margin-top: 14px; min-height: 60px; flex-shrink: 0; border: 0; border-radius: 20px; background: #7A4A3E; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 18px; font-weight: 700; color: #FFFFFF">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5"></path><rect x="4" y="9" width="16" height="8" rx="2"></rect><path d="M7 14h10v6H7z"></path></svg>
+Afdrukken of boek maken
+</button>
+</div>
+</sc-if>
+<sc-if value="{{ showLine }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 20px; background: #FBF6EA; display: flex; flex-direction: column; gap: 10px; overflow-y: auto">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h1 style="margin: 0; font-family: Lora, Georgia, serif; font-size: 26px; font-weight: 600; color: #33414F">Tijdlijn</h1>
+<button onClick="{{ openIndex }}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #3D4B5C; font-size: 16px; font-weight: 700; color: #FFFFFF">Terug</button>
+</div>
+<span style="font-size: 16px; font-weight: 600; color: #5A5142">Jouw leven, van vroeger naar nu.</span>
+<div style="display: flex; flex-direction: column; border-left: 3px solid #D9CDB2; margin-left: 10px">
+<sc-for list="{{ toc }}" as="row" hint-placeholder-count="3">
+<button onClick="{{ row.go }}" style="position: relative; min-height: 76px; padding: 10px 8px 10px 24px; border: 0; background: none; display: flex; flex-direction: column; justify-content: center; gap: 2px; text-align: left; color: #33414F"><span aria-hidden="true" style="position: absolute; left: -10px; top: 28px; width: 14px; height: 14px; border-radius: 50%; background: #7A4A3E; border: 3px solid #FBF6EA"></span><span style="font-size: 20px; font-weight: 700; color: #7A4A3E">{{row.when}}</span><span style="font-family: Lora, Georgia, serif; font-size: 18px; font-weight: 500">{{row.title}}</span></button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ showPrint }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 20px; background: #FBF6EA; display: flex; flex-direction: column; gap: 12px; overflow-y: auto">
+<div style="display: flex; justify-content: space-between; align-items: center"><h1 style="margin: 0; font-family: Lora, Georgia, serif; font-size: 26px; font-weight: 600; color: #33414F">Afdrukken</h1><button onClick="{{ openIndex }}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #3D4B5C; font-size: 16px; font-weight: 700; color: #FFFFFF">Terug</button></div>
+<span style="font-size: 17px; line-height: 25px; font-weight: 600; color: #5A5142">Kies wat er in je boek komt.</span>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px; border-radius: 18px; background: #FFFFFF; font-size: 17px; font-weight: 700; cursor: pointer"><input type="checkbox" checked="{{ prMem }}" onChange="{{ togPrMem }}" style="width: 26px; height: 26px; accent-color: #7A4A3E">Herinneringen, met foto's</label>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px; border-radius: 18px; background: #FFFFFF; font-size: 17px; font-weight: 700; cursor: pointer"><input type="checkbox" checked="{{ prPeople }}" onChange="{{ togPrPeople }}" style="width: 26px; height: 26px; accent-color: #7A4A3E">Mensen</label>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px; border-radius: 18px; background: #FFFFFF; font-size: 17px; font-weight: 700; cursor: pointer"><input type="checkbox" checked="{{ prTh }}" onChange="{{ togPrTh }}" style="width: 26px; height: 26px; accent-color: #7A4A3E">Gedachten</label>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px; border-radius: 18px; background: #FFFFFF; font-size: 17px; font-weight: 700; cursor: pointer"><input type="checkbox" checked="{{ prPriv }}" onChange="{{ togPrPriv }}" style="width: 26px; height: 26px; accent-color: #7A4A3E">Ook wat een slotje heeft</label>
+<button onClick="{{ printPdf }}" style="margin-top: 8px; height: 58px; flex-shrink: 0; border: 0; border-radius: 20px; background: #7A4A3E; font-size: 18px; font-weight: 700; color: #FFFFFF">Zelf afdrukken als pdf</button>
+<button onClick="{{ printBook }}" style="height: 58px; flex-shrink: 0; border: 2px solid #7A4A3E; border-radius: 20px; background: #FFFFFF; font-size: 18px; font-weight: 700; color: #7A4A3E">Bestel een gedrukt boek</button>
+<span style="min-height: 24px; font-size: 16px; line-height: 23px; font-weight: 700; color: #33414F">{{printMsg}}</span>
+</div>
+</sc-if>
+<sc-if value="{{ showShare }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 20px; background: #FBF6EA; display: flex; flex-direction: column; gap: 12px; overflow-y: auto">
+<div style="display: flex; justify-content: space-between; align-items: center"><h1 style="margin: 0; font-family: Lora, Georgia, serif; font-size: 26px; font-weight: 600; color: #33414F">Deel met…</h1><button onClick="{{ closeJump }}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #3D4B5C; font-size: 16px; font-weight: 700; color: #FFFFFF">Terug</button></div>
+<span style="font-size: 17px; line-height: 25px; font-weight: 600; color: #5A5142">Kies iemand. Die kan accepteren of niet, en er daarna een eigen stuk aan toevoegen. Jouw woorden kan niemand wijzigen.</span>
+<sc-for list="{{ shareRows }}" as="row" hint-placeholder-count="2">
+<button onClick="{{ row.pick }}" style="min-height: 68px; padding: 10px 16px; border: 0; border-radius: 18px; background: #FFFFFF; text-align: left; font-family: Lora, Georgia, serif; font-size: 20px; font-weight: 600; color: #33414F">{{row.name}}<span style="display: block; font-family: Nunito, sans-serif; font-size: 15px; font-weight: 600; color: #5A5142">{{row.rel}}</span></button>
+</sc-for>
+<span style="font-size: 15px; line-height: 21px; font-weight: 600; color: #5A5142">In deze demo accepteert de ander na een paar tellen vanzelf, met een voorbeeldaanvulling.</span>
+</div>
+</sc-if>
+<sc-if value="{{ showStick }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 20px; background: #FBF6EA; display: flex; flex-direction: column; gap: 12px; overflow-y: auto">
+<div style="display: flex; justify-content: space-between; align-items: center"><h1 style="margin: 0; font-family: Lora, Georgia, serif; font-size: 26px; font-weight: 600; color: #33414F">Kies een sticker</h1><button onClick="{{ closeJump }}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #3D4B5C; font-size: 16px; font-weight: 700; color: #FFFFFF">Terug</button></div>
+<span style="font-size: 16px; line-height: 23px; font-weight: 600; color: #5A5142">Hij komt onderaan de bladzijde. Tik later op een sticker om hem weer weg te halen.</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{ stickerRows }}" as="st" hint-placeholder-count="6">
+<button aria-label="{{ st.name }}" onClick="{{ st.pick }}" style="height: 104px; border: 0; border-radius: 20px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><img src="{{ st.img }}" alt="" style="max-width: 70px; max-height: 70px"></button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ showThoughts }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 20px; background: #FBF6EA; display: flex; flex-direction: column; gap: 12px; overflow-y: auto">
+<div style="display: flex; justify-content: space-between; align-items: center"><h1 style="margin: 0; font-family: Lora, Georgia, serif; font-size: 26px; font-weight: 600; color: #33414F">Gedachten</h1><button onClick="{{ openIndex }}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #3D4B5C; font-size: 16px; font-weight: 700; color: #FFFFFF">Terug</button></div>
+<span style="font-size: 16px; font-weight: 600; color: #5A5142">Je eigen gedachten die je wilde bewaren. Alleen voor jou.</span>
+<sc-for list="{{ thoughtRows }}" as="row" hint-placeholder-count="1">
+<div style="padding: 18px 18px 12px; border-radius: 22px; background: #FFFFFF; display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{ row.viewing }}" hint-placeholder-val="{{ true }}">
+<span style="font-family: Lora, Georgia, serif; font-size: {{fsBody}}px; line-height: 1.5; font-weight: 500; color: #33414F; white-space: pre-line">{{row.text}}</span>
+<span style="font-size: 15px; font-weight: 700; color: #5A5142">{{row.when}}</span>
+<div style="display: flex; gap: 8px">
+<button onClick="{{ row.edit }}" style="min-height: 44px; padding: 0 16px; border: 2px solid #8A7B5C; border-radius: 22px; background: #FFFFFF; font-size: 15px; font-weight: 700; color: #3D4B5C">Wijzigen</button>
+<button onClick="{{ row.remove }}" style="min-height: 44px; padding: 0 12px; border: 0; background: none; font-size: 15px; font-weight: 700; color: #8A2A25; text-decoration: underline">Verwijderen</button>
+</div>
+</sc-if>
+<sc-if value="{{ row.editing }}" hint-placeholder-val="{{ false }}">
+<textarea aria-label="Je gedachte" value="{{ thText }}" onChange="{{ setThText }}" style="height: 130px; padding: 12px 14px; font-size: {{fsBody}}px; line-height: 1.4; resize: none; box-sizing: border-box; border: 2px solid #C9BC9E; border-radius: 16px; background: #FFFFFF; font-family: Nunito, sans-serif; color: #33414F;"></textarea>
+<div style="display: flex; gap: 8px">
+<button onClick="{{ saveTh }}" style="min-height: 48px; padding: 0 20px; border: 0; border-radius: 24px; background: #7A4A3E; font-size: 16px; font-weight: 700; color: #FFFFFF">Opslaan</button>
+<button onClick="{{ cancelTh }}" style="min-height: 48px; padding: 0 14px; border: 0; background: none; font-size: 16px; font-weight: 700; color: #4A5565">Annuleren</button>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<sc-if value="{{ noThoughts }}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 17px; line-height: 25px; font-weight: 600; color: #5A5142">Nog geen. Als je een gedachte loslaat als wolk, kun je aanvinken dat je hem ook hier wilt bewaren.</span>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ showPeople }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 20px; background: #FBF6EA; display: flex; flex-direction: column; gap: 12px; overflow-y: auto">
+<div style="display: flex; justify-content: space-between; align-items: center"><h1 style="margin: 0; font-family: Lora, Georgia, serif; font-size: 26px; font-weight: 600; color: #33414F">Mensen</h1><button onClick="{{ openIndex }}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #3D4B5C; font-size: 16px; font-weight: 700; color: #FFFFFF">Terug</button></div>
+<span style="font-size: 16px; font-weight: 600; color: #5A5142">De mensen in je herinneringen, elk met een eigen bladzijde.</span>
+<sc-for list="{{ peopleRows }}" as="row" hint-placeholder-count="1">
+<button onClick="{{ row.open }}" style="min-height: 68px; padding: 10px 16px; border: 0; border-radius: 18px; background: #FFFFFF; text-align: left; font-family: Lora, Georgia, serif; font-size: 20px; font-weight: 600; color: #33414F">{{row.name}}<span style="display: block; font-family: Nunito, sans-serif; font-size: 15px; font-weight: 600; color: #5A5142">{{row.rel}}</span></button>
+</sc-for>
+<button onClick="{{ newPerson }}" style="height: 58px; border: 0; border-radius: 20px; background: #7A4A3E; font-size: 18px; font-weight: 700; color: #FFFFFF">Persoon toevoegen</button>
+</div>
+</sc-if>
+<sc-if value="{{ showPerson }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 20px; background: #FBF6EA; display: flex; flex-direction: column; gap: 12px; overflow-y: auto">
+<div style="display: flex; justify-content: space-between; align-items: center"><h1 style="margin: 0; font-family: Lora, Georgia, serif; font-size: 26px; font-weight: 600; color: #33414F">{{cur.name}}</h1><button onClick="{{ openPeople }}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #3D4B5C; font-size: 16px; font-weight: 700; color: #FFFFFF">Terug</button></div>
+<sc-if value="{{ curHasFull }}" hint-placeholder-val="{{ false }}">
+<span style="font-family: Lora, Georgia, serif; font-size: 20px; font-weight: 500; color: #33414F">{{cur.full}}</span>
+</sc-if>
+<span style="font-size: 17px; font-weight: 700; color: #7A4A3E">{{cur.rel}}</span>
+<sc-if value="{{ curHasPhoto }}" hint-placeholder-val="{{ false }}">
+<img src="{{ cur.photo }}" alt="Foto van deze persoon" style="width: 100%; max-height: 240px; object-fit: cover; border-radius: 14px; border: 6px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 3px 10px rgba(43,51,64,0.18)">
+</sc-if>
+<p style="margin: 0; font-size: {{fsBody}}px; line-height: 1.5; font-weight: 600; white-space: pre-line">{{cur.story}}</p>
+<label style="align-self: flex-start; min-height: 52px; padding: 0 18px; border-radius: 16px; border: 2px dashed #8A7B5C; background: #FFFFFF; display: flex; align-items: center; font-size: 17px; font-weight: 700; color: #3D4B5C; cursor: pointer">{{curPhotoLabel}}<input type="file" accept="image/*" onChange="{{ pickPersonPhoto }}" style="position: absolute; width: 1px; height: 1px; opacity: 0"></label>
+<button onClick="{{ editPerson }}" style="align-self: flex-start; min-height: 48px; padding: 0 16px; border: 2px solid #8A7B5C; border-radius: 24px; background: #FFFFFF; font-size: 16px; font-weight: 700; color: #3D4B5C">Naam of verhaal wijzigen</button>
+<span style="margin-top: 6px; font-size: 16px; font-weight: 700; color: #5A5142">Herinneringen met {{cur.name}}</span>
+<sc-for list="{{ curMems }}" as="row" hint-placeholder-count="1">
+<button onClick="{{ row.go }}" style="min-height: 56px; padding: 8px 16px; border: 0; border-radius: 18px; background: #FFFFFF; text-align: left; font-family: Lora, Georgia, serif; font-size: 18px; font-weight: 500; color: #33414F">{{row.title}}</button>
+</sc-for>
+<sc-if value="{{ curNoMems }}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 16px; line-height: 23px; font-weight: 600; color: #5A5142">Nog geen. Kies deze persoon bij "Wie hoort hierbij?" als je een moment bewaart.</span>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ showPersonForm }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 20px; background: #FBF6EA; display: flex; flex-direction: column; gap: 12px; overflow-y: auto">
+<div style="display: flex; justify-content: space-between; align-items: center"><h1 style="margin: 0; font-family: Lora, Georgia, serif; font-size: 26px; font-weight: 600; color: #33414F">{{personFormTitle}}</h1><button onClick="{{ openPeople }}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #3D4B5C; font-size: 16px; font-weight: 700; color: #FFFFFF">Terug</button></div>
+<label for="pname" style="font-size: 16px; font-weight: 700">Hoe noem je deze persoon?</label>
+<input id="pname" type="text" value="{{ pName }}" onChange="{{ setPName }}" placeholder="Bijvoorbeeld: Opa" style="height: 56px; padding: 0 14px; font-size: 18px; font-weight: 700; box-sizing: border-box; border: 2px solid #C9BC9E; border-radius: 16px; background: #FFFFFF; font-family: Nunito, sans-serif; color: #33414F;">
+<label for="pfull" style="font-size: 16px; font-weight: 700">Volledige naam, als je wilt</label>
+<input id="pfull" type="text" value="{{ pFull }}" onChange="{{ setPFull }}" placeholder="Bijvoorbeeld: Jan de Vries" style="height: 56px; padding: 0 14px; font-size: 18px; font-weight: 700; box-sizing: border-box; border: 2px solid #C9BC9E; border-radius: 16px; background: #FFFFFF; font-family: Nunito, sans-serif; color: #33414F;">
+<label for="prel" style="font-size: 16px; font-weight: 700">Wie is dit voor jou?</label>
+<input id="prel" type="text" value="{{ pRel }}" onChange="{{ setPRel }}" placeholder="Bijvoorbeeld: mijn oma" style="height: 56px; padding: 0 14px; font-size: 17px; box-sizing: border-box; border: 2px solid #C9BC9E; border-radius: 16px; background: #FFFFFF; font-family: Nunito, sans-serif; color: #33414F;">
+<label for="pstory" style="font-size: 16px; font-weight: 700">Wat wil je over deze persoon vertellen?</label>
+<textarea id="pstory" value="{{ pStory }}" onChange="{{ setPStory }}" style="height: 170px; padding: 12px 14px; font-size: {{fsBody}}px; line-height: 1.4; resize: none; box-sizing: border-box; border: 2px solid #C9BC9E; border-radius: 16px; background: #FFFFFF; font-family: Nunito, sans-serif; color: #33414F;"></textarea>
+<button onClick="{{ savePerson }}" style="height: 58px; border: 0; border-radius: 20px; background: #7A4A3E; font-size: 18px; font-weight: 700; color: #FFFFFF">Opslaan</button>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{ stepKies }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(43,51,64,0.45); display: flex; flex-direction: column; justify-content: flex-end">
+<div style="padding: 22px 20px 20px; border-radius: 32px 32px 0 0; background: #FBF6EA; display: flex; flex-direction: column; gap: 12px; animation: rise 0.45s ease-out both">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<label for="draft" style="font-family: Lora, Georgia, serif; font-size: 24px; font-weight: 600; color: #33414F">{{composeTitle}}</label>
+<button aria-label="Spreken in plaats van typen" onClick="{{ toggleTell }}" style="width: 52px; height: 52px; flex-shrink: 0; border: 0; border-radius: 26px; background: #F6D2BF; color: #4A2F28; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+</button>
+</div>
+<sc-if value="{{ telling }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; color: #6B3A2E"><span style="width: 14px; height: 14px; border-radius: 7px; background: #C9795F; animation: pulse 1.4s ease-in-out infinite"></span>Opname loopt · je woorden verschijnen hieronder</div>
+</sc-if>
+<textarea id="draft" value="{{ draft }}" onChange="{{ setDraft }}" placeholder="Typ hier je gedachte of herinnering…" style="height: 112px; padding: 12px 14px; font-size: {{fsBody}}px; line-height: 1.4; resize: none; box-sizing: border-box; border: 2px solid #C9BC9E; border-radius: 16px; background: #FFFFFF; font-family: Nunito, sans-serif; color: #33414F;"></textarea>
+<sc-if value="{{ chooseAny }}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 16px; font-weight: 700">Wat wil je ermee doen?</span>
+</sc-if>
+<sc-if value="{{ stormy }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ zapAway }}" style="min-height: 58px; padding: 6px 12px; border: 0; border-radius: 20px; background: #3D4B5C; font-size: 18px; font-weight: 700; color: #FFFFFF">Laat het wegflitsen<span style="display: block; font-size: 14px; font-weight: 600">Niet gedeeld, niet bewaard</span></button>
+</sc-if>
+<sc-if value="{{ showDiaryBtn }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ toDiaryStep }}" style="height: 58px; border: 0; border-radius: 20px; background: #7A4A3E; font-size: 18px; font-weight: 700; color: #FFFFFF">Bewaren in het dagboek</button>
+</sc-if>
+<sc-if value="{{ showCloudBtn }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ toCloud }}" style="height: 58px; border: 0; border-radius: 20px; background: #FFFFFF; box-shadow: inset 0 0 0 2px #7FA9CC; font-size: 18px; font-weight: 700; color: #1F3A55">Loslaten als wolk</button>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 16px; font-weight: 700; cursor: pointer">
+<input type="checkbox" checked="{{ keepThought }}" onChange="{{ toggleKeep }}" style="width: 26px; height: 26px; accent-color: #7A4A3E">
+Bewaar de gedachte ook in mijn dagboek
+</label>
+</sc-if>
+<sc-if value="{{ showGardenBtn }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ toGarden }}" style="height: 58px; border: 0; border-radius: 20px; background: #FFFFFF; box-shadow: inset 0 0 0 2px #6FA36A; font-size: 18px; font-weight: 700; color: #24482A">Geef het een plekje in de tuin</button>
+</sc-if>
+<button onClick="{{ cancelCompose }}" style="height: 44px; border: 0; background: none; font-size: 16px; font-weight: 700; color: #4A5565">Annuleren</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ stepDagboek }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(43,51,64,0.45); display: flex; flex-direction: column; justify-content: flex-end">
+<div style="padding: 22px 20px 20px; max-height: 812px; overflow-y: auto; box-sizing: border-box; border-radius: 32px 32px 0 0; background: #FBF6EA; display: flex; flex-direction: column; gap: 12px; animation: rise 0.45s ease-out both">
+<span style="font-family: Lora, Georgia, serif; font-size: 24px; font-weight: 600; color: #33414F">Wanneer was dit?</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button onClick="{{ whenDay }}" style="min-height: 52px; padding: 4px 8px; border: 0; border-radius: 16px; font-size: 16px; font-weight: 700; background: {{dayBg}}; color: {{dayFg}}">Ik weet de dag</button>
+<button onClick="{{ whenAge }}" style="min-height: 52px; padding: 4px 8px; border: 0; border-radius: 16px; font-size: 16px; font-weight: 700; background: {{ageBg}}; color: {{ageFg}}">Ongeveer mijn leeftijd</button>
+</div>
+<sc-if value="{{ byDay }}" hint-placeholder-val="{{ true }}">
+<label for="mdate" style="font-size: 16px; font-weight: 700">Datum</label>
+<input id="mdate" type="date" value="{{ mdate }}" onChange="{{ setDate }}" style="height: 56px; padding: 0 14px; font-size: 18px; font-weight: 700; box-sizing: border-box; border: 2px solid #C9BC9E; border-radius: 16px; background: #FFFFFF; font-family: Nunito, sans-serif; color: #33414F;">
+<label style="display: flex; align-items: center; gap: 12px; min-height: 48px; font-size: 17px; font-weight: 700; cursor: pointer">
+<input type="checkbox" checked="{{ special }}" onChange="{{ toggleSpecial }}" style="width: 28px; height: 28px; accent-color: #7A4A3E">
+Dit is een speciale dag voor mij
+</label>
+</sc-if>
+<sc-if value="{{ byAge }}" hint-placeholder-val="{{ false }}">
+<label for="mage" style="font-size: 16px; font-weight: 700">Hoe oud was je ongeveer?</label>
+<input id="mage" type="text" value="{{ age }}" onChange="{{ setAge }}" placeholder="Bijvoorbeeld: 2 of 3 jaar" style="height: 56px; padding: 0 14px; font-size: 18px; font-weight: 700; box-sizing: border-box; border: 2px solid #C9BC9E; border-radius: 16px; background: #FFFFFF; font-family: Nunito, sans-serif; color: #33414F;">
+<label for="byear" style="font-size: 16px; font-weight: 700">In welk jaar ben je geboren?</label>
+<input id="byear" type="text" inputMode="numeric" value="{{ birth }}" onChange="{{ setBirth }}" placeholder="Bijvoorbeeld: 1971" style="height: 56px; padding: 0 14px; font-size: 18px; font-weight: 700; box-sizing: border-box; border: 2px solid #C9BC9E; border-radius: 16px; background: #FFFFFF; font-family: Nunito, sans-serif; color: #33414F;">
+</sc-if>
+<label for="mplace" style="font-size: 16px; font-weight: 700">Waar was dit? Als je wilt</label>
+<input id="mplace" type="text" value="{{ place }}" onChange="{{ setPlace }}" placeholder="Bijvoorbeeld: Moezeldreef, Utrecht" style="height: 56px; padding: 0 14px; font-size: 17px; box-sizing: border-box; border: 2px solid #C9BC9E; border-radius: 16px; background: #FFFFFF; font-family: Nunito, sans-serif; color: #33414F;">
+<sc-if value="{{ hasPeople }}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 16px; font-weight: 700">Wie hoort hierbij? Als je wilt</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ picks }}" as="pick" hint-placeholder-count="1">
+<button onClick="{{ pick.toggle }}" style="min-height: 48px; padding: 0 16px; border: 0; border-radius: 24px; background: {{pick.bg}}; font-size: 16px; font-weight: 700; color: {{pick.fg}}">{{pick.name}}</button>
+</sc-for>
+</div>
+</sc-if>
+<div style="display: flex; gap: 12px; align-items: center">
+<sc-if value="{{ hasPhoto }}" hint-placeholder-val="{{ false }}">
+<img src="{{ photo }}" alt="Gekozen foto" style="width: 84px; height: 84px; border-radius: 14px; object-fit: cover; border: 4px solid #FFFFFF; box-shadow: 0 3px 8px rgba(43,51,64,0.2)">
+</sc-if>
+<label style="flex-grow: 1; height: 56px; border-radius: 16px; border: 2px dashed #8A7B5C; background: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 17px; font-weight: 700; color: #3D4B5C; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"></rect><circle cx="12" cy="13" r="3.5"></circle><path d="M8 6l1.5-2h5L16 6"></path></svg>
+{{photoLabel}}
+<input type="file" accept="image/*" onChange="{{ pickPhoto }}" style="position: absolute; width: 1px; height: 1px; opacity: 0">
+</label>
+</div>
+<label for="caption" style="font-size: 16px; font-weight: 700">Wat zie je op de foto?</label>
+<input id="caption" type="text" value="{{ caption }}" onChange="{{ setCaption }}" placeholder="Bijvoorbeeld: oma in de tuin, zomer 1974" style="height: 56px; padding: 0 14px; font-size: 17px; box-sizing: border-box; border: 2px solid #C9BC9E; border-radius: 16px; background: #FFFFFF; font-family: Nunito, sans-serif; color: #33414F;">
+<span style="font-size: 16px; font-weight: 700">Wie mag dit zien?</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ visOpts }}" as="opt" hint-placeholder-count="3">
+<button onClick="{{ opt.pick }}" style="min-height: 56px; padding: 4px 6px; border: 0; border-radius: 16px; font-size: 16px; font-weight: 700; background: {{opt.bg}}; color: {{opt.fg}}">{{opt.label}}</button>
+</sc-for>
+</div>
+<span style="font-size: 15px; line-height: 21px; font-weight: 600; color: #5A5142">{{visHelp}}</span>
+<sc-if value="{{ visIk }}" hint-placeholder-val="{{ true }}">
+<label style="display: flex; align-items: center; gap: 12px; min-height: 48px; font-size: 16px; font-weight: 700; cursor: pointer">
+<input type="checkbox" checked="{{ lockIt }}" onChange="{{ toggleLock }}" style="width: 26px; height: 26px; accent-color: #7A4A3E">
+Extra afschermen met mijn pincode
+</label>
+</sc-if>
+<button onClick="{{ saveMemory }}" style="height: 58px; border: 0; border-radius: 20px; background: #7A4A3E; font-size: 18px; font-weight: 700; color: #FFFFFF">Opslaan in het dagboek</button>
+<button onClick="{{ backToKies }}" style="height: 44px; border: 0; background: none; font-size: 16px; font-weight: 700; color: #4A5565">Terug</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(43,51,64,0.45); display: flex; flex-direction: column; justify-content: flex-end">
+<div style="padding: 22px 20px 20px; border-radius: 32px 32px 0 0; background: #FBF6EA; display: flex; flex-direction: column; gap: 12px; animation: rise 0.45s ease-out both">
+<span style="font-family: Lora, Georgia, serif; font-size: 24px; font-weight: 600; color: #33414F">Moment wijzigen</span>
+<sc-if value="{{ editForm }}" hint-placeholder-val="{{ true }}">
+<label for="etitle" style="font-size: 16px; font-weight: 700">Titel</label>
+<input id="etitle" type="text" value="{{ editTitle }}" onChange="{{ setEditTitle }}" style="height: 56px; padding: 0 14px; font-size: 18px; font-weight: 700; box-sizing: border-box; border: 2px solid #C9BC9E; border-radius: 16px; background: #FFFFFF; font-family: Nunito, sans-serif; color: #33414F;">
+<label for="eplace" style="font-size: 16px; font-weight: 700">Waar was dit?</label>
+<input id="eplace" type="text" value="{{ editPlace }}" onChange="{{ setEditPlace }}" style="height: 56px; padding: 0 14px; font-size: 17px; box-sizing: border-box; border: 2px solid #C9BC9E; border-radius: 16px; background: #FFFFFF; font-family: Nunito, sans-serif; color: #33414F;">
+<label for="etext" style="font-size: 16px; font-weight: 700">Je herinnering</label>
+<textarea id="etext" value="{{ editText }}" onChange="{{ setEditText }}" style="height: 120px; padding: 12px 14px; font-size: {{fsBody}}px; line-height: 1.4; resize: none; box-sizing: border-box; border: 2px solid #C9BC9E; border-radius: 16px; background: #FFFFFF; font-family: Nunito, sans-serif; color: #33414F;"></textarea>
+<button onClick="{{ saveEdit }}" style="height: 58px; border: 0; border-radius: 20px; background: #7A4A3E; font-size: 18px; font-weight: 700; color: #FFFFFF">Opslaan</button>
+<button onClick="{{ askDelete }}" style="height: 52px; border: 2px solid #8A2A25; border-radius: 20px; background: #FFFFFF; font-size: 17px; font-weight: 700; color: #8A2A25">Verwijderen</button>
+<button onClick="{{ cancelEdit }}" style="height: 44px; border: 0; background: none; font-size: 16px; font-weight: 700; color: #4A5565">Annuleren</button>
+</sc-if>
+<sc-if value="{{ editConfirm }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 700">Weet je zeker dat je dit moment wilt verwijderen? Je kunt het nog 30 dagen terughalen.</p>
+<button onClick="{{ doDelete }}" style="height: 58px; border: 0; border-radius: 20px; background: #8A2A25; font-size: 18px; font-weight: 700; color: #FFFFFF">Ja, verwijderen</button>
+<button onClick="{{ cancelEdit }}" style="height: 56px; border: 2px solid #3D4B5C; border-radius: 20px; background: #FFFFFF; font-size: 17px; font-weight: 700; color: #3D4B5C">Nee, bewaren</button>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ menu }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 20px; background: #FBF6EA; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; animation: pop 0.3s ease-out both">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h1 style="margin: 0; font-family: Lora, Georgia, serif; font-size: 26px; font-weight: 600; color: #33414F">Menu</h1>
+<button onClick="{{ closeMenu }}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #3D4B5C; font-size: 16px; font-weight: 700; color: #FFFFFF">Sluiten</button>
+</div>
+<div style="padding: 16px 18px; border-radius: 18px; background: #EFE7D4; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 18px; font-weight: 700">Jouw account</span>
+<span style="font-size: 16px; line-height: 22px; font-weight: 600">Inloggen gaat met je e-mailadres en een code, zonder wachtwoord. Je blijft 30 dagen ingelogd. In deze demo hoeft dat niet.</span>
+<label for="byear2" style="margin-top: 6px; font-size: 16px; font-weight: 700">Geboortejaar</label>
+<input id="byear2" type="text" inputMode="numeric" value="{{ birth }}" onChange="{{ setBirth }}" placeholder="Bijvoorbeeld: 1971" style="height: 52px; padding: 0 14px; font-size: 18px; font-weight: 700; box-sizing: border-box; border: 2px solid #C9BC9E; border-radius: 16px; background: #FFFFFF; font-family: Nunito, sans-serif; color: #33414F;">
+<span style="font-size: 14px; line-height: 20px; font-weight: 600; color: #5A5142">Zo weet het dagboek waar een herinnering op je levenslijn hoort.</span>
+<label for="bdate" style="margin-top: 6px; font-size: 16px; font-weight: 700">Je hele geboortedatum, als je wilt</label>
+<input id="bdate" type="date" value="{{ bdate }}" onChange="{{ setBdate }}" style="height: 52px; padding: 0 14px; font-size: 18px; font-weight: 700; box-sizing: border-box; border: 2px solid #C9BC9E; border-radius: 16px; background: #FFFFFF; font-family: Nunito, sans-serif; color: #33414F;">
+<span style="font-size: 14px; line-height: 20px; font-weight: 600; color: #5A5142">Dit hoeft niet. Het jaar is genoeg.</span>
+</div>
+<button onClick="{{ openShop }}" style="min-height: 60px; padding: 8px 18px; border: 0; border-radius: 18px; background: #FFFFFF; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; font-size: 17px; font-weight: 700; color: #3D4B5C"><span>Winkeltje<br><span style="font-size: 14px; font-weight: 600; color: #5A5142">Diertjes, lijstjes, lettertypes en stickers</span></span><span style="font-size: 16px; font-weight: 700; color: #6B3A2E; white-space: nowrap">Bekijk</span></button>
+<span style="margin-top: 6px; font-size: 16px; font-weight: 700; color: #5A5142">Instellingen</span>
+<button onClick="{{ setPin }}" style="min-height: 60px; padding: 8px 18px; border: 0; border-radius: 18px; background: #FFFFFF; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; font-size: 17px; font-weight: 700; color: #3D4B5C"><span>Pincode<br><span style="font-size: 14px; font-weight: 600; color: #5A5142">Voor afgeschermde bladzijden</span></span><span style="font-size: 16px; font-weight: 700; color: #6B3A2E; white-space: nowrap">{{pinLabel}}</span></button>
+<button onClick="{{ toggleBig }}" style="min-height: 60px; padding: 8px 18px; border: 0; border-radius: 18px; background: #FFFFFF; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; font-size: 17px; font-weight: 700; color: #3D4B5C">Grote letters<span style="font-size: 16px; font-weight: 700; color: #6B3A2E; white-space: nowrap">{{bigLabel}}</span></button>
+<button onClick="{{ toggleSound }}" style="min-height: 60px; padding: 8px 18px; border: 0; border-radius: 18px; background: #FFFFFF; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; font-size: 17px; font-weight: 700; color: #3D4B5C"><span>Geluid<br><span style="font-size: 14px; font-weight: 600; color: #5A5142">Zachte wind, en krekels in de nacht</span></span><span style="font-size: 16px; font-weight: 700; color: #6B3A2E; white-space: nowrap">{{soundLabel}}</span></button>
+<button onClick="{{ toggleLefty }}" style="min-height: 60px; padding: 8px 18px; border: 0; border-radius: 18px; background: #FFFFFF; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; font-size: 17px; font-weight: 700; color: #3D4B5C">Wolkenknopje<span style="font-size: 16px; font-weight: 700; color: #6B3A2E; white-space: nowrap">{{leftyLabel}}</span></button>
+<button onClick="{{ nextWind }}" style="min-height: 60px; padding: 8px 18px; border: 0; border-radius: 18px; background: #FFFFFF; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; font-size: 17px; font-weight: 700; color: #3D4B5C">De wind komt van<span style="font-size: 16px; font-weight: 700; color: #6B3A2E; white-space: nowrap">{{windLabel}}</span></button>
+<button onClick="{{ toggleNight }}" style="min-height: 60px; padding: 8px 18px; border: 0; border-radius: 18px; background: #FFFFFF; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; font-size: 17px; font-weight: 700; color: #3D4B5C"><span>Nacht bekijken<br><span style="font-size: 14px; font-weight: 600; color: #5A5142">In de app volgt dit de klok</span></span><span style="font-size: 16px; font-weight: 700; color: #6B3A2E; white-space: nowrap">{{nightLabel}}</span></button>
+<span style="margin-top: 6px; font-size: 16px; font-weight: 700; color: #5A5142">Het weer bij mij vandaag</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ weathers }}" as="wx" hint-placeholder-count="4">
+<button onClick="{{ wx.pick }}" style="min-height: 64px; padding: 8px 14px; border: 0; border-radius: 18px; background: {{wx.bg}}; text-align: left; font-size: 17px; font-weight: 700; color: {{wx.fg}}">{{wx.label}}<span style="display: block; font-size: 14px; font-weight: 600">{{wx.sub}}</span></button>
+</sc-for>
+</div>
+<span style="margin-top: 6px; font-size: 16px; font-weight: 700; color: #5A5142">Even rust</span>
+<button onClick="{{ startBreath }}" style="min-height: 60px; padding: 8px 18px; border: 0; border-radius: 18px; background: #FFFFFF; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; font-size: 17px; font-weight: 700; color: #3D4B5C">Ademmoment starten<span style="font-size: 16px; font-weight: 700; color: #6B3A2E; white-space: nowrap">Start</span></button>
+<span style="margin-top: 6px; font-size: 16px; font-weight: 700; color: #5A5142">Voor de demo</span>
+<button onClick="{{ nextGuest }}" style="min-height: 60px; padding: 8px 18px; border: 0; border-radius: 18px; background: #FFFFFF; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; font-size: 17px; font-weight: 700; color: #3D4B5C"><span>Diertje bij het bankje<br><span style="font-size: 14px; font-weight: 600; color: #5A5142">Tik om het volgende te zien</span></span><span style="font-size: 16px; font-weight: 700; color: #6B3A2E; white-space: nowrap">{{guestLabel}}</span></button>
+<span style="margin-top: 6px; font-size: 16px; font-weight: 700; color: #5A5142">Over de app</span>
+<button onClick="{{ showHelp }}" style="min-height: 60px; padding: 8px 18px; border: 0; border-radius: 18px; background: #FFFFFF; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; font-size: 17px; font-weight: 700; color: #3D4B5C">Hulp nodig?<span style="font-size: 16px; font-weight: 700; color: #6B3A2E; white-space: nowrap">Hulplijnen</span></button>
+<button onClick="{{ showPrivacy }}" style="min-height: 60px; padding: 8px 18px; border: 0; border-radius: 18px; background: #FFFFFF; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; font-size: 17px; font-weight: 700; color: #3D4B5C">Wat gebeurt er met je gegevens?<span style="font-size: 16px; font-weight: 700; color: #6B3A2E; white-space: nowrap">Privacy</span></button>
+</div>
+</sc-if>
+
+<sc-if value="{{ shop }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 20px; background: #FBF6EA; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; animation: pop 0.3s ease-out both">
+<div style="display: flex; justify-content: space-between; align-items: center"><h1 style="margin: 0; font-family: Lora, Georgia, serif; font-size: 26px; font-weight: 600; color: #33414F">Winkeltje</h1><button onClick="{{ closeShop }}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #3D4B5C; font-size: 16px; font-weight: 700; color: #FFFFFF">Sluiten</button></div>
+<span style="font-size: 16px; line-height: 23px; font-weight: 600; color: #5A5142">Maak je dagboek persoonlijk. Het verandert niets aan wat de app kan. In deze demo kun je alles gratis proberen.</span>
+<span style="margin-top: 10px; font-family: Lora, Georgia, serif; font-size: 21px; font-weight: 600; color: #33414F">Diertje bij het bankje</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ shopAnimals }}" as="it" hint-placeholder-count="3">
+<button onClick="{{ it.pick }}" style="min-height: 112px; padding: 10px 8px; border-radius: 20px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 15px; font-weight: 700; color: #3D4B5C; border: 3px solid {{it.ring}}"><img src="{{ it.img }}" alt="" style="max-width: 64px; max-height: 56px">{{it.label}}<span style="font-size: 13px; font-weight: 700; color: #7A4A3E">{{it.tag}}</span></button>
+</sc-for>
+</div>
+<span style="margin-top: 10px; font-family: Lora, Georgia, serif; font-size: 21px; font-weight: 600; color: #33414F">Lijstje om je foto's</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ shopFrames }}" as="it" hint-placeholder-count="4">
+<button onClick="{{ it.pick }}" style="min-height: 112px; padding: 10px 8px; border-radius: 20px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 15px; font-weight: 700; color: #3D4B5C; border: 3px solid {{it.ring}}"><span aria-hidden="true" style="width: 86px; height: 62px; box-sizing: border-box; background: linear-gradient(160deg, #BFD9EC 0%, #BFD9EC 55%, #B5DDAE 55%, #B5DDAE 100%); {{it.css}}"></span>{{it.label}}<span style="font-size: 13px; font-weight: 700; color: #7A4A3E">{{it.tag}}</span></button>
+</sc-for>
+</div>
+<span style="margin-top: 10px; font-family: Lora, Georgia, serif; font-size: 21px; font-weight: 600; color: #33414F">Lettertype</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ shopFonts }}" as="it" hint-placeholder-count="3">
+<button onClick="{{ it.pick }}" style="min-height: 112px; padding: 10px 8px; border-radius: 20px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 15px; font-weight: 700; color: #3D4B5C; border: 3px solid {{it.ring}}"><span aria-hidden="true" style="font-family: {{it.font}}; font-size: {{it.size}}px; line-height: 1.1; color: #33414F">Lieve dag</span>{{it.label}}<span style="font-size: 13px; font-weight: 700; color: #7A4A3E">{{it.tag}}</span></button>
+</sc-for>
+</div>
+<span style="margin-top: 10px; font-family: Lora, Georgia, serif; font-size: 21px; font-weight: 600; color: #33414F">Kleur van het papier</span>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ shopPapers }}" as="it" hint-placeholder-count="4">
+<button onClick="{{ it.pick }}" style="min-height: 96px; padding: 8px 4px; border-radius: 20px; background: #FFFFFF; border: 3px solid {{it.ring}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: 700; color: #3D4B5C"><span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 12px; background: {{it.color}}; box-shadow: inset 0 0 0 2px rgba(90,70,40,0.25)"></span>{{it.label}}</button>
+</sc-for>
+</div>
+<span style="margin-top: 10px; font-family: Lora, Georgia, serif; font-size: 21px; font-weight: 600; color: #33414F">Stickers</span>
+<span style="font-size: 16px; line-height: 23px; font-weight: 600; color: #5A5142">Plak ze op een bladzijde met de knop "Sticker plakken" in je dagboek.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding: 14px; border-radius: 20px; background: #FFFFFF">
+<sc-for list="{{ stickerRows }}" as="st" hint-placeholder-count="6">
+<img src="{{ st.img }}" alt="{{ st.name }}" style="max-width: 52px; max-height: 52px">
+</sc-for>
+</div>
+<span style="margin: 10px 0 20px; font-size: 15px; line-height: 21px; font-weight: 600; color: #5A5142">Grote letters en een goed leesbaar lettertype zijn altijd gratis. Die staan in het menu.</span>
+</div>
+</sc-if>
+
+<sc-if value="{{ infoHelp }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 20px; background: #FBF6EA; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; animation: pop 0.3s ease-out both">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h1 style="margin: 0; font-family: Lora, Georgia, serif; font-size: 26px; font-weight: 600; color: #33414F">Hulp nodig?</h1>
+<button onClick="{{ closeInfo }}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #3D4B5C; font-size: 16px; font-weight: 700; color: #FFFFFF">Sluiten</button>
+</div>
+<p style="margin: 0; font-size: 17px; line-height: 25px; font-weight: 600">Deze app is een plek om te delen en te bewaren. Het is geen vervanging van professionele hulp. Gaat het niet goed met je, zoek dan altijd hulp bij een mens.</p>
+<div style="padding: 16px 18px; border-radius: 18px; background: #FFFFFF; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 700">Direct gevaar</span><span style="margin: 0; font-size: 17px; line-height: 25px; font-weight: 600">Bel het alarmnummer.</span><a href="tel:112" style="align-self: flex-start; min-height: 48px; padding: 0 18px; border-radius: 24px; background: #3D4B5C; color: #FFFFFF; display: flex; align-items: center; font-size: 17px; font-weight: 700; text-decoration: none">Bel 112</a></div>
+<div style="padding: 16px 18px; border-radius: 18px; background: #FFFFFF; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 700">113 Zelfmoordpreventie</span><span style="margin: 0; font-size: 17px; line-height: 25px; font-weight: 600">Dag en nacht, anoniem. Chatten kan via 113.nl.</span><a href="tel:113" style="align-self: flex-start; min-height: 48px; padding: 0 18px; border-radius: 24px; background: #3D4B5C; color: #FFFFFF; display: flex; align-items: center; font-size: 17px; font-weight: 700; text-decoration: none">Bel 113</a><a href="tel:08000113" style="align-self: flex-start; min-height: 48px; padding: 0 18px; border-radius: 24px; background: #3D4B5C; color: #FFFFFF; display: flex; align-items: center; font-size: 17px; font-weight: 700; text-decoration: none">Bel gratis 0800-0113</a></div>
+<div style="padding: 16px 18px; border-radius: 18px; background: #FFFFFF; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 700">De Luisterlijn</span><span style="margin: 0; font-size: 17px; line-height: 25px; font-weight: 600">Dag en nacht een luisterend oor, voor als je je verhaal kwijt wilt.</span><a href="tel:0880767000" style="align-self: flex-start; min-height: 48px; padding: 0 18px; border-radius: 24px; background: #3D4B5C; color: #FFFFFF; display: flex; align-items: center; font-size: 17px; font-weight: 700; text-decoration: none">Bel 088 0767 000</a></div>
+<div style="padding: 16px 18px; border-radius: 18px; background: #FFFFFF; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 700">Je huisarts</span><span style="margin: 0; font-size: 17px; line-height: 25px; font-weight: 600">Voor alles wat langer speelt. Buiten kantoortijd is er de huisartsenpost.</span></div>
+<p style="margin: 0; font-size: 17px; line-height: 25px; font-weight: 600; font-size: 15px; color: #5A5142">Dit zijn Nederlandse nummers. In andere landen toont de app de hulplijnen van dat land.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ infoPrivacy }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 20px; background: #FBF6EA; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; animation: pop 0.3s ease-out both">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h1 style="margin: 0; font-family: Lora, Georgia, serif; font-size: 26px; font-weight: 600; color: #33414F">Jouw gegevens</h1>
+<button onClick="{{ closeInfo }}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #3D4B5C; font-size: 16px; font-weight: 700; color: #FFFFFF">Sluiten</button>
+</div>
+<p style="margin: 0; font-size: 17px; line-height: 25px; font-weight: 600">In het kort. De volledige privacyverklaring volgt in de echte app.</p>
+<div style="padding: 16px 18px; border-radius: 18px; background: #FFFFFF; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 700">Je dagboek en je tuin zijn van jou</span><span style="margin: 0; font-size: 17px; line-height: 25px; font-weight: 600">Niemand leest mee, tenzij je zelf iemand uitnodigt. Wat een slotje heeft, blijft ook dan dicht.</span></div>
+<div style="padding: 16px 18px; border-radius: 18px; background: #FFFFFF; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 700">Wolkjes zijn anoniem en tijdelijk</span><span style="margin: 0; font-size: 17px; line-height: 25px; font-weight: 600">Er staat geen naam bij. Als een wolkje oplost, is het ook bij ons weg.</span></div>
+<div style="padding: 16px 18px; border-radius: 18px; background: #FFFFFF; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 700">Geen reclame, geen verkoop</span><span style="margin: 0; font-size: 17px; line-height: 25px; font-weight: 600">We verkopen je gegevens niet en tonen geen advertenties. Inloggen gaat alleen met je e-mailadres.</span></div>
+<div style="padding: 16px 18px; border-radius: 18px; background: #FFFFFF; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 700">Jij houdt de regie</span><span style="margin: 0; font-size: 17px; line-height: 25px; font-weight: 600">Je kunt alles inzien, downloaden en voorgoed verwijderen.</span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ welcome }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(235,243,250,0.9); display: flex; flex-direction: column; justify-content: center; padding: 0 24px">
+<div style="padding: 28px 24px 22px; border-radius: 32px; background: #FBF6EA; box-shadow: 0 14px 30px rgba(60,90,120,0.2); display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-family: Lora, Georgia, serif; font-size: 28px; font-weight: 600; color: #33414F">Welkom</h1>
+<p style="margin: 0; font-size: 17px; line-height: 25px; font-weight: 600">Een rustige plek voor je herinneringen en gedachten.</p>
+<p style="margin: 0; font-size: 17px; line-height: 25px; font-weight: 600">Deze app is geen vervanging van professionele hulp. Gaat het niet goed met je, zoek dan altijd hulp bij je huisarts of een hulplijn.</p>
+<button onClick="{{ closeWelcome }}" style="height: 58px; border: 0; border-radius: 20px; background: #7A4A3E; font-size: 18px; font-weight: 700; color: #FFFFFF">Ik begrijp het</button>
+<button onClick="{{ showHelp }}" style="height: 52px; border: 2px solid #3D4B5C; border-radius: 20px; background: #FFFFFF; font-size: 17px; font-weight: 700; color: #3D4B5C">Bekijk de hulplijnen</button>
+<button onClick="{{ showPrivacy }}" style="height: 44px; border: 0; background: none; font-size: 16px; font-weight: 700; color: #3D4B5C; text-decoration: underline">Wat gebeurt er met mijn gegevens?</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ padOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 40px 28px 28px; background: #FBF6EA; display: flex; flex-direction: column; align-items: center; gap: 16px; animation: pop 0.25s ease-out both">
+<span style="font-family: Lora, Georgia, serif; font-size: 25px; line-height: 34px; font-weight: 600; color: #33414F; text-align: center">{{padTitle}}</span>
+<span style="font-size: 30px; letter-spacing: 12px; color: #7A4A3E" aria-label="{{padCount}}">{{padDots}}</span>
+<span style="min-height: 46px; font-size: 16px; line-height: 23px; font-weight: 600; color: #5A5142; text-align: center">{{padMsg}}</span>
+<div style="width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{ padKeys }}" as="key" hint-placeholder-count="12">
+<button aria-label="{{ key.aria }}" onClick="{{ key.tap }}" style="height: 76px; border: 0; border-radius: 24px; background: #FFFFFF; font-size: 28px; font-weight: 700; color: #3D4B5C; opacity: {{key.op}}; pointer-events: {{key.pe}}">{{key.label}}</button>
+</sc-for>
+</div>
+<button onClick="{{ padCancel }}" style="margin-top: auto; height: 48px; border: 0; background: none; font-size: 17px; font-weight: 700; color: #4A5565">Annuleren</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ breath }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(214,232,246,0.96); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 120px">
+<img src="/_blob/7e4db74b75805a4274c24afed68f8d1f" alt="Een wolk die langzaam groter en kleiner wordt" style="width: 240px; animation: breathe 9s ease-in-out infinite">
+<button onClick="{{ stopBreath }}" style="height: 56px; padding: 0 36px; border: 0; border-radius: 28px; background: #3D4B5C; font-size: 17px; font-weight: 700; color: #FFFFFF">Klaar</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { view: 'lucht', night: false, big: false, menu: false, lefty: false, wind: 0, tip: true, welcome: true, info: '', sound: false, weather: 'gewoon', placeOnly: false, diaryOnly: false, robin: 'zit', guest: ['robin', 'konijn', 'vlinder'][Math.floor(Math.random() * 3)], rabbit: 'zit', owlSleep: false, when: 'dag', age: '', special: false, place: '', editPlace: '', birth: '', bdate: '', pin: '1234', pad: '', padIn: '', padMsg: '', padFor: '', unlocked: false, lockIt: false, shop: false, frame: 'wit', pfont: 'lora', paper: 'creme', stickers: {}, stickId: '', gonePlants: {}, thEdit: '', thText: '', vis: 'ik', shares: {}, shareId: '', inc: { state: 'vraag', mine: '' }, incDraft: '', thoughts: [{ id: 't1', text: 'Ik wil vaker gewoon even naar buiten kijken.', when: 'Vorige week' }], keepThought: false, prMem: true, prPeople: true, prTh: false, prPriv: false, printMsg: '', people: [{ id: 'p2', name: 'Anna', full: '', rel: 'Mijn zus · voorbeeldpersoon', story: 'Een voorbeeldpersoon in deze demo, om het delen te laten zien.', photo: '' }, { id: 'p1', name: 'Opa', full: '', rel: 'Mijn opa, kapper in Rotterdam', story: 'Opa was kapper. Hij had ooit een kapperszaak in Rotterdam, De Onderduiker.\n\nHij knipte ook Bep van Klaveren, de bokser.', photo: '' }], curPerson: 'p1', pName: '', pFull: '', pEdit: '', pRel: '', pStory: '', sel: {}, page: 0, gotoId: '', turn: 0, turnDir: 'n', jump: '', editing: '', editTitle: '', editText: '', editConfirm: false, edits: {}, deleted: {}, lastDel: '', gust: false, keep: null, note: '', noteKey: 0, zapKey: 0, reporting: false, deck: 0, open: null, sent: '', blown: {}, paid: {}, bows: {}, coins: 12, step: '', telling: false, draft: '', mdate: new Date().toISOString().slice(0, 10), photo: '', caption: '', priv: false, diary: false, breath: false, dug: null, myClouds: [], myPlants: [], myEntries: [], buried: {} };
+componentDidMount() {
+this.wind = setInterval(() => {
+const s = this.state;
+if (!s.open && !s.step && !s.diary && !s.breath && !s.menu && !s.welcome && !s.info && s.weather !== 'storm' && s.weather !== 'windstil' && s.view === 'lucht') this.gustNow(0);
+}, 22000);
+}
+componentWillUnmount() { clearInterval(this.wind); clearTimeout(this.hold); clearTimeout(this.robinT); clearTimeout(this.rabbitT); clearTimeout(this.gustT); clearTimeout(this.noteT); clearTimeout(this.stormT); clearTimeout(this.sunT); this.soundOff(); }
+gustNow(cost) {
+if (this.state.gust) return;
+this.setState({ gust: true, coins: this.state.coins - cost });
+clearTimeout(this.gustT); this.gustT = setTimeout(() => {
+const left = (this.lastBase || []).filter((c) => !this.state.blown[c.id]);
+const back = left.length && Math.random() < 0.7 ? left[Math.floor(Math.random() * left.length)] : null;
+this.setState({ deck: this.state.deck + 1, gust: false, keep: back ? { slot: Math.floor(Math.random() * 4), k: back.k, id: back.id, meta: back.meta, text: back.text } : null });
+}, 1900);
+}
+setNote(t) { clearTimeout(this.noteT); this.setState({ note: t, noteKey: this.state.noteKey + 1 }); this.noteT = setTimeout(() => this.setState({ note: '' }), 6200); }
+startWeather(w) {
+clearTimeout(this.stormT); clearTimeout(this.sunT); this.micTried = false;
+this.setState({ weather: w, menu: false, view: 'lucht' });
+if (w === 'storm') {
+this.fx('donder'); this.setNote('Het stormt bij jou. Alles mag er zijn.');
+this.sunT = setTimeout(() => { if (this.state.weather === 'storm') this.setNote('Iemand stuurde je wat zon'); }, 15000);
+this.stormT = setTimeout(() => { if (this.state.weather === 'storm') this.clearStorm('De storm trekt voorbij'); }, 120000);
+} else if (w === 'zon') this.setNote('Vandaag schijnt de zon bij jou');
+else if (w === 'windstil') this.setNote('Windstil. Ook dat mag er zijn.');
+}
+clearStorm(msg) { clearTimeout(this.stormT); clearTimeout(this.sunT); this.fx('blad'); this.setState({ weather: 'gewoon' }); this.setNote(msg || 'De lucht klaart op'); }
+blowStorm() {
+if (this.micTried || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { this.clearStorm('Je blies de storm weg'); return; }
+this.micTried = true; this.setNote('Blaas zacht in de microfoon…');
+navigator.mediaDevices.getUserMedia({ audio: true }).then((stream) => {
+const C = window.AudioContext || window.webkitAudioContext; const ctx = new C(); const an = ctx.createAnalyser(); an.fftSize = 512;
+ctx.createMediaStreamSource(stream).connect(an); const buf = new Uint8Array(an.fftSize); let hits = 0, ticks = 0;
+const stop = () => { clearInterval(iv); stream.getTracks().forEach((t) => t.stop()); try { ctx.close(); } catch (e) {} };
+const iv = setInterval(() => {
+an.getByteTimeDomainData(buf); let sum = 0;
+for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; sum += v * v; }
+hits = Math.sqrt(sum / buf.length) > 0.12 ? hits + 1 : 0; ticks++;
+if (hits >= 4) { stop(); this.clearStorm('Je blies de storm weg'); }
+else if (ticks > 70 || this.state.weather !== 'storm') { stop(); if (this.state.weather === 'storm') this.setNote('Tik nog eens om de storm weg te blazen'); }
+}, 100);
+}).catch(() => this.clearStorm('Je blies de storm weg'));
+}
+soundOn() {
+try {
+const C = window.AudioContext || window.webkitAudioContext; const ctx = new C();
+const buf = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate); const d = buf.getChannelData(0);
+for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 480;
+const g = ctx.createGain(); g.gain.value = 0.05;
+const lfo = ctx.createOscillator(); lfo.frequency.value = 0.07; const lg = ctx.createGain(); lg.gain.value = 0.03;
+lfo.connect(lg); lg.connect(g.gain);
+const lfo2 = ctx.createOscillator(); lfo2.frequency.value = 0.045; const lg2 = ctx.createGain(); lg2.gain.value = 180;
+lfo2.connect(lg2); lg2.connect(lp.frequency);
+src.connect(lp); lp.connect(g); g.connect(ctx.destination); src.start(); lfo.start(); lfo2.start();
+const osc = ctx.createOscillator(); osc.frequency.value = 4300; const cg = ctx.createGain(); cg.gain.value = 0;
+osc.connect(cg); cg.connect(ctx.destination); osc.start();
+const chirp = setInterval(() => {
+const night = this.state.night; g.gain.setTargetAtTime(night ? 0.03 : 0.05, ctx.currentTime, 1.5);
+if (!night) return; const t = ctx.currentTime;
+for (let k = 0; k < 3; k++) { cg.gain.setValueAtTime(0.01, t + k * 0.09); cg.gain.setValueAtTime(0, t + k * 0.09 + 0.045); }
+}, 1100);
+this.audio = { ctx: ctx, chirp: chirp, buf: buf };
+} catch (e) { this.audio = null; }
+}
+fx(kind) {
+const a = this.audio; if (!a) return;
+try {
+const ctx = a.ctx, t = ctx.currentTime;
+if (kind === 'tik') {
+const o = ctx.createOscillator(), g = ctx.createGain();
+o.frequency.setValueAtTime(660, t); o.frequency.exponentialRampToValueAtTime(440, t + 0.08);
+g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.13); return;
+}
+const n = ctx.createBufferSource(); n.buffer = a.buf; const f = ctx.createBiquadFilter(), g = ctx.createGain();
+n.connect(f); f.connect(g); g.connect(ctx.destination);
+if (kind === 'donder') {
+f.type = 'lowpass'; f.frequency.setValueAtTime(160, t); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.15); g.gain.exponentialRampToValueAtTime(0.001, t + 1.9); n.start(t); n.stop(t + 2);
+} else if (kind === 'blad') {
+f.type = 'bandpass'; f.Q.value = 0.8; f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(3800, t + 0.28);
+g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.06); g.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+n.start(t); n.stop(t + 0.36);
+} else {
+f.type = 'lowpass'; f.frequency.setValueAtTime(1400, t); f.frequency.exponentialRampToValueAtTime(260, t + 0.3);
+g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.22, t + 0.04); g.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+n.start(t); n.stop(t + 0.45);
+const o = ctx.createOscillator(), og = ctx.createGain();
+o.frequency.setValueAtTime(110, t + 0.22); o.frequency.exponentialRampToValueAtTime(55, t + 0.45);
+og.gain.setValueAtTime(0.0001, t + 0.2); og.gain.exponentialRampToValueAtTime(0.18, t + 0.25); og.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+o.connect(og); og.connect(ctx.destination); o.start(t + 0.2); o.stop(t + 0.52);
+}
+} catch (e) {}
+}
+soundOff() { if (this.audio) { clearInterval(this.audio.chirp); try { this.audio.ctx.close(); } catch (e) {} this.audio = null; } }
+renderVals() {
+const s = this.state;
+const B = '/_blob/';
+const K = { w1: ['a05b90526804c1d74a48e282f2140601', 0.508], w2: ['7e4db74b75805a4274c24afed68f8d1f', 0.486], w3: ['a9154338ce0a06f3179994493da237be', 0.572], regen: ['71038e924e8acdd68a02f8dd7dabbc8d', 0.544], donder: ['a07ecbb3dcd48f61a8a1c8182e02fb05', 0.503], cum1: ['e8daf15a42bc3ba1c43ce37751c1ab2d', 0.576], cum2: ['f22db9fe84b2ef241e939b903a48c83a', 0.659], cum3: ['3a7248a485b3e136efe542516a218534', 0.786], long1: ['e7c1234abb35bb1d99868b2423bd36f5', 0.322], long2: ['428be599b4228ac363f4fc603829bcff', 0.372], small1: ['70b391bf4767d51a201859de62e4c7e1', 0.487], small2: ['3efb582571c6b05d9b96a6629a9390f0', 0.458], tower: ['90a1072d840c27b8f604532b3e002c6f', 1.057], rain2: ['7ff6134fb70c13d791369107c4b97e88', 0.579], storm2: ['da0d43516cd97f444e6143df5795e866', 0.588] };
+const decks = [
+[['cum1', 10, 140, 236, 1, 'Vanochtend', 'Mijn dochter fietste vandaag voor het eerst zonder zijwieltjes.'], ['small1', 220, 272, 156, 1, 'Een uur geleden', 'Waarom ruikt regen op warm asfalt zo lekker?'], ['rain2', 20, 368, 204, 1, 'Vanmiddag · regenwolkje', 'Ik mis mijn vader vandaag meer dan anders.'], ['long2', 138, 508, 240, 1, 'Zojuist', 'Ineens dacht ik aan de keuken van mijn oma.']],
+[['long1', 16, 158, 250, 1, 'Vanochtend', 'De buurvrouw bracht zomaar soep. Ik ben er de hele dag blij van.'], ['storm2', 172, 258, 200, 1, 'Net · donderwolkje', 'Ik ben zo boos dat niemand vroeg hoe het met mij ging.'], ['cum2', 14, 372, 168, 1, 'Vanmiddag', 'Vandaag niets gedaan en het was precies genoeg.'], ['regen', 116, 478, 236, -1, 'Zojuist · regenwolkje', 'Iedereen lijkt te weten wat hij wil. Ik nog steeds niet.']],
+[['tower', 14, 128, 150, 1, 'Vanochtend', 'Na drie jaar eindelijk weer gezongen in een koor.'], ['w1', 150, 290, 215, -1, 'Een uur geleden', 'Zou mijn kat weten dat het maandag is?'], ['regen', 14, 408, 180, 1, 'Vanavond · regenwolkje', 'Het huis is zo stil sinds de kinderen de deur uit zijn.'], ['cum3', 196, 470, 176, 1, 'Zojuist', 'Dat liedje op de radio. Meteen terug op de achterbank van onze oude auto.']]
+];
+const stormy = s.weather === 'storm';
+const stormDeck = [['storm2', 20, 150, 230, 1, 'Net · donderwolkje', 'Ik ben zo boos dat niemand vroeg hoe het met mij ging.'], ['rain2', 170, 300, 200, -1, 'Vanavond · regenwolkje', 'Het huis is zo stil sinds de kinderen de deur uit zijn.'], ['regen', 24, 440, 220, 1, 'Vanmiddag · regenwolkje', 'Ik mis mijn vader vandaag meer dan anders.']];
+const up = (t) => Math.round(84 + (t - 128) * 0.8);
+const d = stormy ? 'st' : s.deck % 3;
+const base = (stormy ? stormDeck : decks[d]).map((c, i) => { const kp = !stormy && s.keep && s.keep.slot === i ? s.keep : null; const k = kp ? kp.k : c[0]; return { id: kp ? kp.id : 'c' + d + i, slot: i, k: k, img: B + K[k][0], left: c[1], top: up(c[2]), w: c[3], h: Math.round(c[3] * K[k][1]), flip: c[4], dur: 14 + i * 3, ink: (k === 'donder' || k === 'storm2') ? '#F2F4F8' : '#4A5B6E', ty: K[k][1] < 0.4 ? '24%' : K[k][1] > 0.9 ? '50%' : '42%', meta: kp ? kp.meta : c[5] + ' · anoniem', text: kp ? kp.text : c[6] }; });
+this.lastBase = stormy ? null : base;
+const GI = { boog: '9d3c51382ab0fb959a94f27ad0a9d5c8', zon: 'b6011e68fe1e1565c18986e418fbb9d8', paraplu: '5f6b457cb26ece5ea3da034f28534fd4', ikook: '70b391bf4767d51a201859de62e4c7e1' };
+const snip = (t, n) => t.split(' ').slice(0, n || 4).join(' ') + '…';
+const openThought = (c) => () => {
+this.fx('tik');
+const paid = s.paid[c.id];
+if (!paid && s.coins < 1) { this.setState({ open: { id: 'x', text: 'Je muntjes zijn op. Deel zelf een gedachte en je krijgt er weer twee.', meta: 'Muntjes verdien je door te delen' }, sent: '' }); return; }
+this.setState({ open: c, sent: paid ? '' : 'Je gaf 1 muntje', coins: paid ? s.coins : s.coins - 1, paid: Object.assign({}, s.paid, { [c.id]: true }) });
+};
+const gone = (c) => s.blown[c.id] || (s.night && (c.slot === 1 || c.slot === 3));
+const clouds = base.concat(s.myClouds).map((c) => ({
+img: c.img, left: c.left, top: c.top, w: c.w, h: c.h, flip: c.flip || 1, ink: c.ink || '#4A5B6E', ty: c.ty || '42%', snippet: snip(c.text, c.w < 190 ? 3 : 4),
+anim: c.mine ? 'rise 2.4s ease-out both' : s.gust ? 'out 1.5s ease-in ' + (c.slot * 0.12) + 's both' : s.weather === 'windstil' ? 'none' : 'blow' + (s.deck % 2) + ' ' + (2 + c.slot * 0.5) + 's ease-out both, drift ' + c.dur + 's ease-in-out ' + (2 + c.slot * 0.5) + 's infinite alternate',
+opacity: gone(c) ? 0 : 1, pe: gone(c) ? 'none' : 'auto', badge: s.bows[c.id] ? 1 : 0, badgeImg: B + (GI[s.bows[c.id]] || GI.boog),
+open: c.mine ? () => this.setState({ open: c, sent: 'Dit is jouw wolkje' }) : openThought(c)
+}));
+const farSets = [
+[['small1', 'Mijn grootmoeder leerde me rijst wassen. Vandaag deed ik het voor het eerst alleen.', 'het Japans'], ['small2', 'De zee was vanochtend zo stil dat ik mijn eigen adem hoorde.', 'het Portugees'], ['long1', 'Mijn broer is vader geworden. Ik huil al de hele dag van geluk.', 'het Spaans']],
+[['long1', 'Het regende op de markt en iedereen deelde zijn afdak met vreemden.', 'het Hindi'], ['small1', 'Ik heb vandaag mijn oude leraar bedankt. Hij wist nog wie ik was.', 'het Turks'], ['small2', 'Eerste sneeuw. Mijn hond begreep er niets van.', 'het Fins']],
+[['small2', 'Ik mis de geur van het brood van mijn moeder.', 'het Arabisch'], ['long1', 'Vandaag voor het eerst alleen naar het café gegaan. Het was fijn.', 'het Koreaans'], ['small1', 'Mijn dochter vroeg of de maan ons volgt.', 'het Italiaans']]
+];
+const farSpots = [[150, 78, 88, 1, 34], [4, 222, 108, -1, 46], [286, 318, 96, 1, 40]];
+const fd = s.deck % 3;
+const fars = farSets[fd].map((c, i) => { const sp = farSpots[i]; const o = { id: 'f' + fd + i, text: c[1], meta: 'Van ver weg · vertaald uit ' + c[2] }; return { img: B + K[c[0]][0], left: sp[0], top: sp[1], w: sp[2], h: Math.max(48, Math.round(sp[2] * K[c[0]][1])), flip: sp[3], opacity: s.blown[o.id] ? 0 : 0.62, pe: s.blown[o.id] ? 'none' : 'auto', anim: s.gust ? 'out 1.6s ease-in ' + (i * 0.15) + 's both' : s.weather === 'windstil' ? 'none' : 'blow' + (s.deck % 2) + ' ' + (3 + i * 0.6) + 's ease-out both, drift ' + sp[4] + 's ease-in-out ' + (3 + i * 0.6) + 's infinite alternate', open: openThought(o) }; });
+const appC = stormy ? { id: 'app-s', app: 'haiku', label: 'Een haiku', text: 'Regen op het raam\nde thee wordt langzaam kouder\nniemand heeft haast nu', meta: 'Van de lucht zelf · een haiku' } : s.deck % 3 === 2 ? { id: 'app-q', app: 'vraag', label: 'Een vraag', text: 'Welke geur brengt je terug naar vroeger?', meta: 'Van de lucht zelf · een vraag' } : { id: 'app-h', app: 'haiku', label: 'Een haiku', text: 'Wasgoed aan de lijn\nde wind probeert elk hemd aan\nen laat ze weer los', meta: 'Van de lucht zelf · een haiku' };
+const appShown = stormy || s.deck % 3 !== 1;
+const starData = [
+{ id: 's1', left: 196, top: 238, text: 'Mijn zoon belde zomaar, alleen om te vragen hoe het ging.', meta: 'Een ster · raakte vandaag veel mensen' },
+{ id: 's2', left: 110, top: 410, text: 'Vandaag zou mama jarig zijn geweest.', meta: 'Een ster · raakte vandaag veel mensen' }
+];
+const stars = starData.map((c) => ({ left: c.left, top: c.top, snippet: snip(c.text), open: () => this.setState({ open: c, sent: '' }) }));
+const plantBase = [
+{ id: 'p1', img: B + '96cc883f85a1ac16e6dd2e7970aa6043', left: 14, top: 596, w: 54, sign: 'Zwaar moment', text: 'De ruzie met mijn broer, die we nooit hebben uitgepraat.' },
+{ id: 'p2', img: B + 'a58bec95de876c2fc41252454f3990b4', left: 136, top: 536, w: 62, sign: 'Dankbaar', text: 'Het jaar dat alles tegenzat, en wat het me toch gebracht heeft.' },
+{ id: 'p3', img: B + 'fbba5398b815d7585dcdfdbc84bb0ca8', left: 262, top: 470, w: 108, sign: 'Verdrietig', text: 'Het afscheid van ons oude huis.' }
+];
+const plants = plantBase.concat(s.myPlants).filter((p) => !s.gonePlants[p.id]).map((p) => ({ img: p.img, left: p.left, top: p.top, w: p.w, box: 120, sign: p.sign, anim: p.mine ? 'pop 1s ease-out both' : 'none', dig: () => { this.fx('schep'); this.setState({ dug: p }); } }));
+const spot = (n) => [[6, 440], [76, 470], [146, 436]][n % 3];
+const by = parseInt(s.birth, 10); const hasBy = by > 1880 && by < 2030;
+const ageKey = (a) => { const n = parseFloat(String(a).replace(',', '.').match(/[0-9.]+/) || 0) || 0; return hasBy ? by + n : n; };
+const entries = s.myEntries.concat([
+{ id: 'e1', ageTxt: '2 of 3 jaar', place: 'Moezeldreef, Utrecht', label: '', title: 'Mijn allereerste herinnering', text: 'Ik keek uit het raam van het appartement in Utrecht en zag beneden voor het eerst een fanfare over straat lopen.' },
+{ id: 'e4', y: 1989.6, incoming: true, label: 'ZOMER 1989 · GEDEELD DOOR ANNA', title: 'De tent in de regen', text: 'We zetten met zijn allen de tent op in de stromende regen. Papa bleef maar zeggen dat het zo droog werd.' },
+{ id: 'e2', y: 1997.01, label: '4 JANUARI 1997 · WAAR WAS JE TOEN?', title: 'De Elfstedentocht', text: 'Met het hele gezin onder een deken voor de televisie, vanaf vijf uur in de ochtend.', lock: true },
+{ id: 'e3', y: 2010.53, label: '11 JULI 2010 · WAAR WAS JE TOEN?', title: 'De WK-finale tegen Spanje', text: 'Nog niet ingevuld. Tik op Vertel of Typ en zeg waar je was.' }
+]).filter((e) => !s.buried[e.id] && !s.deleted[e.id] && !(e.incoming && s.inc.state === 'nee')).map((e) => Object.assign({}, e, s.edits[e.id] || {})).map((e) => Object.assign({ hasPhoto: !!e.photo, hasCaption: !!e.caption, hasPlace: !!e.place, place: '', priv: false, photo: '', caption: '' }, e, { edit: () => this.setState({ editing: e.id, editTitle: e.title, editText: e.text, editPlace: e.place || '', editConfirm: false }) }, e.ageTxt ? { y: ageKey(e.ageTxt), label: 'IK WAS ONGEVEER ' + e.ageTxt.toUpperCase() + (hasBy ? ' · ROND ' + Math.round(ageKey(e.ageTxt)) : '') } : {}, { dom: 'entry-' + e.id }, { bury: () => { this.fx('schep'); const n = s.myPlants.length; const xy = spot(n); this.setState({ diary: false, view: 'tuin', buried: Object.assign({}, s.buried, { [e.id]: true }), myPlants: s.myPlants.concat([{ id: 'g' + n, mine: true, img: B + '96cc883f85a1ac16e6dd2e7970aa6043', left: xy[0], top: xy[1], w: 44, sign: 'Plekje gegeven', src: e.id, text: e.title + '. ' + e.text }]) }); } })).sort((a, b) => (a.y || 0) - (b.y || 0));
+const openPerson = (id) => () => this.setState({ jump: 'persoon', curPerson: id });
+const STK = [['bloem', 'Bloem', 'a58bec95de876c2fc41252454f3990b4'], ['zon', 'Zon', 'b6011e68fe1e1565c18986e418fbb9d8'], ['ster', 'Ster', '0659748aafda72a50a2b3a3d7c329062'], ['boog', 'Regenboog', '61938c5b9fb35c98d499f2421cc37cd0'], ['blad', 'Blaadje', '3352d802bd67b750c3a8176f6268693c'], ['vlinder', 'Vlinder', '2cd7f3c073deb34348abf6a91ad1c0a5'], ['konijn', 'Konijntje', '74c0e4bc129e7f5026b5c74cb4850783'], ['robin', 'Roodborstje', 'cd725cbb5e1d904e17eb6bfec8ac5c3f'], ['wolk', 'Wolkje', '70b391bf4767d51a201859de62e4c7e1']];
+entries.forEach((e) => { const list = s.stickers[e.id] || []; e.stickers = list.map((k, i) => { const d = STK.find((x) => x[0] === k) || STK[0]; return { img: B + d[2], rot: [-8, 6, -3, 9, -6][i % 5], remove: () => { const nl = list.slice(); nl.splice(i, 1); this.setState({ stickers: Object.assign({}, s.stickers, { [e.id]: nl }) }); } }; }); e.hasStickers = list.length > 0; e.stick = () => this.setState({ jump: 'stickers', stickId: e.id }); });
+const VL = { ik: 'Alleen ik', vrienden: 'Zichtbaar voor mijn vrienden', openbaar: 'Openbaar, bij deze dag' };
+entries.forEach((e) => { const sh = s.shares[e.id]; const sp = sh ? s.people.find((pp) => pp.id === sh.to) : null; e.shut = !!e.lock && !s.unlocked; e.open = !e.shut; if (e.shut) e.title = 'Afgeschermd moment'; e.visLabel = e.lock ? 'Alleen ik · afgeschermd met pincode' : e.incoming ? 'Gedeeld door Anna · voorbeeld' : VL[e.vis || 'ik']; e.own = !e.incoming; e.incAsk = !!e.incoming && s.inc.state === 'vraag'; e.incAdd = !!e.incoming && s.inc.state === 'ok' && !s.inc.mine; e.hasMine = !!e.incoming && !!s.inc.mine; e.mine = s.inc.mine; e.shareWait = !!sh && sh.state === 'wacht'; e.shareOk = !!sh && sh.state === 'ok'; e.shareName = sp ? sp.name : ''; e.shareText = sh ? sh.text || '' : ''; e.share = () => this.setState({ jump: 'delen', shareId: e.id }); });
+entries.forEach((e) => { e.who = (e.who || []).map((id) => s.people.find((pp) => pp.id === id)).filter(Boolean).map((pp) => ({ name: pp.name, id: pp.id, open: openPerson(pp.id) })); e.hasWho = e.who.length > 0; });
+const FR = [['wit', 'Wit randje', 'border: 6px solid #FFFFFF; border-radius: 14px; box-shadow: 0 3px 10px rgba(43,51,64,0.18)', 'Gratis'], ['hout', 'Hout', 'border: 9px solid #A9794E; border-radius: 4px; box-shadow: inset 0 0 0 2px #7C5632, 0 3px 10px rgba(43,51,64,0.2)', 'Sierpakket'], ['polaroid', 'Instantfoto', 'border: 7px solid #FFFFFF; border-bottom-width: 26px; border-radius: 3px; box-shadow: 0 4px 12px rgba(43,51,64,0.22); transform: rotate(-1.5deg)', 'Sierpakket'], ['goud', 'Goudkleurig', 'border: 8px solid #C9A85C; border-radius: 6px; box-shadow: inset 0 0 0 2px #E8D49A, 0 3px 10px rgba(43,51,64,0.2)', 'Sierpakket']];
+const FO = [['lora', 'Klassiek', 'Lora, Georgia, serif', 22, 'Gratis'], ['hand', 'Handschrift', 'Caveat, cursive', 30, 'Sierpakket'], ['rond', 'Rond', 'Nunito, system-ui, sans-serif', 22, 'Gratis']];
+const PA = [['creme', 'Crème', '#FFFDF6'], ['roze', 'Roze', '#FDF1EE'], ['blauw', 'Blauw', '#EFF5FA'], ['groen', 'Groen', '#F0F6EA']];
+const curFont = FO.find((f) => f[0] === s.pfont) || FO[0];
+const nE = entries.length; let pIdx = s.gotoId ? entries.findIndex((e) => e.dom === 'entry-' + s.gotoId) : s.page; if (pIdx < 0) pIdx = s.page; pIdx = Math.max(0, Math.min(nE - 1, pIdx));
+const pg = entries[pIdx] || { stickers: [], hasStickers: false, stick: () => {}, shut: false, open: true, own: true, incAsk: false, incAdd: false, hasMine: false, mine: '', visLabel: '', shareWait: false, shareOk: false, shareName: '', shareText: '', share: () => {}, who: [], hasWho: false, place: '', hasPlace: false, label: '', title: '', text: '', photo: '', caption: '', hasPhoto: false, hasCaption: false, priv: false, bury: () => {}, edit: () => {} };
+const cur = s.people.find((pp) => pp.id === s.curPerson) || s.people[0] || { id: '', name: '', full: '', rel: '', story: '', photo: '' };
+const curMems = entries.map((e, i) => ({ e: e, i: i })).filter((x) => x.e.who.some((w) => w.id === cur.id)).map((x) => ({ title: x.e.title, go: () => { this.fx('blad'); this.setState({ page: x.i, gotoId: '', jump: '', turn: s.turn + 1, turnDir: 'n' }); } }));
+const turnTo = (i, dir) => { this.fx('blad'); this.setState({ page: i, gotoId: '', jump: '', turn: s.turn + 1, turnDir: dir }); };
+const text = () => (s.draft.trim() || 'Ineens dacht ik aan de zomers bij opa en oma.');
+const gesture = (label, kind) => () => {
+const o = s.open; if (!o) return;
+const nb = Object.assign({}, s.bows);
+if (nb[o.id] === kind) { delete nb[o.id]; this.setState({ sent: label + ' teruggenomen', bows: nb }); return; }
+nb[o.id] = kind; this.setState({ sent: label + ', verstuurd zonder naam', bows: nb });
+};
+const inTuin = s.view === 'tuin';
+const reset = { keepThought: false, sel: {}, place: '', placeOnly: false, diaryOnly: false, when: 'dag', age: '', special: false, step: '', telling: false, draft: '', photo: '', caption: '', priv: false, vis: 'ik', lockIt: false };
+const niceDate = () => { try { return new Date(s.mdate + 'T12:00:00').toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase(); } catch (e) { return 'VANDAAG'; } };
+const R = {
+worldY: inTuin ? -844 : 0, nightOpacity: s.night ? 1 : 0, dayOpacity: (s.night || stormy) ? 0 : 1,
+cloudFilter: (s.night || stormy) ? 'brightness(0.8) saturate(0.7)' : 'none',
+skyTint: stormy ? 'rgba(38,46,68,0.58)' : s.weather === 'zon' ? 'rgba(255,238,180,0.24)' : s.weather === 'windstil' ? 'rgba(214,222,228,0.34)' : 'rgba(255,255,255,0)',
+rainOp: stormy ? 1 : 0, bowOp: s.weather === 'zon' ? 0.8 : 0, bowPe: s.weather === 'zon' ? 'auto' : 'none',
+gust: s.gust, stormy: stormy, calmSky: !inTuin && !stormy, flashAnim: stormy ? 'flash 9s ease-in-out infinite' : 'none', zapAnim: s.zapKey ? 'zap' + (s.zapKey % 2) + ' 0.9s ease-out both' : 'none',
+hasNote: !!s.note && !s.welcome, note: s.note, noteAnim: 'note' + (s.noteKey % 2) + ' 6s ease-in-out both',
+pg: pg, hasPage: nE > 0, noPage: nE === 0, pageNo: nE ? (pIdx + 1) + ' van ' + nE : '', pageAnim: (s.turnDir === 'n' ? 'pgn' : 'pgp') + (s.turn % 2) + ' 0.45s ease-out both',
+prevOp: pIdx > 0 ? 1 : 0.35, nextOp: pIdx < nE - 1 ? 1 : 0.35,
+prevPage: () => { if (pIdx > 0) turnTo(pIdx - 1, 'p'); }, nextPage: () => { if (pIdx < nE - 1) turnTo(pIdx + 1, 'n'); },
+tStart: (e) => { this.tx = e.touches[0].clientX; }, tEnd: (e) => { const dx = e.changedTouches[0].clientX - this.tx; if (dx < -45 && pIdx < nE - 1) turnTo(pIdx + 1, 'n'); else if (dx > 45 && pIdx > 0) turnTo(pIdx - 1, 'p'); },
+showPrint: s.jump === 'afdrukken', openPrint: () => this.setState({ jump: 'afdrukken', printMsg: '' }), printMsg: s.printMsg,
+prMem: s.prMem, prPeople: s.prPeople, prTh: s.prTh, prPriv: s.prPriv, togPrMem: () => this.setState({ prMem: !s.prMem }), togPrPeople: () => this.setState({ prPeople: !s.prPeople }), togPrTh: () => this.setState({ prTh: !s.prTh }), togPrPriv: () => this.setState({ prPriv: !s.prPriv }),
+printPdf: () => this.setState({ printMsg: 'In de echte app krijg je nu een pdf om zelf af te drukken. In deze demo gebeurt er nog niets.' }),
+printBook: () => this.setState({ printMsg: 'In de echte app kies je nu een omslag en bestel je het boek. In deze demo gebeurt er nog niets.' }),
+incDraft: s.incDraft, setIncDraft: (e) => this.setState({ incDraft: e.target.value }),
+incAccept: () => this.setState({ inc: { state: 'ok', mine: '' } }), incDecline: () => this.setState({ inc: { state: 'nee', mine: '' } }),
+incSave: () => { if (s.incDraft.trim()) this.setState({ inc: { state: 'ok', mine: s.incDraft.trim() }, incDraft: '' }); }, incRemove: () => this.setState({ inc: { state: 'ok', mine: '' } }),
+visIk: s.vis === 'ik', lockIt: s.lockIt, toggleLock: () => { if (!s.lockIt && !s.pin) { this.setState({ pad: 'set', padFor: 'box', padIn: '', padMsg: '' }); return; } this.setState({ lockIt: !s.lockIt }); },
+pinLabel: s.pin ? 'Ingesteld' : 'Niet ingesteld', setPin: () => this.setState({ pad: 'set', padFor: 'menu', padIn: '', padMsg: s.pin ? 'Kies een nieuwe pincode van 4 cijfers.' : '' }),
+askUnlock: () => this.setState({ pad: 'unlock', padIn: '', padMsg: 'In deze demo is de pincode 1234, tenzij je hem in het menu hebt gewijzigd.' }),
+padOpen: !!s.pad, padTitle: s.pad === 'set' ? 'Kies een pincode van 4 cijfers' : 'Voer je pincode in', padMsg: s.padMsg, padCount: s.padIn.length + ' van 4 cijfers ingevoerd',
+padDots: [0, 1, 2, 3].map((i) => i < s.padIn.length ? '●' : '○').join(''), padCancel: () => this.setState({ pad: '', padIn: '', padMsg: '' }),
+padKeys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'wis'].map((k) => ({ label: k === 'wis' ? '←' : k, aria: k === 'wis' ? 'Wissen' : k === '' ? 'Leeg' : 'Cijfer ' + k, op: k === '' ? 0 : 1, pe: k === '' ? 'none' : 'auto', tap: () => {
+if (k === 'wis') { this.setState({ padIn: s.padIn.slice(0, -1) }); return; }
+const v = s.padIn + k; if (v.length < 4) { this.setState({ padIn: v }); return; }
+if (s.pad === 'set') { this.setState({ pin: v, pad: '', padIn: '', padMsg: '', lockIt: s.padFor === 'box' ? true : s.lockIt }); return; }
+if (v === s.pin) { this.setState({ unlocked: true, pad: '', padIn: '', padMsg: '' }); return; }
+this.setState({ padIn: '', padMsg: 'Dat klopt niet. Probeer het nog eens.' });
+} })),
+showStick: s.jump === 'stickers',
+stickerRows: STK.map((d) => ({ name: d[1], img: B + d[2], pick: () => { const id = s.stickId; this.fx('tik'); this.setState({ jump: '', stickers: Object.assign({}, s.stickers, { [id]: (s.stickers[id] || []).concat([d[0]]).slice(0, 8) }) }); } })),
+shop: s.shop, openShop: () => this.setState({ shop: true, menu: false }), closeShop: () => this.setState({ shop: false }),
+shopAnimals: [['robin', 'Roodborstje', 'cd725cbb5e1d904e17eb6bfec8ac5c3f', 'Gratis'], ['konijn', 'Konijntje', '74c0e4bc129e7f5026b5c74cb4850783', 'Sierpakket'], ['vlinder', 'Vlinder', '2cd7f3c073deb34348abf6a91ad1c0a5', 'Sierpakket']].map((a) => ({ label: a[1], img: B + a[2], tag: a[3], ring: s.guest === a[0] ? '#7A4A3E' : '#FFFFFF', pick: () => this.setState({ guest: a[0], robin: 'zit', rabbit: 'zit' }) })),
+shopFrames: FR.map((f) => ({ label: f[1], css: f[2], tag: f[3], ring: s.frame === f[0] ? '#7A4A3E' : '#FFFFFF', pick: () => this.setState({ frame: f[0] }) })),
+shopFonts: FO.map((f) => ({ label: f[1], font: f[2], size: f[3], tag: f[4], ring: s.pfont === f[0] ? '#7A4A3E' : '#FFFFFF', pick: () => this.setState({ pfont: f[0] }) })),
+shopPapers: PA.map((c) => ({ label: c[1], color: c[2], ring: s.paper === c[0] ? '#7A4A3E' : '#FFFFFF', pick: () => this.setState({ paper: c[0] }) })),
+frameCss: (FR.find((f) => f[0] === s.frame) || FR[0])[2], paperBg: (PA.find((c) => c[0] === s.paper) || PA[0])[2],
+pgFont: curFont[2], pgTitleSize: s.pfont === 'hand' ? 28 : 20, pgTextFont: s.pfont === 'hand' ? curFont[2] : 'Nunito, system-ui, sans-serif', pgTextSize: (s.big ? 21 : 18) + (s.pfont === 'hand' ? 5 : 0),
+showShare: s.jump === 'delen',
+shareRows: s.people.map((pp) => ({ name: pp.name, rel: pp.rel, pick: () => { const id = s.shareId; this.setState({ jump: '', shares: Object.assign({}, s.shares, { [id]: { to: pp.id, state: 'wacht' } }) }); setTimeout(() => { const cur2 = this.state.shares[id]; if (cur2 && cur2.state === 'wacht') this.setState({ shares: Object.assign({}, this.state.shares, { [id]: { to: pp.id, state: 'ok', text: 'Zo herinner ik het me ook. Alleen regende het volgens mij die dag, en jij had je rode laarzen aan.' } }) }); }, 7000); } })),
+visOpts: [['ik', 'Alleen ik'], ['vrienden', 'Vrienden'], ['openbaar', 'Openbaar']].map((o) => ({ label: o[1], bg: s.vis === o[0] ? '#3D4B5C' : '#EFE7D4', fg: s.vis === o[0] ? '#FFFFFF' : '#3D4B5C', pick: () => this.setState({ vis: o[0] }) })),
+visHelp: { ik: 'Niemand anders ziet dit, ook niet wie je dagboek mag lezen.', vrienden: 'Mensen die je zelf hebt uitgenodigd, kunnen dit lezen.', openbaar: 'Iedereen kan dit lezen bij deze dag, anoniem of met je naam. Het wordt eerst nagekeken.' }[s.vis],
+showThoughts: s.jump === 'gedachten', openThoughts: () => this.setState({ jump: 'gedachten' }), noThoughts: s.thoughts.length === 0,
+thText: s.thText, setThText: (e) => this.setState({ thText: e.target.value }), cancelTh: () => this.setState({ thEdit: '' }),
+saveTh: () => this.setState({ thEdit: '', thoughts: s.thoughts.map((x) => x.id === s.thEdit ? Object.assign({}, x, { text: s.thText.trim() || x.text }) : x) }),
+thoughtRows: s.thoughts.map((t) => ({ editing: s.thEdit === t.id, viewing: s.thEdit !== t.id, edit: () => this.setState({ thEdit: t.id, thText: t.text }), text: t.text, when: t.when, remove: () => this.setState({ thoughts: s.thoughts.filter((x) => x.id !== t.id) }) })),
+memCount: nE === 1 ? '1 bladzijde' : nE + ' bladzijden', thoughtCount: s.thoughts.length === 1 ? '1 gedachte' : s.thoughts.length + ' gedachten', peopleCount: s.people.length === 1 ? '1 persoon' : s.people.length + ' personen',
+keepThought: s.keepThought, toggleKeep: () => this.setState({ keepThought: !s.keepThought }),
+showPeople: s.jump === 'mensen', showPerson: s.jump === 'persoon', showPersonForm: s.jump === 'persoonnieuw', openPeople: () => this.setState({ jump: 'mensen' }), newPerson: () => this.setState({ jump: 'persoonnieuw', pEdit: '', pName: '', pFull: '', pRel: '', pStory: '' }),
+editPerson: () => this.setState({ jump: 'persoonnieuw', pEdit: cur.id, pName: cur.name, pFull: cur.full || '', pRel: cur.rel, pStory: cur.story }),
+personFormTitle: s.pEdit ? 'Persoon wijzigen' : 'Nieuwe persoon', curHasFull: !!cur.full, pFull: s.pFull, setPFull: (e) => this.setState({ pFull: e.target.value }),
+peopleRows: s.people.map((pp) => ({ name: pp.name, rel: [pp.full, pp.rel].filter(Boolean).join(' · '), open: openPerson(pp.id) })), hasPeople: s.people.length > 0,
+picks: s.people.map((pp) => ({ name: pp.name, bg: s.sel[pp.id] ? '#3D4B5C' : '#EFE7D4', fg: s.sel[pp.id] ? '#FFFFFF' : '#3D4B5C', toggle: () => this.setState({ sel: Object.assign({}, s.sel, { [pp.id]: !s.sel[pp.id] }) }) })),
+cur: cur, curHasPhoto: !!cur.photo, curPhotoLabel: cur.photo ? 'Andere foto kiezen' : 'Foto toevoegen', curMems: curMems, curNoMems: curMems.length === 0,
+pickPersonPhoto: (e) => { const f = e.target.files && e.target.files[0]; if (f) { const u = URL.createObjectURL(f); this.setState({ people: s.people.map((pp) => pp.id === cur.id ? Object.assign({}, pp, { photo: u }) : pp) }); } },
+pName: s.pName, pRel: s.pRel, pStory: s.pStory, setPName: (e) => this.setState({ pName: e.target.value }), setPRel: (e) => this.setState({ pRel: e.target.value }), setPStory: (e) => this.setState({ pStory: e.target.value }),
+savePerson: () => { const data = { name: s.pName.trim() || 'Zonder naam', full: s.pFull.trim(), rel: s.pRel.trim(), story: s.pStory }; if (s.pEdit) { this.setState({ people: s.people.map((pp) => pp.id === s.pEdit ? Object.assign({}, pp, data) : pp), curPerson: s.pEdit, pEdit: '', jump: 'persoon' }); return; } const id = 'p' + (s.people.length + 1) + '-' + s.turn; this.setState({ people: s.people.concat([Object.assign({ id: id, photo: '' }, data)]), curPerson: id, jump: 'persoon' }); },
+showIndex: s.jump === 'inhoud', showLine: s.jump === 'tijdlijn', openIndex: () => this.setState({ jump: 'inhoud' }), openLine: () => this.setState({ jump: 'tijdlijn' }), closeJump: () => this.setState({ jump: '' }),
+toc: entries.map((e, i) => ({ no: i + 1, when: e.y > 1000 ? (e.ageTxt ? 'Rond ' : '') + Math.floor(e.y) : e.ageTxt ? 'Ongeveer ' + e.ageTxt : 'Vandaag', title: e.title, go: () => turnTo(i, i >= pIdx ? 'n' : 'p') })),
+editing: !!s.editing, editForm: !!s.editing && !s.editConfirm, editConfirm: !!s.editing && s.editConfirm, editTitle: s.editTitle, editText: s.editText, hasTrash: !!s.lastDel,
+setEditTitle: (e) => this.setState({ editTitle: e.target.value }), setEditText: (e) => this.setState({ editText: e.target.value }),
+saveEdit: () => this.setState({ editing: '', edits: Object.assign({}, s.edits, { [s.editing]: { title: s.editTitle.trim() || 'Zonder titel', text: s.editText, place: s.editPlace.trim() } }) }),
+askDelete: () => this.setState({ editConfirm: true }), cancelEdit: () => this.setState({ editing: '', editConfirm: false }),
+doDelete: () => this.setState({ editing: '', editConfirm: false, lastDel: s.editing, deleted: Object.assign({}, s.deleted, { [s.editing]: true }) }),
+restore: () => { const dl = Object.assign({}, s.deleted); delete dl[s.lastDel]; this.setState({ deleted: dl, lastDel: '' }); },
+place: s.place, setPlace: (e) => this.setState({ place: e.target.value }), editPlace: s.editPlace, setEditPlace: (e) => this.setState({ editPlace: e.target.value }),
+special: s.special, toggleSpecial: () => this.setState({ special: !s.special }),
+bdate: s.bdate, setBdate: (e) => { const v = e.target.value; this.setState(v ? { bdate: v, birth: v.slice(0, 4) } : { bdate: '' }); },
+birth: s.birth, setBirth: (e) => this.setState({ birth: e.target.value.replace(/[^0-9]/g, '').slice(0, 4) }),
+byDay: s.when === 'dag', byAge: s.when === 'leeftijd', age: s.age,
+dayBg: s.when === 'dag' ? '#3D4B5C' : '#EFE7D4', dayFg: s.when === 'dag' ? '#FFFFFF' : '#3D4B5C', ageBg: s.when === 'leeftijd' ? '#3D4B5C' : '#EFE7D4', ageFg: s.when === 'leeftijd' ? '#FFFFFF' : '#3D4B5C',
+whenDay: () => this.setState({ when: 'dag' }), whenAge: () => this.setState({ when: 'leeftijd' }), setAge: (e) => this.setState({ age: e.target.value }),
+composeTitle: s.placeOnly ? 'Waar wil je een plekje aan geven?' : s.diaryOnly ? 'Wat wil je bewaren?' : 'Waar denk je aan?', chooseAny: !s.placeOnly && !s.diaryOnly, showDiaryBtn: !s.placeOnly, showCloudBtn: !s.placeOnly && !s.diaryOnly, showGardenBtn: !s.diaryOnly,
+addHere: () => this.setState({ step: 'kies', telling: false, diaryOnly: true, placeOnly: false, tip: false, draft: '' }),
+startPlace: () => { this.fx('schep'); this.setState({ step: 'kies', telling: false, placeOnly: true, tip: false, draft: '' }); },
+robinOp: (s.guest !== 'robin' || s.robin !== 'zit' || s.night || stormy) ? 0 : 1, robinPe: (s.guest !== 'robin' || s.robin !== 'zit' || s.night || stormy) ? 'none' : 'auto',
+rabbitOp: (s.guest === 'konijn' && s.rabbit === 'zit' && !s.night && !stormy) ? 1 : 0, rabbitPe: (s.guest === 'konijn' && s.rabbit === 'zit' && !s.night && !stormy) ? 'auto' : 'none',
+rabbitHop: s.guest !== 'konijn' ? 'none' : s.rabbit === 'weg' ? 'hopaway 2s linear both' : s.rabbit === 'terug' ? 'hopback 2.2s linear both' : 'none',
+rabbitTap: () => { this.setState({ rabbit: 'weg' }); clearTimeout(this.rabbitT); this.rabbitT = setTimeout(() => { this.setState({ rabbit: 'terug' }); this.rabbitT = setTimeout(() => this.setState({ rabbit: 'zit' }), 2000); }, 8000); },
+flyOp: (s.guest === 'vlinder' && !s.night && !stormy) ? 1 : 0,
+owlOp: s.night ? 1 : 0, owlPe: s.night ? 'auto' : 'none', owlImg: B + (s.owlSleep ? 'f93104825ac312cabdf731241ace8e38' : '8167562ba3d5689af526767d7587186d'), owlTap: () => this.setState({ owlSleep: !s.owlSleep }),
+guestLabel: { robin: 'Roodborstje', konijn: 'Konijntje', vlinder: 'Vlinder' }[s.guest], nextGuest: () => { const gs = ['robin', 'konijn', 'vlinder']; clearTimeout(this.robinT); clearTimeout(this.rabbitT); this.setState({ guest: gs[(gs.indexOf(s.guest) + 1) % 3], robin: 'zit', rabbit: 'zit' }); }, robinFly: s.robin === 'weg' ? 'fly 2.2s ease-in both' : s.robin === 'terug' ? 'flyback 2.6s ease-out both' : 'none',
+robinTap: () => { this.setState({ robin: 'weg' }); clearTimeout(this.robinT); this.robinT = setTimeout(() => { this.setState({ robin: 'terug' }); this.robinT = setTimeout(() => this.setState({ robin: 'zit' }), 2350); }, 9000); },
+showGestures: !!s.open && !s.reporting && !s.open.app, appOpen: !!s.open && !!s.open.app,
+appLabel: appC.label, appOp: (appShown && !s.blown[appC.id]) ? 1 : 0, appPe: (appShown && !s.blown[appC.id]) ? 'auto' : 'none',
+appAnim: s.gust ? 'out 1.6s ease-in 0.2s both' : s.weather === 'windstil' ? 'none' : 'blow' + (s.deck % 2) + ' 3.4s ease-out both, drift 26s ease-in-out 3.4s infinite alternate',
+openApp: () => { this.fx('tik'); this.setState({ open: appC, sent: '' }); },
+appAction: appC.app === 'vraag' ? 'Vertel het in mijn dagboek' : 'Bewaar in mijn dagboek',
+appDo: () => { if (appC.app === 'vraag') { this.setState({ open: null, sent: '', step: 'kies', telling: false, draft: '' }); return; } this.setState({ open: null, sent: '', thoughts: [{ id: 't' + Date.now(), text: appC.text, when: 'Vandaag · een haiku uit de lucht' }].concat(s.thoughts) }); this.setNote('Bewaard bij je gedachten'); }, reporting: !!s.open && s.reporting,
+weathers: [['gewoon', 'Gewoon', 'Een dag als alle andere'], ['storm', 'Storm', 'Het mag even razen'], ['zon', 'Zon', 'Een stralende dag'], ['windstil', 'Windstil', 'Even niets']].map((w) => ({ label: w[1], sub: w[2], bg: s.weather === w[0] ? '#3D4B5C' : '#FFFFFF', fg: s.weather === w[0] ? '#FFFFFF' : '#3D4B5C', pick: () => this.startWeather(w[0]) })),
+blowStorm: () => this.blowStorm(), passSun: () => this.setNote('Je zon is doorgegeven aan iemand bij wie het stormt'),
+zapAway: () => { this.fx('donder'); this.setState(Object.assign({}, reset, { zapKey: s.zapKey + 1 })); this.setNote('Weg. Niet gedeeld, niet bewaard.'); },
+startReport: () => this.setState({ reporting: true }), stopReport: () => this.setState({ reporting: false }),
+report: () => { const o = s.open; if (!o) return; this.setState({ open: null, sent: '', reporting: false, blown: Object.assign({}, s.blown, { [o.id]: true }) }); this.setNote('Dank je, we kijken ernaar. Het wolkje is uit jouw lucht.'); },
+sendMe: gesture('Ik ook', 'ikook'), starPe: s.night ? 'auto' : 'none',
+nightLabel: s.night ? 'Aan' : 'Uit', bigLabel: s.big ? 'Aan' : 'Uit', leftyLabel: s.lefty ? 'Links' : 'Rechts', soundLabel: s.sound ? 'Aan' : 'Uit',
+toggleSound: () => { if (s.sound) this.soundOff(); else this.soundOn(); this.setState({ sound: !s.sound }); }, windLabel: ['Dichtbij', 'Europa', 'De hele wereld'][s.wind], sideProp: s.lefty ? 'left' : 'right', menu: s.menu, tip: s.tip && !s.note && !s.step && !s.open && !s.diary && !s.menu && !s.breath && !s.welcome && !s.info, welcome: s.welcome && !s.info, infoHelp: s.info === 'hulp', infoPrivacy: s.info === 'privacy',
+closeWelcome: () => this.setState({ welcome: false }), showHelp: () => this.setState({ info: 'hulp' }), showPrivacy: () => this.setState({ info: 'privacy' }), closeInfo: () => this.setState({ info: '' }),
+fsSnip: s.big ? 17 : 15, fsThought: s.big ? 30 : 25, fsBody: s.big ? 21 : 18,
+coins: s.coins, clouds: clouds, fars: fars, stars: stars, plants: plants, entries: entries, inLucht: !inTuin,
+switchLabel: inTuin ? 'Lucht' : 'Tuin', arrowRot: inTuin ? 180 : 0,
+hasOpen: !!s.open, open: s.open || { text: '', meta: '' }, sent: s.sent,
+hasDug: !!s.dug, dug: s.dug || { text: '', sign: '' },
+stepKies: s.step === 'kies', stepDagboek: s.step === 'dagboek', telling: s.telling,
+draft: s.draft, mdate: s.mdate, photo: s.photo, hasPhoto: !!s.photo, caption: s.caption, priv: s.priv,
+photoLabel: s.photo ? 'Andere foto' : 'Foto toevoegen',
+breath: s.breath, diaryRot: s.diary ? 0 : -96, diaryOp: s.diary ? 1 : 0, diaryPe: s.diary ? 'auto' : 'none',
+toggleNight: () => this.setState({ night: !s.night }), toggleBig: () => this.setState({ big: !s.big }),
+switchView: () => this.setState({ view: inTuin ? 'lucht' : 'tuin' }),
+refresh: () => { if (s.coins > 0) this.gustNow(1); },
+startBreath: () => this.setState({ breath: true, menu: false }),
+openMenu: () => this.setState({ menu: true }), closeMenu: () => this.setState({ menu: false }),
+toggleLefty: () => this.setState({ lefty: !s.lefty }), nextWind: () => this.setState({ wind: (s.wind + 1) % 3 }),
+shareDown: () => { this.held = false; clearTimeout(this.hold); this.hold = setTimeout(() => { this.held = true; this.setState({ step: 'kies', telling: true, placeOnly: false, tip: false, diary: false, draft: 'Ineens dacht ik aan de zomers bij opa en oma.' }); }, 500); },
+shareUp: () => clearTimeout(this.hold),
+shareClick: () => { clearTimeout(this.hold); if (this.held) { this.held = false; return; } this.setState({ step: 'kies', telling: false, placeOnly: false, tip: false, diary: false, draft: '' }); },
+noMenu: (e) => e.preventDefault(),
+toggleTell: () => this.setState({ telling: !s.telling }), stopBreath: () => this.setState({ breath: false }),
+openDiary: () => this.setState({ diary: true }), closeDiary: () => this.setState({ diary: false, jump: '', unlocked: false }),
+cancelCompose: () => this.setState(reset), backToKies: () => this.setState({ step: 'kies' }),
+setDraft: (e) => this.setState({ draft: e.target.value }), setDate: (e) => this.setState({ mdate: e.target.value }),
+setCaption: (e) => this.setState({ caption: e.target.value }), togglePriv: () => this.setState({ priv: !s.priv }),
+pickPhoto: (e) => { const f = e.target.files && e.target.files[0]; if (f) this.setState({ photo: URL.createObjectURL(f) }); },
+readAloud: () => { try { const u = new SpeechSynthesisUtterance(s.open ? s.open.text : ''); u.lang = 'nl-NL'; u.rate = 0.9; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); } catch (e) { this.setState({ sent: 'Voorlezen lukt niet in deze weergave' }); } },
+closeOpen: () => this.setState({ open: null, sent: '', reporting: false }), closeDug: () => this.setState({ dug: null }),
+dugCloud: () => { const d = s.dug; if (!d) return; const n = s.myClouds.length; this.fx('blad');
+setTimeout(() => { this.setState({ blown: Object.assign({}, this.state.blown, { ['m' + n]: true }) }); this.setNote('Je wolkje is opgelost. Het is losgelaten.'); }, 30000);
+this.setState({ dug: null, view: 'lucht', gonePlants: Object.assign({}, s.gonePlants, { [d.id]: true }), myClouds: s.myClouds.concat([{ id: 'm' + n, mine: true, img: B + ['7e4db74b75805a4274c24afed68f8d1f', 'a05b90526804c1d74a48e282f2140601', 'a9154338ce0a06f3179994493da237be'][n % 3], left: 60 + (n % 2) * 50, top: 430 - (n % 3) * 34, w: [220, 196, 180][n % 3], h: [107, 100, 103][n % 3], text: d.text, meta: 'Zojuist · van jou · uit je tuin · lost vanzelf op' }]) });
+this.setNote('Uit je tuin gehaald en losgelaten als wolk'); },
+dugDiary: () => { const d = s.dug; if (!d) return; const gone = Object.assign({}, s.gonePlants, { [d.id]: true });
+if (d.src) { const bu = Object.assign({}, s.buried); delete bu[d.src]; this.setState({ dug: null, gonePlants: gone, buried: bu, diary: true, gotoId: d.src, turn: s.turn + 1, turnDir: 'n' }); return; }
+const nid = 'u' + s.myEntries.length + '-' + Object.keys(gone).length;
+this.setState({ dug: null, gonePlants: gone, diary: true, gotoId: nid, turn: s.turn + 1, turnDir: 'n', myEntries: [{ id: nid, y: 2026.93, label: 'UIT DE TUIN', title: d.sign, text: d.text }].concat(s.myEntries) }); },
+sendRainbow: gesture('Regenboog', 'boog'), sendSun: gesture('Zonnestraal', 'zon'), sendUmbrella: gesture('Paraplu', 'paraplu'),
+blow: () => { const o = s.open; if (!o) return; this.setState({ open: null, sent: '', blown: Object.assign({}, s.blown, { [o.id]: true }) }); },
+toDiaryStep: () => this.setState({ step: 'dagboek' }),
+toCloud: () => { const n = s.myClouds.length;
+setTimeout(() => { this.setState({ bows: Object.assign({}, this.state.bows, { ['m' + n]: 'boog' }) }); this.setNote('Iemand stuurde je wolkje een regenboog'); }, 8000);
+setTimeout(() => { this.setState({ blown: Object.assign({}, this.state.blown, { ['m' + n]: true }) }); this.setNote('Je wolkje is opgelost. Een paar mensen werden er warm van.'); }, 30000);
+this.setState(Object.assign({}, reset, { thoughts: s.keepThought ? [{ id: 't' + Date.now(), text: text(), when: 'Vandaag' }].concat(s.thoughts) : s.thoughts, diary: false, view: 'lucht', coins: s.coins + 2, myClouds: s.myClouds.concat([{ id: 'm' + n, mine: true, img: B + ['7e4db74b75805a4274c24afed68f8d1f', 'a05b90526804c1d74a48e282f2140601', 'a9154338ce0a06f3179994493da237be'][n % 3], left: 60 + (n % 2) * 50, top: 430 - (n % 3) * 34, w: [220, 196, 180][n % 3], h: [107, 100, 103][n % 3], text: text(), meta: 'Zojuist · van jou · lost vanzelf op' }]) })); },
+saveMemory: () => { const nid = 'n' + s.myEntries.length + '-' + Object.keys(s.buried).length; setTimeout(() => { try { document.getElementById('entry-' + nid).scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }, 900); this.setState(Object.assign({}, reset, { diary: true, gotoId: nid, turn: s.turn + 1, turnDir: 'n', myEntries: [{ id: 'n' + s.myEntries.length + '-' + Object.keys(s.buried).length, ageTxt: s.when === 'leeftijd' ? (s.age.trim() || 'jong') : '', y: (() => { const dt = new Date(s.mdate + 'T12:00:00'); return isNaN(dt) ? 2026.9 : dt.getFullYear() + dt.getMonth() / 12 + dt.getDate() / 400; })(), label: niceDate() + (s.special && s.when === 'dag' ? ' · SPECIALE DAG' : ''), title: s.special && s.when === 'dag' ? 'Een speciale dag' : 'Nieuwe herinnering', text: text(), who: Object.keys(s.sel).filter((k) => s.sel[k]), place: s.place.trim(), photo: s.photo, caption: s.caption.trim(), vis: s.vis, lock: s.lockIt && s.vis === 'ik' }].concat(s.myEntries) })); },
+toGarden: () => { const n = s.myPlants.length; this.setState(Object.assign({}, reset, { diary: false, view: 'tuin', myPlants: s.myPlants.concat([{ id: 'g' + n, mine: true, img: B + '96cc883f85a1ac16e6dd2e7970aa6043', left: spot(n)[0], top: spot(n)[1], w: 44, sign: 'Plekje gegeven', text: text() }]) })); }
+};
+const wrap = (keys, kind) => keys.forEach((k) => { const f = R[k]; R[k] = (e) => { this.fx(kind); return f(e); }; });
+wrap(['openDiary', 'closeDiary', 'blow', 'refresh'], 'blad');
+wrap(['toGarden'], 'schep');
+wrap(['saveEdit', 'doDelete', 'restore'], 'blad');
+wrap(['switchView', 'openMenu', 'closeMenu', 'closeInfo', 'sendRainbow', 'sendSun', 'sendUmbrella', 'sendMe', 'closeOpen', 'toCloud', 'saveMemory', 'closeDug', 'toDiaryStep'], 'tik');
+return R;
+}
+}
+</script>
+</body>
+</html>
