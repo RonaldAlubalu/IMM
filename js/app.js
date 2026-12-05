@@ -833,27 +833,45 @@
       S.sprong === 'delen' && sprongDelen()
     ], vers || !!sla);
   }
+  /* Welk sjabloon past bij deze bladzijde? De app kiest zelf; bij Wijzigen kun je het omzetten. */
+  function vormVan(m) {
+    var kan = { verhaal: true, speciaal: true, brief: true, fotogroot: !!m.foto, plakboek: !!m.foto };
+    if (m.vorm && kan[m.vorm]) return m.vorm;
+    if (m.toen || m.speciaal) return 'speciaal';
+    if (m.inkomend || P.delen[m.id]) return 'brief';
+    if (m.foto) return m.bijschrift ? 'plakboek' : 'fotogroot';
+    return 'verhaal';
+  }
   function bladzijde(m, sla) {
-    var leeg = m.toen && !m.tekst;
+    var leeg = m.toen && !m.tekst, vorm = vormVan(m);
     var mensen = (m.wie || []).map(function (id) { return P.mensen.filter(function (p) { return p.id === id; })[0]; }).filter(Boolean);
-    if (m.dicht) return h('div', { class: 'bladzijde' + (sla ? ' ' + sla : '') },
+    if (m.dicht) return h('div', { class: 'bladzijde vorm-verhaal' + (sla ? ' ' + sla : '') },
       h('span', { class: 'etiket' }, m.kaal || m.label),
       h('div', { class: 'dicht' }, ic('slot', 56, 1.8),
         h('span', { class: 'serif', style: 'font-size:22px;line-height:31px;font-weight:600' }, T.slot.kop),
         h('span', { class: 'uitleg' }, T.slot.uitleg),
         h('button', { class: 'groteknop warm', style: 'padding:0 24px', onclick: function () { S.pad = 'open'; S.padIn = ''; S.padMelding = T.slot.demo; teken(true); } }, T.slot.open)));
     var deel = P.delen[m.id], met = deel && P.mensen.filter(function (p) { return p.id === deel.naar; })[0], ink = m.inkomend ? P.inkomend : null;
-    return h('div', { class: 'bladzijde' + (sla ? ' ' + sla : '') },
-      h('span', { class: 'etiket' }, m.label),
+    var dag = m.datum && !m.leeftijd ? new Date(m.datum + 'T12:00:00') : null;
+    var plaatje = m.foto && (vorm === 'plakboek'
+      ? h('div', { class: 'plak' }, h('img', { src: m.foto, alt: T.dagboek.fotoAlt }), m.bijschrift && h('span', null, m.bijschrift))
+      : [h('img', { class: 'foto', src: m.foto, alt: T.dagboek.fotoAlt }), m.bijschrift && h('span', { class: 'bijschrift' }, m.bijschrift)]);
+    var verhaal = leeg ? [
+      h('span', { class: 'serif', style: 'margin-top:10px;font-size:22px;line-height:31px;font-weight:600' }, T.dagboek.waarWasJij),
+      h('button', { class: 'groteknop warm', style: 'align-self:flex-start;padding:0 22px', onclick: function () { beginBewerk(m); } }, T.dagboek.vertel)
+    ] : vorm === 'brief'
+      ? h('div', { class: 'blok briefje' }, h('b', null, m.inkomend ? vul(T.sjabloon.van, { naam: m.inkomend }) : T.sjabloon.vanMij), h('span', { class: 'verhaal' }, m.tekst))
+      : h('span', { class: 'verhaal' }, m.tekst);
+    return h('div', { class: 'bladzijde vorm-' + vorm + (sla ? ' ' + sla : '') },
+      vorm === 'fotogroot' && plaatje,
+      vorm === 'speciaal' && dag
+        ? h('div', { class: 'knipsel' }, h('b', null, String(dag.getDate())), h('span', null, dag.toLocaleDateString('nl-NL', { month: 'long', year: 'numeric' })), h('small', null, m.toen ? T.sjabloon.waarWasJe : T.sjabloon.speciaal))
+        : h('span', { class: 'etiket' }, m.label),
       m.plek && h('span', { class: 'plek' }, ic('plek', 18, 2.2), m.plek),
       h('h2', null, m.titel),
       m.steun && h('span', { class: 'bijschrift' }, m.steun),
-      leeg ? [
-        h('span', { class: 'serif', style: 'margin-top:10px;font-size:22px;line-height:31px;font-weight:600' }, T.dagboek.waarWasJij),
-        h('button', { class: 'groteknop warm', style: 'align-self:flex-start;padding:0 22px', onclick: function () { beginBewerk(m); } }, T.dagboek.vertel)
-      ] : h('span', { class: 'verhaal' }, m.tekst),
-      m.foto && h('img', { class: 'foto', src: m.foto, alt: T.dagboek.fotoAlt }),
-      m.bijschrift && h('span', { class: 'bijschrift' }, m.bijschrift),
+      verhaal,
+      vorm !== 'fotogroot' && plaatje,
       h('span', { class: 'klein', style: 'font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px' }, m.slot ? ic('slot', 16, 2.2) : null, m.slot ? T.zicht.labelSlot : m.inkomend ? vul(T.zicht.labelGedeeld, { naam: m.inkomend }) : T.zicht.label[m.zicht] || T.zicht.label.ik),
       met && deel.staat === 'wacht' && h('div', { class: 'blok' }, h('span', { class: 'lopend', style: 'font-size:16px;line-height:22px' }, vul(T.delen.wacht, { naam: met.naam }))),
       met && deel.staat === 'ok' && h('div', { class: 'blok' }, h('b', null, vul(T.delen.aanvulling, { naam: met.naam })), h('span', { class: 'serif' }, deel.tekst)),
@@ -988,7 +1006,7 @@
   }
 
   /* Een moment wijzigen of verwijderen */
-  function beginBewerk(m) { S.bewerk = m.id; S.bf = { titel: m.titel, plek: m.plek || '', tekst: m.tekst || '', zicht: m.zicht === 'vrienden' ? 'vrienden' : 'ik', slot: !!m.slot }; S.zeker = false; teken(true); }
+  function beginBewerk(m) { S.bewerk = m.id; S.bf = { titel: m.titel, plek: m.plek || '', tekst: m.tekst || '', zicht: m.zicht === 'vrienden' ? 'vrienden' : 'ik', slot: !!m.slot, vorm: m.vorm || '', foto: !!m.foto }; S.zeker = false; teken(true); }
   function laagBewerk(vers) {
     var f = S.bf, dicht = function () { S.bewerk = ''; S.bf = null; S.zeker = false; teken(); };
     return h('div', { class: 'laag schuif' + (vers ? ' nieuw' : ''), role: 'dialog', 'aria-modal': 'true' },
@@ -1005,12 +1023,17 @@
           veld(f, 'plek', { id: 'bplek' }),
           h('label', { class: 'veld', for: 'btekst' }, T.dagboek.veldTekst),
           tekstvak(f, 'tekst', { id: 'btekst', style: 'height:120px' }),
+          h('span', { class: 'veld', style: 'font-size:16px;font-weight:700' }, T.sjabloon.vraag),
+          h('div', { class: 'drie' }, ['', 'verhaal', 'fotogroot', 'plakboek', 'brief', 'speciaal'].filter(function (k) { return f.foto || (k !== 'fotogroot' && k !== 'plakboek'); }).map(function (k) {
+            return h('button', { class: 'keuze' + (f.vorm === k ? ' gekozen' : ''), 'aria-pressed': f.vorm === k ? 'true' : 'false', onclick: function () { f.vorm = k; teken(); } }, T.sjabloon.namen[k || 'auto']);
+          })),
+          h('span', { class: 'klein', style: 'font-size:15px;line-height:21px' }, T.sjabloon.uitleg),
           zichtKeuze(f),
           h('button', { class: 'groteknop warm', onclick: function () {
             G.fx('blad');
-            var w = { titel: f.titel.trim() || T.dagboek.zonderTitel, plek: f.plek.trim(), tekst: f.tekst.trim(), zicht: f.zicht, slot: f.slot && f.zicht === 'ik' }, id = S.bewerk;
+            var w = { titel: f.titel.trim() || T.dagboek.zonderTitel, plek: f.plek.trim(), tekst: f.tekst.trim(), zicht: f.zicht, slot: f.slot && f.zicht === 'ik', vorm: f.vorm }, id = S.bewerk;
             var eigen = P.momenten.filter(function (m) { return m.id === id; })[0];
-            if (eigen) { eigen.titel = w.titel; eigen.plek = w.plek; eigen.tekst = w.tekst; eigen.zicht = w.zicht; eigen.slot = w.slot; } else P.wijzig[id] = w;
+            if (eigen) { eigen.titel = w.titel; eigen.plek = w.plek; eigen.tekst = w.tekst; eigen.zicht = w.zicht; eigen.slot = w.slot; eigen.vorm = w.vorm; } else P.wijzig[id] = w;
             bewaar(); dicht();
           } }, T.vast.opslaan),
           h('button', { class: 'groteknop', style: 'min-height:52px;font-size:17px;border:2px solid #8A2A25;background:#fff;color:#8A2A25', onclick: function () { S.zeker = true; teken(); } }, T.dagboek.verwijderen),

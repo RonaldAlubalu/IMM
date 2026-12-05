@@ -97,7 +97,7 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     for (const c of '4321') await page.getByRole('button', { name: 'Cijfer ' + c }).click();
     ok('privé: juiste pincode opent de bladzijde', await tekst('De Elfstedentocht').isVisible() && await tekst('afgeschermd met pincode').isVisible());
     await page.getByRole('button', { name: 'Volgende' }).click();
-    ok('6 "Waar was je toen?": de WK-finale van 2010', await tekst('De WK-finale tegen Spanje').isVisible() && await tekst('11 juli 2010').isVisible());
+    ok('6 "Waar was je toen?": de WK-finale van 2010', await tekst('De WK-finale tegen Spanje').isVisible() && (await page.locator('.vorm-speciaal .knipsel').innerText()).replace(/\s+/g, ' ').toLowerCase().includes('11 juli 2010'));
     await foto('6-wk-finale');
     await page.getByRole('button', { name: 'Inhoud' }).click();
     ok('6 inhoudspagina met hoofdstukken', await page.getByRole('button', { name: 'Tijdlijn' }).isVisible());
@@ -160,7 +160,13 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: 'Opslaan in het dagboek' }).click();
     ok('dagboek opent op de nieuwe bladzijde', await tekst('De rode fiets').isVisible() && await tekst('rond 1977').isVisible());
     ok('zichtbaarheid staat op de bladzijde', await tekst('Zichtbaar voor mijn vrienden').isVisible());
-    ok('de foto staat op de bladzijde', await page.locator('.bladzijde .foto').isVisible());
+    ok('de foto staat als plakboek op de bladzijde', await page.locator('.vorm-plakboek .plak img').isVisible());
+    await foto('8-plakboek');
+    await page.getByRole('button', { name: 'Wijzigen' }).click();
+    await page.getByRole('button', { name: 'Foto groot' }).click();
+    await page.getByRole('button', { name: 'Opslaan', exact: true }).click();
+    ok('sjabloon omzetten naar Foto groot', await page.locator('.vorm-fotogroot .foto').isVisible());
+    await foto('8-fotogroot');
     if (naam !== 'computer') {
       const b = await page.locator('.leesvlak').boundingBox();
       await veeg(b.x + b.width - 40, b.y + 60, b.x + 40, b.y + 60);

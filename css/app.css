@@ -27,9 +27,6 @@ input,textarea{user-select:text;-webkit-user-select:text}
 .kaal{position:absolute;border:0;padding:0;background:none}
 
 #hemel{width:112px;height:112px;left:262px}
-/* Een heel zachte kring die mee-ademt: zo zie je dat je de zon of de maan kunt aantikken */
-#hemel::before{content:'';position:absolute;inset:10px;border-radius:50%;border:2px solid rgba(255,255,255,.55);animation:kring 10s ease-in-out infinite}
-.storm #hemel::before{display:none}
 #adem{align-items:center;justify-content:center;gap:54px;background:rgba(232,241,249,.9);animation:verschijn 1.2s ease both}
 .nacht #adem{background:rgba(30,37,72,.9)}
 #adem .golven{position:relative;width:220px;height:220px;display:flex;align-items:center;justify-content:center}
@@ -222,12 +219,28 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 #dagboek h1 small{display:block;font-family:Nunito,sans-serif;font-size:15px;font-weight:700;color:var(--bruin)}
 .lint{height:44px;padding:0 16px 0 12px;border:0;border-radius:22px;background:var(--zand);display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700}
 .leesvlak{flex-grow:1;min-height:0;overflow-y:auto;perspective:1200px}
-.bladzijde{box-sizing:border-box;min-height:100%;padding:20px 18px 20px 22px;border-radius:6px 18px 18px 6px;background:#FFFDF6;box-shadow:inset 7px 0 10px -7px rgba(90,70,40,.3),0 2px 8px rgba(90,70,40,.1);display:flex;flex-direction:column;gap:10px;transform-origin:left center}
+.bladzijde{box-sizing:border-box;min-height:100%;padding:20px 18px 20px 22px;border-radius:6px 18px 18px 6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(90deg,rgba(120,95,55,.2),rgba(120,95,55,.05) 9px,rgba(255,255,255,.5) 15px,rgba(255,255,255,0) 30px),radial-gradient(120% 60% at 85% 0,rgba(246,226,190,.5),rgba(246,226,190,0) 60%),radial-gradient(90% 50% at 10% 100%,rgba(222,231,224,.55),rgba(222,231,224,0) 65%),#FFFCF3;box-shadow:0 2px 8px rgba(90,70,40,.14),0 0 0 1px rgba(150,125,85,.12);display:flex;flex-direction:column;gap:10px;transform-origin:left center}
 .bladzijde.n{animation:blzn .45s ease-out both}
 .bladzijde.p{animation:blzp .45s ease-out both}
 .bladzijde .plek{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:600;color:var(--bruin)}
 .bladzijde h2{margin:0;font-family:Lora,Georgia,serif;font-size:20px;line-height:1.3;font-weight:600;color:var(--lei-donker)}
 .bladzijde .verhaal{font-size:var(--tekst);line-height:1.45;font-weight:600;white-space:pre-line;user-select:text;-webkit-user-select:text}
+.vorm-verhaal .verhaal::first-letter{float:left;margin:5px 1px 0 0;font-family:Lora,Georgia,serif;font-size:3.1em;line-height:.82;font-weight:600;color:#8A2A25}
+.vorm-verhaal h2,.vorm-speciaal h2{font-size:23px}
+.vorm-fotogroot{padding-top:0}
+.bladzijde.vorm-fotogroot .foto{width:calc(100% + 40px);max-width:none;max-height:300px;margin:0 -18px 0 -22px;border:0;border-radius:6px 18px 0 0;box-shadow:none}
+.vorm-fotogroot .foto+.bijschrift{margin-top:-4px;font-size:15px}
+.plak{position:relative;align-self:center;width:82%;margin:14px 0 8px;padding:10px 10px 12px;background:#fff;box-shadow:0 5px 14px rgba(70,55,30,.22);rotate:-2.4deg;display:flex;flex-direction:column;gap:8px}
+.plak::before{content:'';position:absolute;left:50%;top:-13px;width:92px;height:26px;margin-left:-46px;background:rgba(226,207,160,.72);box-shadow:0 1px 2px rgba(70,55,30,.15);rotate:3deg}
+.plak img{width:100%;max-height:240px;object-fit:cover;display:block}
+.plak span{font-family:Lora,Georgia,serif;font-size:17px;line-height:23px;font-weight:500;text-align:center;color:var(--lei-donker)}
+.vorm-brief .blok{background:#FFFEFA;border-radius:4px;box-shadow:0 3px 10px rgba(70,55,30,.16);rotate:.7deg;padding:16px 18px;border-top:3px solid rgba(138,42,37,.35)}
+.vorm-brief .blok.briefje{rotate:-.8deg;margin:4px 0}
+.vorm-brief .blok .verhaal{font-family:Lora,Georgia,serif;font-weight:500;line-height:1.5}
+.knipsel{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:12px;padding:10px 0;border-top:4px double #8A2A25;border-bottom:1px solid rgba(138,42,37,.5);color:#8A2A25}
+.knipsel b{grid-row:span 2;font-family:Lora,Georgia,serif;font-size:58px;line-height:1;font-weight:600}
+.knipsel span{align-self:end;font-family:Lora,Georgia,serif;font-size:21px;line-height:24px;font-weight:600}
+.knipsel small{align-self:start;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
 .bladzijde .foto{width:100%;max-height:220px;object-fit:cover;box-sizing:border-box;border:6px solid #fff;border-radius:14px;box-shadow:0 3px 10px rgba(43,51,64,.18)}
 .bijschrift{font-size:16px;font-weight:600;color:var(--bruin)}
 .pil.tuinpil{border-color:#4E7A4A;color:#24482A;padding-left:12px}
@@ -255,7 +268,6 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 @keyframes drijf{from{transform:translate(0,0)}to{transform:translate(34px,-5px)}}
 @keyframes adem{0%,100%{transform:scale(.82)}40%{transform:scale(1.2)}}
 @keyframes golf{0%,100%{transform:scale(.6);opacity:0}40%{transform:scale(var(--g));opacity:.9}55%{opacity:.75}}
-@keyframes kring{0%,100%{transform:scale(.8);opacity:0}40%{transform:scale(1.12);opacity:.7}}
 @keyframes drijfver{from{transform:translateX(0)}to{transform:translateX(13px)}}
 @keyframes deining{0%{scale:1}45%{scale:1.07}100%{scale:1.03}}
 @keyframes waai{0%{transform:translateX(-430px);opacity:.12}45%{opacity:.5}100%{transform:translateX(0)}}
