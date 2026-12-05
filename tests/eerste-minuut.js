@@ -77,14 +77,16 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: /^Opa/ }).click();
     ok('delen: wacht tot de ander accepteert', await tekst('Gedeeld met Opa · nog niet geaccepteerd').isVisible());
     await page.clock.runFor(7500);
-    ok('delen: de ander voegt een eigen stuk toe', await tekst('aanvulling van Opa').isVisible());
+    ok('delen: de ander voegt een eigen stuk en één foto toe', await tekst('aanvulling van Opa').isVisible() && await page.getByAltText('Foto van Opa bij deze herinnering').isVisible());
     await foto('6-gedeeld');
     await volgende();
     ok('delen: Anna wil een herinnering delen', await tekst('Anna wil deze herinnering met je delen.').isVisible());
     await page.getByRole('button', { name: 'Accepteren' }).click();
     await page.locator('#mijndeel').fill('Ik weet vooral nog dat mijn slaapzak nat was.');
+    await page.locator('.blok input[type=file]').setInputFiles(path.join(__dirname, '..', 'assets', 'achtergronden', 'lucht-dag.jpg'));
+    await page.locator('.blok .duim img').waitFor();
     await page.getByRole('button', { name: 'Mijn deel toevoegen' }).click();
-    ok('delen: mijn deel staat erbij', await tekst('Jouw deel').isVisible() && await tekst('mijn slaapzak nat was').isVisible());
+    ok('delen: mijn deel staat erbij', await tekst('Jouw deel').isVisible() && await tekst('mijn slaapzak nat was').isVisible() && await page.getByAltText('Jouw foto bij deze herinnering').isVisible());
     await foto('6-gedeeld-door-anna');
     await volgende();
     ok('privé: bladzijde is afgeschermd, titel verborgen', await tekst('Deze bladzijde is afgeschermd').isVisible() && await tekst('De Elfstedentocht').count() === 0);

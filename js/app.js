@@ -522,7 +522,7 @@
     if (S.f.tekst.trim()) return true;
     S.fout = T.schrijf.eerstIets; teken(); return false;
   }
-  var MAXFOTO = 4; // in de demo, omdat alles in de browser bewaard wordt
+  var MAXFOTO = 3; // bewust weinig: alleen de bijzondere foto's, zoals in een fotoboek
   function leesFoto(bestand, klaar) {
     var r = new FileReader();
     r.onload = function () {
@@ -942,7 +942,8 @@
       vorm !== 'fotogroot' && plaatje,
       h('span', { class: 'klein', style: 'font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px' }, m.slot ? ic('slot', 16, 2.2) : null, m.slot ? T.zicht.labelSlot : m.inkomend ? vul(T.zicht.labelGedeeld, { naam: m.inkomend }) : T.zicht.label[m.zicht] || T.zicht.label.ik),
       met && deel.staat === 'wacht' && h('div', { class: 'blok' }, h('span', { class: 'lopend', style: 'font-size:16px;line-height:22px' }, vul(T.delen.wacht, { naam: met.naam }))),
-      met && deel.staat === 'ok' && h('div', { class: 'blok' }, h('b', null, vul(T.delen.aanvulling, { naam: met.naam })), h('span', { class: 'serif' }, deel.tekst)),
+      met && deel.staat === 'ok' && h('div', { class: 'blok' }, h('b', null, vul(T.delen.aanvulling, { naam: met.naam })), h('span', { class: 'serif' }, deel.tekst),
+        deel.foto && h('img', { class: 'deelfoto', src: deel.foto, alt: vul(T.delen.fotoVan, { naam: met.naam }) })),
       met && h('button', { class: 'meld', style: 'align-self:flex-start;padding:0', onclick: function () { delete P.delen[m.id]; bewaar(); teken(); } }, T.delen.stoppen),
       ink && ink.staat === 'vraag' && h('div', { class: 'blok' },
         h('span', { style: 'font-size:17px;line-height:24px;font-weight:700;color:var(--lei-donker)' }, vul(T.delen.wil, { naam: m.inkomend })),
@@ -952,10 +953,15 @@
       ink && ink.staat === 'ok' && !ink.mijn && h('div', { class: 'blok' },
         h('label', { class: 'veld', for: 'mijndeel' }, T.delen.hoeJij),
         tekstvak(S, 'inDeel', { id: 'mijndeel', style: 'height:96px;font-size:17px' }),
-        h('button', { class: 'groteknop warm', style: 'min-height:52px;font-size:17px', onclick: function () { if (!S.inDeel.trim()) return; P.inkomend.mijn = S.inDeel.trim(); S.inDeel = ''; bewaar(); teken(); } }, T.delen.toevoegen)),
+        h('div', { class: 'fotorij' },
+          S.inFoto && h('span', { class: 'duim' }, h('img', { src: S.inFoto, alt: T.delen.jouwFoto }), h('button', { 'aria-label': T.delen.fotoWeg, onclick: function () { S.inFoto = ''; teken(); } }, '×')),
+          !S.inFoto && h('label', { class: 'fotoknop' }, ic('foto', 24), T.delen.eenFoto,
+            h('input', { type: 'file', accept: 'image/*', class: 'verborgen', onchange: function (e) { var b = e.target.files && e.target.files[0]; if (b) leesFoto(b, function (u) { S.inFoto = u; teken(); }); } }))),
+        h('button', { class: 'groteknop warm', style: 'min-height:52px;font-size:17px', onclick: function () { if (!S.inDeel.trim()) return; P.inkomend.mijn = S.inDeel.trim(); P.inkomend.foto = S.inFoto || ''; S.inDeel = ''; S.inFoto = ''; if (!bewaar()) { P.inkomend.foto = ''; bewaar(); bericht(T.bewaar.vol); } teken(); } }, T.delen.toevoegen)),
       ink && ink.mijn && h('div', { class: 'blok' },
         h('b', null, T.delen.jouwDeel), h('span', { class: 'serif' }, ink.mijn),
-        h('button', { class: 'pil', style: 'align-self:flex-start;min-height:44px;font-size:15px;border-color:#8A2A25;color:#8A2A25', onclick: function () { P.inkomend.mijn = ''; bewaar(); teken(); } }, T.delen.verwijder),
+        ink.foto && h('img', { class: 'deelfoto', src: ink.foto, alt: T.delen.jouwFoto }),
+        h('button', { class: 'pil', style: 'align-self:flex-start;min-height:44px;font-size:15px;border-color:#8A2A25;color:#8A2A25', onclick: function () { P.inkomend.mijn = ''; P.inkomend.foto = ''; bewaar(); teken(); } }, T.delen.verwijder),
         h('span', { class: 'klein' }, vul(T.delen.blijft, { naam: m.inkomend }))),
       mensen.length > 0 && h('div', { class: 'wrap' }, h('span', { class: 'klein', style: 'font-size:15px;font-weight:700' }, T.dagboek.met),
         mensen.map(function (p) { return h('button', { class: 'pil zand', style: 'min-height:44px', onclick: function () { S.persoon = p.id; S.sprong = 'persoon'; teken(true); } }, p.naam); })),
@@ -1070,7 +1076,7 @@
   function wachtOpDelen(id) {
     setTimeout(function () {
       var d = P.delen[id]; if (!d || d.staat !== 'wacht') return;
-      d.staat = 'ok'; d.tekst = T.delen.voorbeeld; bewaar();
+      d.staat = 'ok'; d.tekst = T.delen.voorbeeld; d.foto = A + 'tuin/boom.png'; bewaar(); // de ander mag één foto toevoegen
       if (S.dagboek) teken();
     }, 7000);
   }

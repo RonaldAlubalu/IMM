@@ -494,6 +494,7 @@ Wolkjes worden automatisch vertaald naar de taal van de lezer, zodat gedachten u
 
 ## Besluiten
 
+- Foto's bij een herinnering (5 december 2026): hooguit drie, zodat je alleen de bijzondere bewaart, zoals in een fotoboek. Wie een gedeelde herinnering accepteert, mag er naast een eigen stuk tekst één foto aan toevoegen.
 - Vragen die iets oproepen (5 december 2026): in het dagboek staat een lijst met vragen die herinneringen losmaken, in drie groepen: eerste keren (huisdier, schooldag, fiets, baantje), mensen (opa en oma van vaders en moeders kant, een juf of meester) en thuis en vroeger. Je kiest een vraag en begint meteen te vertellen. De lijst mag groeien.
 - "Waar was je toen?" internationaal (5 december 2026, voor later): naast dagen per land komen er dagen die de hele wereld zich herinnert. De WK-finale van 2010 is alleen voor Nederland. Voorbeelden voor de wereldlijst: de ramp in Tsjernobyl (26 april 1986), de val van de Berlijnse Muur (9 november 1989), 11 september 2001, de tsunami in de Indische Oceaan (26 december 2004) en de tsunami in Japan (11 maart 2011). Nog niet gebouwd. Let op bij de bouw: dit zijn vaak rampen; de toon blijft rustig en de gebruiker kan zo'n dag overslaan of verbergen.
 - Dagboek (5 december 2026): een omslag met je naam, hoofdstukbladen (Kindertijd, Jeugd, daarna per tien jaar), een leeslint en een seizoensrandje bij momenten met een datum.
