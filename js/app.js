@@ -160,7 +160,8 @@
     var n = nachtWaarde(), was = S.isNacht;
     S.isNacht = n > 0.5;
     el.nachtLucht.style.opacity = n; el.nachtTuin.style.opacity = n;
-    el.zon.style.opacity = S.weer === 'storm' ? 0 : 1 - n; el.maan.style.opacity = S.weer === 'storm' ? 0 : n;
+    // In de schemering staan zon en maan nooit tegelijk: eerst vervaagt de een, dan komt de ander
+    el.zon.style.opacity = S.weer === 'storm' ? 0 : Math.max(0, 1 - 2 * n); el.maan.style.opacity = S.weer === 'storm' ? 0 : Math.max(0, 2 * n - 1);
     var stand = tekenMaan();
     el.hemel.setAttribute('aria-label', T.adem.knop + ' · ' + (S.isNacht ? T.maan[stand] : T.vast.zon));
     el.schemer.style.opacity = 4 * n * (1 - n) * 0.9;
