@@ -176,9 +176,11 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await foto('8-plakboek');
     await page.getByRole('button', { name: 'Wijzigen' }).click();
     await page.getByRole('button', { name: 'Foto groot' }).click();
+    ok('wijzigen toont de foto\'s', await page.locator('.fotorij img').count() === 3);
+    await page.getByRole('button', { name: 'Foto 3 weghalen' }).click();
     await page.getByRole('button', { name: 'Opslaan', exact: true }).click();
     ok('sjabloon omzetten naar Foto groot', await page.locator('.vorm-fotogroot .foto').first().isVisible());
-    ok('Foto groot toont de andere foto\'s eronder', await page.locator('.fotos img').count() === 2);
+    ok('Foto groot toont de andere foto eronder, de weggehaalde is weg', await page.locator('.fotos img').count() === 1);
     await foto('8-fotogroot');
     if (naam !== 'computer') {
       const b = await page.locator('.leesvlak').boundingBox();

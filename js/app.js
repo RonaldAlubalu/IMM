@@ -673,6 +673,24 @@
   }
 
   /* Schrijfvel, stap 1: vertellen en kiezen */
+  /* Foto's kiezen bij een herinnering: hooguit drie, met één bijschrift */
+  function fotoKeuze(f, id) {
+    return [
+        h('div', { class: 'fotorij' },
+          f.fotos.map(function (u, x) {
+            return h('span', { class: 'duim' }, h('img', { src: u, alt: vul(T.bewaar.fotoAlt, { n: x + 1 }) }),
+              h('button', { 'aria-label': vul(T.bewaar.fotoWeg, { n: x + 1 }), onclick: function () { f.fotos.splice(x, 1); teken(); } }, '×'));
+          }),
+          f.fotos.length < MAXFOTO && h('label', { class: 'fotoknop' }, ic('foto', 24), f.fotos.length ? T.bewaar.nogFoto : T.bewaar.foto,
+            h('input', { type: 'file', accept: 'image/*', multiple: true, class: 'verborgen', onchange: function (e) {
+              var gekozen = [].slice.call(e.target.files || [], 0, MAXFOTO - f.fotos.length), klaar = [], open = gekozen.length; // in de volgorde waarin je ze koos
+              gekozen.forEach(function (b, x) { leesFoto(b, function (u) { klaar[x] = u; if (--open === 0) { klaar.forEach(function (k) { if (f.fotos.length < MAXFOTO) f.fotos.push(k); }); teken(); } }); });
+            } }))),
+        f.fotos.length === MAXFOTO && h('span', { class: 'klein' }, T.bewaar.fotoMax),
+        f.fotos.length > 0 && [
+          h('label', { class: 'veld', for: id }, f.fotos.length > 1 ? T.bewaar.watOpFotos : T.bewaar.watOpFoto),
+          veld(f, 'bijschrift', { id: id, placeholder: T.bewaar.watOpFotoPlek })]];
+  }
   function laagKies(vers) {
     var f = S.f;
     return h('div', { class: 'laag schuif' + (vers ? ' nieuw' : ''), role: 'dialog', 'aria-modal': 'true' },
@@ -730,19 +748,7 @@
           h('div', { class: 'wrap' }, P.mensen.map(function (m) {
             return h('button', { class: 'pil zand' + (f.wie[m.id] ? ' gekozen' : ''), 'aria-pressed': f.wie[m.id] ? 'true' : 'false', onclick: function () { f.wie[m.id] = !f.wie[m.id]; teken(); } }, m.naam);
           }))],
-        h('div', { class: 'fotorij' },
-          f.fotos.map(function (u, x) {
-            return h('span', { class: 'duim' }, h('img', { src: u, alt: vul(T.bewaar.fotoAlt, { n: x + 1 }) }),
-              h('button', { 'aria-label': vul(T.bewaar.fotoWeg, { n: x + 1 }), onclick: function () { f.fotos.splice(x, 1); teken(); } }, '×'));
-          }),
-          f.fotos.length < MAXFOTO && h('label', { class: 'fotoknop' }, ic('foto', 24), f.fotos.length ? T.bewaar.nogFoto : T.bewaar.foto,
-            h('input', { type: 'file', accept: 'image/*', multiple: true, class: 'verborgen', onchange: function (e) {
-              [].slice.call(e.target.files || [], 0, MAXFOTO - f.fotos.length).forEach(function (b) { leesFoto(b, function (u) { if (f.fotos.length < MAXFOTO) f.fotos.push(u); teken(); }); });
-            } }))),
-        f.fotos.length === MAXFOTO && h('span', { class: 'klein' }, T.bewaar.fotoMax),
-        f.fotos.length > 0 && [
-          h('label', { class: 'veld', for: 'mbij' }, f.fotos.length > 1 ? T.bewaar.watOpFotos : T.bewaar.watOpFoto),
-          veld(f, 'bijschrift', { id: 'mbij', placeholder: T.bewaar.watOpFotoPlek })],
+        fotoKeuze(f, 'mbij'),
         zichtKeuze(f),
         h('button', { class: 'groteknop warm', onclick: function () { G.fx('tik'); slaMomentOp(); } }, T.bewaar.knop),
         h('button', { class: 'tekstknop', onclick: function () { S.stap = 'kies'; teken(true); } }, T.vast.terug)));
@@ -1092,7 +1098,7 @@
   }
 
   /* Een moment wijzigen of verwijderen */
-  function beginBewerk(m) { S.bewerk = m.id; S.bf = { titel: m.titel, plek: m.plek || '', tekst: m.tekst || '', zicht: m.zicht === 'vrienden' ? 'vrienden' : 'ik', slot: !!m.slot, vorm: m.vorm || '', foto: !!m.foto }; S.zeker = false; teken(true); }
+  function beginBewerk(m) { S.bewerk = m.id; S.bf = { titel: m.titel, plek: m.plek || '', tekst: m.tekst || '', zicht: m.zicht === 'vrienden' ? 'vrienden' : 'ik', slot: !!m.slot, vorm: m.vorm || '', fotos: [m.foto].concat(m.meer || []).filter(Boolean), bijschrift: m.bijschrift || '' }; S.zeker = false; teken(true); }
   function laagBewerk(vers) {
     var f = S.bf, dicht = function () { S.bewerk = ''; S.bf = null; S.zeker = false; teken(); };
     return h('div', { class: 'laag schuif' + (vers ? ' nieuw' : ''), role: 'dialog', 'aria-modal': 'true' },
@@ -1109,18 +1115,20 @@
           veld(f, 'plek', { id: 'bplek' }),
           h('label', { class: 'veld', for: 'btekst' }, T.dagboek.veldTekst),
           tekstvak(f, 'tekst', { id: 'btekst', style: 'height:120px' }),
+          fotoKeuze(f, 'bbij'),
           h('span', { class: 'veld', style: 'font-size:16px;font-weight:700' }, T.sjabloon.vraag),
-          h('div', { class: 'drie' }, ['', 'verhaal', 'fotogroot', 'plakboek', 'brief', 'speciaal'].filter(function (k) { return f.foto || (k !== 'fotogroot' && k !== 'plakboek'); }).map(function (k) {
+          h('div', { class: 'drie' }, ['', 'verhaal', 'fotogroot', 'plakboek', 'brief', 'speciaal'].filter(function (k) { return f.fotos.length || (k !== 'fotogroot' && k !== 'plakboek'); }).map(function (k) {
             return h('button', { class: 'keuze' + (f.vorm === k ? ' gekozen' : ''), 'aria-pressed': f.vorm === k ? 'true' : 'false', onclick: function () { f.vorm = k; teken(); } }, T.sjabloon.namen[k || 'auto']);
           })),
           h('span', { class: 'klein', style: 'font-size:15px;line-height:21px' }, T.sjabloon.uitleg),
           zichtKeuze(f),
           h('button', { class: 'groteknop warm', onclick: function () {
             G.fx('blad');
-            var w = { titel: f.titel.trim() || T.dagboek.zonderTitel, plek: f.plek.trim(), tekst: f.tekst.trim(), zicht: f.zicht, slot: f.slot && f.zicht === 'ik', vorm: f.vorm }, id = S.bewerk;
+            var w = { titel: f.titel.trim() || T.dagboek.zonderTitel, plek: f.plek.trim(), tekst: f.tekst.trim(), zicht: f.zicht, slot: f.slot && f.zicht === 'ik', vorm: f.vorm, foto: f.fotos[0] || '', meer: f.fotos.slice(1), bijschrift: f.bijschrift.trim() }, id = S.bewerk;
             var eigen = P.momenten.filter(function (m) { return m.id === id; })[0];
-            if (eigen) { eigen.titel = w.titel; eigen.plek = w.plek; eigen.tekst = w.tekst; eigen.zicht = w.zicht; eigen.slot = w.slot; eigen.vorm = w.vorm; } else P.wijzig[id] = w;
-            bewaar(); dicht();
+            if (eigen) { eigen.titel = w.titel; eigen.plek = w.plek; eigen.tekst = w.tekst; eigen.zicht = w.zicht; eigen.slot = w.slot; eigen.vorm = w.vorm; eigen.foto = w.foto; eigen.meer = w.meer; eigen.bijschrift = w.bijschrift; } else P.wijzig[id] = w;
+            if (!bewaar()) { w.foto = ''; w.meer = []; if (eigen) { eigen.foto = ''; eigen.meer = []; } bewaar(); bericht(T.bewaar.vol); }
+            dicht();
           } }, T.vast.opslaan),
           h('button', { class: 'groteknop', style: 'min-height:52px;font-size:17px;border:2px solid #8A2A25;background:#fff;color:#8A2A25', onclick: function () { S.zeker = true; teken(); } }, T.dagboek.verwijderen),
           h('button', { class: 'tekstknop', onclick: dicht }, T.vast.annuleren)
