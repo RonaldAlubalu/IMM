@@ -235,6 +235,27 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await foto('8-vraag-schrijven');
     await page.getByRole('button', { name: 'Annuleren' }).click();
     await page.getByRole('button', { name: 'Sluiten' }).click();
+    // Winkeltje: papier en omslag kiezen, en een sticker plakken
+    await page.getByRole('button', { name: 'Menu en account' }).click();
+    await page.getByRole('button', { name: /^Winkeltje/ }).click();
+    await page.getByRole('button', { name: /^Blauw/ }).first().click();
+    await page.getByRole('button', { name: /^Hout/ }).click();
+    await page.getByRole('button', { name: /^Groen/ }).last().click();
+    await page.locator('[data-rol=winkel]').evaluate((e) => { e.scrollTop = 0; });
+    await foto('9-winkeltje-boven');
+    await page.locator('[data-rol=winkel]').evaluate((e) => { e.scrollTop = 9999; });
+    await foto('9-winkeltje');
+    await page.getByRole('button', { name: 'Sluiten' }).click();
+    await page.getByRole('button', { name: 'Dagboek', exact: true }).click();
+    ok('winkeltje: papier en omslag zijn toegepast', await page.locator('#dagboek').evaluate((e) => e.dataset.papier === 'blauw' && e.dataset.omslag === 'groen' && e.dataset.lijst === 'hout'));
+    await page.getByRole('button', { name: 'Sticker plakken' }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'roodborstje', exact: true }).click();
+    ok('sticker staat op de bladzijde', await page.getByRole('button', { name: 'Sticker weghalen: roodborstje' }).isVisible());
+    await page.locator('.leesvlak').evaluate((e) => { e.scrollTop = 9999; });
+    await foto('9-sticker');
+    await page.getByRole('button', { name: 'Sticker weghalen: roodborstje' }).click();
+    ok('sticker is weer weg', await page.locator('.stickers').count() === 0);
+    await page.getByRole('button', { name: 'Sluiten' }).click();
     // Ademmoment: via de zon en via het menu
     await page.locator('#hemel').click({ force: true });
     ok('ademmoment opent via de zon', await page.locator('#adem').isVisible());

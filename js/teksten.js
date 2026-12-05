@@ -2,6 +2,27 @@
    Vertalen = dit bestand kopiëren en de teksten vervangen.
    {naam} tussen accolades wordt door de app ingevuld. */
 window.TEKST = {
+  winkel: {
+    titel: 'Winkeltje',
+    kort: 'Papier, lijstjes, omslag en stickers',
+    uitleg: 'Hier kies je hoe je dagboek eruitziet. Het verandert niets aan wat de app kan. In deze demo kun je alles gratis proberen.',
+    gratis: 'gratis', extra: 'extra',
+    proefDatum: 'Zomer 1974', proefTitel: 'Een voorbeeld', proefTekst: 'Zo ziet een bladzijde in je dagboek eruit.',
+    // [sleutel, naam, kleur van het staaltje, gratis?]
+    papier: { naam: 'Kleur van het papier', keuzes: [['creme', 'Crème', '#FFFCF3', true], ['roze', 'Roze', '#FBE9E6'], ['blauw', 'Blauw', '#E6EEF8'], ['groen', 'Groen', '#E8F1E2']] },
+    letter: { naam: 'Lettertype van je bladzijden', keuzes: [['rond', 'Rond', '', true], ['klassiek', 'Klassiek', '']] },
+    lijst: { naam: 'Lijstje om je foto\'s', keuzes: [['wit', 'Wit randje', '#FFFFFF', true], ['hout', 'Hout', '#B08456'], ['instant', 'Instantfoto', '#FFFFFF'], ['goud', 'Goudkleurig', '#D9BC6C']] },
+    omslag: { naam: 'Kleur van de omslag', keuzes: [['rood', 'Rood', '#A8322C', true], ['blauw', 'Blauw', '#2F4A6B'], ['groen', 'Groen', '#3F6B4F'], ['oker', 'Oker', '#A9772B']] },
+    randje: { naam: 'Seizoensrandje', keuzes: [['aan', 'Aan', ''], ['uit', 'Uit', '', true]] },
+    stickers: 'Stickers',
+    stickersUitleg: 'Plak ze op een bladzijde met de knop "Sticker plakken".',
+    voet: 'Prijzen zijn nog niet bepaald. Muntjes zijn niet te koop en je koopt er hier niets mee. Grote letters en goed contrast zijn altijd gratis.',
+    plak: 'Sticker plakken',
+    kiesSticker: 'Kies een sticker',
+    stickerUitleg: 'Hij komt onderaan de bladzijde. Tik later op een sticker om hem weer weg te halen.',
+    stickerWeg: 'Sticker weghalen: {naam}',
+    stickerNaam: { robin: 'roodborstje', konijn: 'konijn', vlinder: 'vlinder', uil: 'uil', zon: 'zon', ster: 'ster', boog: 'regenboog', paraplu: 'paraplu', blad: 'blad', bloem: 'bloem', boom: 'boom', gieter: 'gieter' }
+  },
   vragen: {
     titel: 'Vragen die iets oproepen',
     kort: 'om op weg te komen',

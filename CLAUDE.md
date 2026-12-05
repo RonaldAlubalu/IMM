@@ -70,7 +70,7 @@ Gewone HTML, CSS en JavaScript, zonder bouwstap: `index.html` openen is genoeg.
 - `css/app.css` – opmaak. Het scherm is 390 punten breed en wordt als geheel geschaald; de hoogte beweegt mee met de telefoon (700 tot 844).
 - `tests/eerste-minuut.js` – loopt de zeven stappen van "De eerste minuut" na op drie schermmaten. Draai dit na elke wijziging en bekijk de schermafbeeldingen.
 
-Nog niet gebouwd (staat wel in het prototype): winkeltje en stickers, zijwaarts wandelen door de tuin.
+Nog niet gebouwd (staat wel in het prototype): zijwaarts wandelen door de tuin. Het winkeltje zit in de demo zonder betalen: alles is gratis te proberen. Het diertje bij het bankje en het handschrift-lettertype staan er niet in.
 
 Delen en afschermen zitten in de demo, maar het delen is nagespeeld: de ander "accepteert" vanzelf na een paar seconden en er wordt niets verstuurd. De pincode van de demo is 1234 (te wijzigen in het menu).
 

@@ -227,13 +227,38 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 /* Dagboek */
 #dagboek{position:absolute;inset:0;box-sizing:border-box;padding:20px 20px 0;background:var(--papier);display:flex;flex-direction:column;gap:16px;transform:perspective(1400px) rotateY(-96deg);transform-origin:left center;opacity:0;pointer-events:none;transition:transform .7s ease,opacity .45s ease;overflow:hidden}
 #dagboek.open{transform:perspective(1400px) rotateY(0);opacity:1;pointer-events:auto}
-#dagboek .rug{height:10px;margin:-20px -20px 0;background:#A8322C;flex-shrink:0}
+#dagboek .rug{height:10px;margin:-20px -20px 0;background:var(--kaft,#A8322C);flex-shrink:0}
 #dagboek h1{line-height:1.1}
 #dagboek h1 small{display:block;font-family:Nunito,sans-serif;font-size:15px;font-weight:700;color:var(--bruin)}
 .lint{height:44px;padding:0 16px 0 12px;border:0;border-radius:22px;background:var(--zand);display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700}
 .leesvlak{flex-grow:1;min-height:0;overflow-y:auto;perspective:1200px}
-.bladzijde{box-sizing:border-box;min-height:100%;padding:20px 18px 20px 22px;border-radius:6px 18px 18px 6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(90deg,rgba(120,95,55,.2),rgba(120,95,55,.05) 9px,rgba(255,255,255,.5) 15px,rgba(255,255,255,0) 30px),radial-gradient(120% 60% at 85% 0,rgba(246,226,190,.5),rgba(246,226,190,0) 60%),radial-gradient(90% 50% at 10% 100%,rgba(222,231,224,.55),rgba(222,231,224,0) 65%),#FFFCF3;box-shadow:0 2px 8px rgba(90,70,40,.14),0 0 0 1px rgba(150,125,85,.12);display:flex;flex-direction:column;gap:10px;transform-origin:left center}
+.bladzijde{box-sizing:border-box;min-height:100%;padding:20px 18px 20px 22px;border-radius:6px 18px 18px 6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(90deg,rgba(120,95,55,.2),rgba(120,95,55,.05) 9px,rgba(255,255,255,.5) 15px,rgba(255,255,255,0) 30px),radial-gradient(120% 60% at 85% 0,rgba(246,226,190,.5),rgba(246,226,190,0) 60%),radial-gradient(90% 50% at 10% 100%,rgba(222,231,224,.55),rgba(222,231,224,0) 65%),var(--blad,#FFFCF3);box-shadow:0 2px 8px rgba(90,70,40,.14),0 0 0 1px rgba(150,125,85,.12);display:flex;flex-direction:column;gap:10px;transform-origin:left center}
 .bladzijde{position:relative}
+/* Winkeltje: papier, lettertype, lijstje en omslag */
+[data-papier=roze]{--blad:#FBE9E6}[data-papier=blauw]{--blad:#E6EEF8}[data-papier=groen]{--blad:#E8F1E2}
+[data-letter=klassiek] .bladzijde .verhaal{font-family:Lora,Georgia,serif;font-weight:500;line-height:1.5}
+[data-lijst=hout]{--lijst:#B08456}[data-lijst=goud]{--lijst:#D9BC6C}
+[data-lijst] .bladzijde.vorm-fotogroot .foto,[data-lijst] .bladzijde .foto,[data-lijst] .fotos img,[data-lijst] .deelfoto{border-color:var(--lijst,#fff)}
+[data-lijst] .plak{background:var(--lijst,#fff)}
+[data-lijst=hout] .bladzijde .foto,[data-lijst=goud] .bladzijde .foto{box-shadow:inset 0 0 0 1px rgba(60,40,10,.25),0 4px 12px rgba(70,55,30,.25)}
+[data-lijst=instant] .bladzijde .foto{border-width:8px 8px 30px;border-radius:2px}
+[data-lijst=instant] .fotos img{border-width:4px 4px 14px;border-radius:2px}
+[data-omslag=blauw]{--kaft:#2F4A6B}[data-omslag=groen]{--kaft:#3F6B4F}[data-omslag=oker]{--kaft:#A9772B}
+.plakker{border:0;background:none;padding:0;cursor:pointer}
+.stickers{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:4px}
+.stickers button{width:56px;height:56px}
+.stickers img,.stickervel img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 2px 3px rgba(60,50,30,.25))}
+.stickervel{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.stickervel>*{aspect-ratio:1;min-width:0}
+[data-rol=sticker] .stickervel{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.keuze.staal{display:flex;align-items:center;gap:8px;padding:6px 14px;min-height:52px}
+.keuze.staal i{width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 0 3px rgba(90,81,66,.35)}
+.keuze.staal small{font-size:13px;font-weight:700;opacity:.75}
+.proef{display:flex;gap:12px;align-items:stretch;flex-shrink:0}
+.proef .kaft{width:74px;border-radius:4px 10px 10px 4px;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,0) 12px),var(--kaft,#A8322C);color:#FBF1DC;font-family:Lora,Georgia,serif;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.proef .bladzijde{flex:1;min-height:0;padding:14px 14px 14px 18px;gap:6px}
+.proef .bladzijde .foto{max-height:110px}
+.proef h2{font-size:18px!important}
 .randje{position:absolute;right:10px;bottom:10px;opacity:.55;pointer-events:none}
 .leeslint{position:absolute;right:14px;top:0;width:44px;height:64px;border:0;background:none;padding:0;display:flex;justify-content:center;z-index:1}
 .leeslint i{width:18px;height:22px;background:rgba(168,50,44,.28);clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);transition:height .35s ease,background .35s ease}
@@ -243,7 +268,7 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 .tussenblad img{width:74px;opacity:.9}
 .tussenblad h2{font-size:30px;font-weight:500;letter-spacing:.3px}
 .tussenblad i{width:64px;height:0;border-top:4px double rgba(138,42,37,.55)}
-.omslag{position:absolute;inset:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;color:#FBF1DC;background:radial-gradient(120% 80% at 30% 10%,rgba(255,255,255,.14),rgba(255,255,255,0) 60%),linear-gradient(90deg,rgba(60,15,12,.45),rgba(60,15,12,0) 26px),#A8322C}
+.omslag{position:absolute;inset:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;color:#FBF1DC;background:radial-gradient(120% 80% at 30% 10%,rgba(255,255,255,.14),rgba(255,255,255,0) 60%),linear-gradient(90deg,rgba(60,15,12,.45),rgba(60,15,12,0) 26px),var(--kaft,#A8322C)}
 .omslag .kader{width:250px;padding:34px 20px 30px;border:2px solid rgba(251,241,220,.7);border-radius:14px;outline:1px solid rgba(251,241,220,.4);outline-offset:6px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .omslag img{width:120px;margin-bottom:8px}
 .omslag b{font-family:Lora,Georgia,serif;font-size:40px;line-height:1.1;font-weight:600}

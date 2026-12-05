@@ -61,7 +61,7 @@
 
   /* ---------- Wat bewaard blijft (in de browser) ---------- */
   var SLEUTEL = 'imm-demo-1';
-  var P = { naam: '', lint: '', munten: 12, welkom: true, groot: false, geluid: false, links: false, openOp: 'lucht', geboorte: '', momenten: [], wijzig: {}, weg: {}, laatstWeg: '', begraven: {}, planten: [], plantWeg: {}, gedachten: null, mensen: null, wolken: [], dag: '', volg: 1, pin: '1234', delen: {}, inkomend: { staat: 'vraag', mijn: '' }, versie: 2 };
+  var P = { stijl: { lijst: 'wit', letter: 'rond', papier: 'creme', omslag: 'rood', randje: 'aan' }, stickers: {}, naam: '', lint: '', munten: 12, welkom: true, groot: false, geluid: false, links: false, openOp: 'lucht', geboorte: '', momenten: [], wijzig: {}, weg: {}, laatstWeg: '', begraven: {}, planten: [], plantWeg: {}, gedachten: null, mensen: null, wolken: [], dag: '', volg: 1, pin: '1234', delen: {}, inkomend: { staat: 'vraag', mijn: '' }, versie: 2 };
   try { var oud = JSON.parse(localStorage.getItem(SLEUTEL) || '{}'); for (var k in oud) P[k] = oud[k]; } catch (e) {}
   if (!P.gedachten) P.gedachten = V.gedachten.slice();
   if (!P.mensen) P.mensen = V.mensen.slice();
@@ -575,7 +575,7 @@
     tekenVast();
     zet(el.onder, [S.open && laagWolk(vers), S.opgegraven && laagOpgegraven(vers)], vers);
     tekenDagboek(vers);
-    zet(el.boven, [S.stap === 'kies' && laagKies(vers), S.stap === 'bewaar' && laagBewaar(vers), S.stap === 'bordje' && laagBordje(vers), S.bewerk && laagBewerk(vers), S.menu && laagMenu(vers), S.adem && laagAdem(vers), S.pad && laagPad(vers), S.info === 'hulp' && laagHulp(vers), S.info === 'privacy' && laagPrivacy(vers), P.welkom && !S.info && laagWelkom()], vers);
+    zet(el.boven, [S.stap === 'kies' && laagKies(vers), S.stap === 'bewaar' && laagBewaar(vers), S.stap === 'bordje' && laagBordje(vers), S.bewerk && laagBewerk(vers), S.menu && laagMenu(vers), S.winkel && laagWinkel(vers), S.sticker && laagSticker(vers), S.adem && laagAdem(vers), S.pad && laagPad(vers), S.info === 'hulp' && laagHulp(vers), S.info === 'privacy' && laagPrivacy(vers), P.welkom && !S.info && laagWelkom()], vers);
   }
   function tekenVast() {
     el.muntTal.textContent = P.munten;
@@ -860,6 +860,7 @@
     d.setAttribute('aria-hidden', S.dagboek ? 'false' : 'true');
     if (!S.dagboek) { if (!d.dataset.dicht) { d.dataset.dicht = '1'; setTimeout(function () { if (!S.dagboek) d.textContent = ''; }, 700); } return; }
     d.dataset.dicht = '';
+    d.dataset.papier = P.stijl.papier; d.dataset.letter = P.stijl.letter; d.dataset.lijst = P.stijl.lijst; d.dataset.omslag = P.stijl.omslag;
     if (S.omslag) {
       zet(d, [h('button', { class: 'kaal omslag', 'aria-label': T.omslag.open, onclick: function () { G.fx('blad'); S.omslag = false; S.sla = 'n'; teken(); } },
         h('span', { class: 'kader' },
@@ -936,7 +937,7 @@
       ? h('div', { class: 'blok briefje' }, h('b', null, m.inkomend ? vul(T.sjabloon.van, { naam: m.inkomend }) : T.sjabloon.vanMij), h('span', { class: 'verhaal' }, m.tekst))
       : h('span', { class: 'verhaal' }, m.tekst);
     return h('div', { class: 'bladzijde vorm-' + vorm + (sla ? ' ' + sla : '') },
-      leeslint(m), randje(m),
+      leeslint(m), P.stijl.randje === 'aan' && randje(m),
       vorm === 'speciaal' && dag
         ? h('div', { class: 'knipsel' }, h('b', null, String(dag.getDate())), h('span', null, dag.toLocaleDateString('nl-NL', { month: 'long', year: 'numeric' })), h('small', null, m.toen ? T.sjabloon.waarWasJe : T.sjabloon.speciaal))
         : h('span', { class: 'etiket' }, m.label),
@@ -974,7 +975,11 @@
       !leeg && !m.inkomend && h('div', { class: 'wrap', style: 'margin-top:6px' },
         h('button', { class: 'pil tuinpil', onclick: function () { S.wacht = { tekst: m.titel + '. ' + m.tekst, bron: m.id }; S.stap = 'bordje'; teken(true); } }, ic('kiem', 22), T.dagboek.plekje),
         h('button', { class: 'pil', onclick: function () { beginBewerk(m); } }, T.dagboek.wijzigen),
-        h('button', { class: 'pil', onclick: function () { S.deelId = m.id; S.sprong = 'delen'; teken(true); } }, T.delen.knop)));
+        h('button', { class: 'pil', onclick: function () { S.deelId = m.id; S.sprong = 'delen'; teken(true); } }, T.delen.knop),
+        h('button', { class: 'pil', onclick: function () { S.sticker = m.id; teken(true); } }, T.winkel.plak)),
+      (P.stickers[m.id] || []).length > 0 && h('div', { class: 'stickers' }, P.stickers[m.id].map(function (k, x) {
+        return h('button', { class: 'plakker', 'aria-label': vul(T.winkel.stickerWeg, { naam: T.winkel.stickerNaam[k] }), style: 'rotate:' + [-6, 4, -3, 7, -5, 3][x % 6] + 'deg', onclick: function () { G.fx('tik'); P.stickers[m.id].splice(x, 1); bewaar(); teken(); } }, h('img', { src: A + STICKER[k] + '.png', alt: '' }));
+      })));
   }
   function sprongInhoud(lijst, i, vers) {
     var n = lijst.filter(function (m) { return !m.hoofdstuk; }).length, g = P.gedachten.length, p = P.mensen.length;
@@ -1154,6 +1159,7 @@
         return h('button', { class: 'weerknop' + (S.weer === w.soort ? ' gekozen' : ''), 'aria-pressed': S.weer === w.soort ? 'true' : 'false', onclick: function () { beginWeer(w.soort); } }, w.naam, h('small', null, w.uitleg));
       })),
       rij(T.adem.knop, T.adem.hint, '›', beginAdem),
+      rij(T.winkel.titel, T.winkel.kort, '›', function () { G.fx('tik'); S.menu = false; S.winkel = true; teken(true); }),
       h('span', { class: 'kopje' }, T.menu.instellingen),
       rij(T.slot.menu, T.slot.menuUitleg, P.pin ? T.slot.ingesteld : T.slot.nietIngesteld, function () { S.pad = 'kies'; S.padVoor = null; S.padIn = ''; S.padMelding = P.pin ? T.slot.nieuw : ''; teken(true); }),
       rij(T.menu.groot, '', P.groot ? T.vast.aan : T.vast.uit, function () { P.groot = !P.groot; bewaar(); teken(); }),
@@ -1180,6 +1186,52 @@
       h('span', { class: 'golven', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'),
         h('img', { src: A + 'wolken/wolk1.png', alt: '' })),
       h('span', { class: 'ademtekst' }, T.adem.uitleg));
+  }
+  /* ---------- Winkeltje: alleen uiterlijk, nooit functies. In de demo is alles gratis te proberen. ---------- */
+  var STICKER = { robin: 'dieren/robin', konijn: 'dieren/konijn', vlinder: 'dieren/vlinder', uil: 'dieren/uil', zon: 'weer/zon', ster: 'weer/ster', boog: 'weer/regenboog', paraplu: 'weer/paraplu', blad: 'weer/blad', bloem: 'tuin/bloem', boom: 'tuin/boom', gieter: 'tuin/gieter' };
+  function stijl(extra) {
+    var a = { 'data-papier': P.stijl.papier, 'data-letter': P.stijl.letter, 'data-lijst': P.stijl.lijst, 'data-omslag': P.stijl.omslag }, k;
+    for (k in extra || {}) a[k] = extra[k];
+    return a;
+  }
+  function laagWinkel(vers) {
+    var groep = function (sleutel) {
+      var g = T.winkel[sleutel];
+      return [h('span', { class: 'kopje', style: 'margin-top:8px' }, g.naam),
+        h('div', { class: 'wrap' }, g.keuzes.map(function (k) {
+          var aan = P.stijl[sleutel] === k[0];
+          return h('button', { class: 'keuze staal' + (aan ? ' gekozen' : ''), 'aria-pressed': aan ? 'true' : 'false', onclick: function () { G.fx('tik'); P.stijl[sleutel] = k[0]; bewaar(); teken(); } },
+            k[2] && h('i', { style: 'background:' + k[2] }), k[1], h('small', null, k[3] ? T.winkel.gratis : T.winkel.extra));
+        }))];
+    };
+    return h('div', { class: 'laag blad' + (vers ? ' nieuw' : ''), 'data-rol': 'winkel', style: 'gap:10px', role: 'dialog', 'aria-modal': 'true' },
+      kop(T.winkel.titel, T.vast.sluiten, function () { S.winkel = false; teken(); }),
+      h('p', { class: 'uitleg' }, T.winkel.uitleg),
+      h('div', stijl({ class: 'proef' }),
+        h('div', { class: 'kaft', 'aria-hidden': 'true' }, T.dagboek.titel),
+        h('div', { class: 'bladzijde vorm-fotogroot', 'aria-hidden': 'true' },
+          h('span', { class: 'etiket' }, T.winkel.proefDatum), h('h2', null, T.winkel.proefTitel),
+          h('img', { class: 'foto', src: A + 'achtergronden/tuin-dag.jpg', alt: '' }),
+          h('span', { class: 'verhaal' }, T.winkel.proefTekst),
+          P.stijl.randje === 'aan' && randje({ datum: '2026-07-01' }))),
+      groep('papier'), groep('letter'), groep('lijst'), groep('omslag'), groep('randje'),
+      h('span', { class: 'kopje', style: 'margin-top:8px' }, T.winkel.stickers),
+      h('div', { class: 'stickervel', 'aria-hidden': 'true' }, Object.keys(STICKER).map(function (k) { return h('img', { src: A + STICKER[k] + '.png', alt: '' }); })),
+      h('p', { class: 'klein' }, T.winkel.stickersUitleg),
+      h('p', { class: 'klein' }, T.winkel.voet));
+  }
+  function laagSticker(vers) {
+    var id = S.sticker, dicht = function () { S.sticker = ''; teken(); };
+    return h('div', { class: 'laag schuif' + (vers ? ' nieuw' : ''), role: 'dialog', 'aria-modal': 'true' },
+      h('div', { class: 'vel', 'data-rol': 'sticker' },
+        h('span', { class: 'titel', style: 'font-size:24px' }, T.winkel.kiesSticker),
+        h('span', { class: 'uitleg' }, T.winkel.stickerUitleg),
+        h('div', { class: 'stickervel' }, Object.keys(STICKER).map(function (k) {
+          return h('button', { class: 'plakker', 'aria-label': T.winkel.stickerNaam[k], onclick: function () {
+            G.fx('tik'); var l = P.stickers[id] || []; if (l.length < 6) l.push(k); P.stickers[id] = l; bewaar(); dicht();
+          } }, h('img', { src: A + STICKER[k] + '.png', alt: '' }));
+        })),
+        h('button', { class: 'tekstknop', onclick: dicht }, T.vast.annuleren)));
   }
   function laagHulp(vers) {
     return h('div', { class: 'laag blad' + (vers ? ' nieuw' : ''), 'data-rol': 'hulp', role: 'dialog', 'aria-modal': 'true' },
