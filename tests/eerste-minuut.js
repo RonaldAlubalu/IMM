@@ -215,6 +215,17 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.waitForTimeout(400);
     await foto('8-zon');
 
+    // Vragen die iets oproepen: kies een vraag in het dagboek en begin te vertellen
+    await page.getByRole('button', { name: 'Dagboek', exact: true }).click();
+    await page.getByRole('button', { name: 'Inhoud' }).click();
+    ok('inhoud: hoofdstukken als tussenkop, bladzijden goed genummerd', await tekst('Kindertijd').isVisible() && await page.getByText('undefined').count() === 0);
+    await page.getByRole('button', { name: 'Vragen die iets oproepen' }).click();
+    await foto('8-vragen');
+    await page.getByRole('button', { name: 'Wat was je eerste huisdier?' }).click();
+    ok('vraag staat boven het schrijfveld', await page.getByRole('dialog').getByText('Wat was je eerste huisdier?').isVisible());
+    await foto('8-vraag-schrijven');
+    await page.getByRole('button', { name: 'Annuleren' }).click();
+    await page.getByRole('button', { name: 'Sluiten' }).click();
     // Ademmoment: via de zon en via het menu
     await page.locator('#hemel').click({ force: true });
     ok('ademmoment opent via de zon', await page.locator('#adem').isVisible());

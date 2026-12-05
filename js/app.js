@@ -679,7 +679,9 @@
           h('label', { class: 'titel', style: 'font-size:24px', for: 'schrijfveld' }, f.alleen === 'plekje' ? T.schrijf.titelPlekje : f.alleen === 'dagboek' ? T.schrijf.titelDagboek : T.schrijf.titel),
           h('button', { class: 'mic' + (S.spreekt ? ' loopt' : ''), 'aria-label': T.schrijf.spreken, 'aria-pressed': S.spreekt ? 'true' : 'false', onclick: function () { if (S.spreekt) spreekStop(); else spreekStart(); teken(); } }, ic('mic', 26))),
         S.spreekt && h('div', { class: 'opname', role: 'status' }, h('i'), T.schrijf.opname),
+        f.vraag && h('span', { class: 'serif', style: 'font-size:20px;line-height:28px;font-weight:600;color:#8A2A25' }, f.vraag),
         tekstvak(f, 'tekst', { id: 'schrijfveld', placeholder: T.schrijf.plek, style: 'height:112px' }),
+        f.alleen === 'dagboek' && !f.vraag && h('button', { class: 'tekstknop', style: 'align-self:flex-start;font-size:16px', onclick: function () { sluitSchrijven(); S.dagboek = true; S.sprong = 'vragen'; teken(true); } }, T.vragen.hulp),
         S.fout && h('span', { class: 'uitleg', role: 'status' }, S.fout),
         !f.alleen && h('span', { class: 'veld', style: 'font-size:16px;font-weight:700' }, T.schrijf.watDoen),
         S.weer === 'storm' && !f.alleen && h('button', { class: 'groteknop donker', onclick: function () {
@@ -877,6 +879,7 @@
         h('button', { class: 'zij' + (i < n - 1 ? '' : ' dof'), 'aria-disabled': i < n - 1 ? 'false' : 'true', onclick: function () { if (i < n - 1) slaOm(i + 1, 'n'); } }, T.dagboek.volgende, ic('rechts', 22, 2.4))),
       S.sprong === 'inhoud' && sprongInhoud(lijst, i, vers),
       S.sprong === 'tijdlijn' && sprongTijdlijn(lijst, i),
+      S.sprong === 'vragen' && sprongVragen(),
       S.sprong === 'gedachten' && sprongGedachten(),
       S.sprong === 'mensen' && sprongMensen(),
       S.sprong === 'persoon' && sprongPersoon(lijst),
@@ -950,7 +953,7 @@
         h('button', { class: 'pil', onclick: function () { S.deelId = m.id; S.sprong = 'delen'; teken(true); } }, T.delen.knop)));
   }
   function sprongInhoud(lijst, i, vers) {
-    var n = lijst.length, g = P.gedachten.length, p = P.mensen.length;
+    var n = lijst.filter(function (m) { return !m.hoofdstuk; }).length, g = P.gedachten.length, p = P.mensen.length;
     var hoofdstuk = function (naam, rechts, actie) { return h('button', { class: 'hoofdstuk', onclick: actie }, h('span', null, naam), h('small', null, rechts)); };
     return h('div', { class: 'laag blad sprong', 'data-rol': 'inhoud', style: 'gap:10px' },
       kop(T.dagboek.inhoud, T.vast.terug, function () { S.sprong = ''; teken(); }),
@@ -958,16 +961,28 @@
       hoofdstuk(T.inhoud.gedachten, g === 1 ? T.inhoud.gedachte : vul(T.inhoud.gedachtenN, { n: g }), function () { S.sprong = 'gedachten'; teken(true); }),
       hoofdstuk(T.inhoud.mensen, p === 1 ? T.inhoud.persoon : vul(T.inhoud.personen, { n: p }), function () { S.sprong = 'mensen'; teken(true); }),
       hoofdstuk(T.inhoud.tijdlijn, T.inhoud.vroegerNu, function () { S.sprong = 'tijdlijn'; teken(true); }),
+      hoofdstuk(T.vragen.titel, T.vragen.kort, function () { S.sprong = 'vragen'; teken(true); }),
       h('span', { class: 'kopje', style: 'margin-top:14px' }, T.inhoud.alle),
-      lijst.map(function (m, x) { return h('button', { class: 'hoofdstuk regel', onclick: function () { slaOm(x, x >= i ? 'n' : 'p'); } }, h('span', null, m.kop), h('small', null, vul(T.inhoud.blz, { n: x + 1 }))); }),
+      lijst.map(function (m, x) { return m.hoofdstuk ? h('span', { class: 'klein', style: 'margin-top:8px;font-size:15px;font-weight:700;color:#8A2A25' }, m.hoofdstuk) : h('button', { class: 'hoofdstuk regel', onclick: function () { slaOm(x, x >= i ? 'n' : 'p'); } }, h('span', null, m.kop), h('small', null, vul(T.inhoud.blz, { n: m.nr }))); }),
       h('button', { class: 'groteknop warm', style: 'margin-top:14px;min-height:60px;display:flex;align-items:center;justify-content:center;gap:10px', onclick: function () { S.sprong = 'afdruk'; S.afdrukBericht = ''; teken(true); } }, ic('print', 24), T.inhoud.afdrukken));
+  }
+  /* Vragen die iets oproepen: kies er een, en je begint meteen te vertellen */
+  function sprongVragen() {
+    return h('div', { class: 'laag blad sprong', 'data-rol': 'vragen', style: 'gap:10px' },
+      kop(T.vragen.titel, T.vast.terug, function () { S.sprong = 'inhoud'; teken(true); }),
+      h('span', { class: 'uitleg' }, T.vragen.uitleg),
+      T.vragen.groepen.map(function (g) {
+        return [h('span', { class: 'kopje', style: 'margin-top:10px' }, g.naam), g.vragen.map(function (v) {
+          return h('button', { class: 'hoofdstuk regel', onclick: function () { S.sprong = ''; beginSchrijven('dagboek'); S.f.vraag = v[0]; S.f.titel = v[1]; teken(true); } }, h('span', null, v[0]));
+        })];
+      }));
   }
   function sprongTijdlijn(lijst, i) {
     return h('div', { class: 'laag blad sprong', 'data-rol': 'tijdlijn', style: 'gap:10px' },
       kop(T.inhoud.tijdlijn, T.vast.terug, function () { S.sprong = 'inhoud'; teken(true); }),
       h('span', { class: 'uitleg' }, T.inhoud.tijdlijnUitleg),
       h('div', { class: 'lijn' }, lijst.map(function (m, x) {
-        return h('button', { onclick: function () { slaOm(x, x >= i ? 'n' : 'p'); } }, h('i', { 'aria-hidden': 'true' }), h('b', null, m.wanneer), h('span', null, m.kop));
+        return m.hoofdstuk ? null : h('button', { onclick: function () { slaOm(x, x >= i ? 'n' : 'p'); } }, h('i', { 'aria-hidden': 'true' }), h('b', null, m.wanneer), h('span', null, m.kop));
       })));
   }
   function sprongGedachten() {

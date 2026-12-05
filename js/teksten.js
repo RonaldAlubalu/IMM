@@ -2,6 +2,39 @@
    Vertalen = dit bestand kopiëren en de teksten vervangen.
    {naam} tussen accolades wordt door de app ingevuld. */
 window.TEKST = {
+  vragen: {
+    titel: 'Vragen die iets oproepen',
+    kort: 'om op weg te komen',
+    uitleg: 'Kies een vraag en vertel wat er bij je opkomt. Het hoeft niet te kloppen en niet af te zijn.',
+    hulp: 'Weet je niet waar je moet beginnen? Kies een vraag',
+    groepen: [
+      { naam: 'Eerste keren', vragen: [
+        ['Wat was je eerste huisdier?', 'Mijn eerste huisdier'],
+        ['Hoe was je eerste schooldag op de basisschool?', 'Mijn eerste schooldag'],
+        ['Hoe was je eerste dag op de middelbare school?', 'Mijn eerste dag op de middelbare school'],
+        ['Wat was je eerste fiets?', 'Mijn eerste fiets'],
+        ['Wat was je eerste baantje?', 'Mijn eerste baantje'],
+        ['Op wie was je voor het eerst verliefd?', 'Mijn eerste verliefdheid'],
+        ['Wat is de eerste vakantie die je je herinnert?', 'Mijn eerste vakantie'],
+        ['Wat was het eerste huis waar je zelf woonde?', 'Mijn eerste eigen huis']
+      ] },
+      { naam: 'Mensen', vragen: [
+        ['Waar denk je als eerste aan bij je opa van vaders kant?', 'Mijn opa van vaders kant'],
+        ['Waar denk je als eerste aan bij je oma van vaders kant?', 'Mijn oma van vaders kant'],
+        ['Waar denk je als eerste aan bij je opa van moeders kant?', 'Mijn opa van moeders kant'],
+        ['Waar denk je als eerste aan bij je oma van moeders kant?', 'Mijn oma van moeders kant'],
+        ['Wie was je beste vriend of vriendin van vroeger?', 'Mijn beste vriend van vroeger'],
+        ['Welke juf of meester vergeet je nooit?', 'De juf of meester die ik nooit vergeet']
+      ] },
+      { naam: 'Thuis en vroeger', vragen: [
+        ['Hoe rook het huis waar je opgroeide?', 'De geur van thuis'],
+        ['Wat stond er op zondag op tafel?', 'Zondag aan tafel'],
+        ['Welk liedje brengt je meteen terug?', 'Het liedje dat me terugbrengt'],
+        ['Wat speelde je het liefst buiten?', 'Buiten spelen'],
+        ['Wat mocht je vroeger niet, en deed je toch?', 'Wat ik toch deed']
+      ] }
+    ]
+  },
   hoofdstuk: { kind: 'Kindertijd', jeugd: 'Jeugd', later: 'Later', jaren: 'De jaren {tien}' },
   lint: { leg: 'Leg het leeslint hier', hier: 'Het leeslint ligt hier. Tik om het weg te halen.', gelegd: 'Het leeslint ligt hier. Hier gaat je dagboek de volgende keer open.', weg: 'Het leeslint is weggehaald' },
   omslag: { open: 'Dagboek openen', van: 'van {naam}', zonderNaam: 'van mij', tik: 'Tik om te openen', naamVeld: 'Je naam, voor op je dagboek' },
