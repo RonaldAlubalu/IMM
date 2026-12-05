@@ -61,13 +61,14 @@
 
   /* ---------- Wat bewaard blijft (in de browser) ---------- */
   var SLEUTEL = 'imm-demo-1';
-  var P = { stijl: { lijst: 'wit', letter: 'rond', papier: 'creme', omslag: 'rood', randje: 'aan' }, stickers: {}, naam: '', lint: '', munten: 12, welkom: true, groot: false, geluid: false, links: false, openOp: 'lucht', geboorte: '', momenten: [], wijzig: {}, weg: {}, laatstWeg: '', begraven: {}, planten: [], plantWeg: {}, gedachten: null, mensen: null, wolken: [], dag: '', volg: 1, pin: '1234', delen: {}, inkomend: { staat: 'vraag', mijn: '' }, versie: 2 };
+  var P = { stijl: { lijst: 'wit', letter: 'rond', papier: 'creme', omslag: 'rood', randje: 'uit' }, stickers: {}, naam: '', lint: '', munten: 12, welkom: true, groot: false, geluid: false, links: false, openOp: 'lucht', geboorte: '', momenten: [], wijzig: {}, weg: {}, laatstWeg: '', begraven: {}, planten: [], plantWeg: {}, gedachten: null, mensen: null, wolken: [], dag: '', volg: 1, pin: '1234', delen: {}, inkomend: { staat: 'vraag', mijn: '' }, versie: 2 };
   try { var oud = JSON.parse(localStorage.getItem(SLEUTEL) || '{}'); for (var k in oud) P[k] = oud[k]; } catch (e) {}
   if (!P.gedachten) P.gedachten = V.gedachten.slice();
   if (!P.mensen) P.mensen = V.mensen.slice();
-  else if ((oud || {}).versie !== 2 && !P.mensen.some(function (p) { return p.id === 'p2'; })) P.mensen.unshift(V.mensen[0]); // Anna hoort er sinds het delen bij
+  else if (!((oud || {}).versie >= 2) && !P.mensen.some(function (p) { return p.id === 'p2'; })) P.mensen.unshift(V.mensen[0]); // Anna hoort er sinds het delen bij
   P.momenten.forEach(function (m) { if (m.zicht === 'openbaar') m.zicht = 'ik'; }); Object.keys(P.wijzig).forEach(function (k) { if (P.wijzig[k].zicht === 'openbaar') P.wijzig[k].zicht = 'ik'; }); // openbaar bestaat niet meer in het dagboek
-  P.versie = 2;
+  if ((oud || {}).versie === 2 && oud.stijl) P.stijl.randje = 'uit'; // het seizoensrandje staat sinds 5 december 2026 standaard uit
+  P.versie = 3;
   function bewaar() { try { localStorage.setItem(SLEUTEL, JSON.stringify(P)); return true; } catch (e) { return false; } }
   function nieuwId(letter) { return letter + (P.volg++); }
 
