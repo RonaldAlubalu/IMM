@@ -494,6 +494,8 @@ Wolkjes worden automatisch vertaald naar de taal van de lezer, zodat gedachten u
 
 ## Besluiten
 
+- "Waar was je toen?" internationaal (5 december 2026, voor later): naast dagen per land komen er dagen die de hele wereld zich herinnert. De WK-finale van 2010 is alleen voor Nederland. Voorbeelden voor de wereldlijst: de ramp in Tsjernobyl (26 april 1986), de val van de Berlijnse Muur (9 november 1989), 11 september 2001, de tsunami in de Indische Oceaan (26 december 2004) en de tsunami in Japan (11 maart 2011). Nog niet gebouwd. Let op bij de bouw: dit zijn vaak rampen; de toon blijft rustig en de gebruiker kan zo'n dag overslaan of verbergen.
+- Dagboek (5 december 2026): een omslag met je naam, hoofdstukbladen (Kindertijd, Jeugd, daarna per tien jaar), een leeslint en een seizoensrandje bij momenten met een datum.
 - Sjablonen en het winkeltje (5 december 2026): de vijf sjablonen voor bladzijden zijn gratis. Alleen extra's zoals omslagkleuren en randjes komen in het winkeltje.
 - Bladzijden in het dagboek (5 december 2026): vijf sjablonen (Verhaal, Foto groot, Plakboek, Brief, Speciale dag). Het dagboek kiest zelf wat past; bij Wijzigen kun je het omzetten. De bladzijde heeft een zachte papierstructuur.
 - Ademmoment (5 december 2026): zit nu al in de demo. Een wolkje ademt met zachte golven; het start via de zon of de maan en via het menu, waar ook de hint staat. Eén regel uitleg vervaagt na een paar tellen; verder zonder tekst of stem.

@@ -220,6 +220,22 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 .lint{height:44px;padding:0 16px 0 12px;border:0;border-radius:22px;background:var(--zand);display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700}
 .leesvlak{flex-grow:1;min-height:0;overflow-y:auto;perspective:1200px}
 .bladzijde{box-sizing:border-box;min-height:100%;padding:20px 18px 20px 22px;border-radius:6px 18px 18px 6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(90deg,rgba(120,95,55,.2),rgba(120,95,55,.05) 9px,rgba(255,255,255,.5) 15px,rgba(255,255,255,0) 30px),radial-gradient(120% 60% at 85% 0,rgba(246,226,190,.5),rgba(246,226,190,0) 60%),radial-gradient(90% 50% at 10% 100%,rgba(222,231,224,.55),rgba(222,231,224,0) 65%),#FFFCF3;box-shadow:0 2px 8px rgba(90,70,40,.14),0 0 0 1px rgba(150,125,85,.12);display:flex;flex-direction:column;gap:10px;transform-origin:left center}
+.bladzijde{position:relative}
+.randje{position:absolute;right:10px;bottom:10px;opacity:.55;pointer-events:none}
+.leeslint{position:absolute;right:14px;top:0;width:44px;height:64px;border:0;background:none;padding:0;display:flex;justify-content:center;z-index:1}
+.leeslint i{width:18px;height:22px;background:rgba(168,50,44,.28);clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);transition:height .35s ease,background .35s ease}
+.leeslint.hier i{height:58px;background:#A8322C;filter:drop-shadow(0 2px 2px rgba(60,20,20,.3))}
+.vorm-speciaal .knipsel{margin-right:44px}
+.tussenblad{align-items:center;justify-content:center;gap:18px;text-align:center}
+.tussenblad img{width:74px;opacity:.9}
+.tussenblad h2{font-size:30px;font-weight:500;letter-spacing:.3px}
+.tussenblad i{width:64px;height:0;border-top:4px double rgba(138,42,37,.55)}
+.omslag{position:absolute;inset:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;color:#FBF1DC;background:radial-gradient(120% 80% at 30% 10%,rgba(255,255,255,.14),rgba(255,255,255,0) 60%),linear-gradient(90deg,rgba(60,15,12,.45),rgba(60,15,12,0) 26px),#A8322C}
+.omslag .kader{width:250px;padding:34px 20px 30px;border:2px solid rgba(251,241,220,.7);border-radius:14px;outline:1px solid rgba(251,241,220,.4);outline-offset:6px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.omslag img{width:120px;margin-bottom:8px}
+.omslag b{font-family:Lora,Georgia,serif;font-size:40px;line-height:1.1;font-weight:600}
+.omslag .kader span{font-family:Lora,Georgia,serif;font-size:21px;font-weight:500}
+.omslag small{font-size:16px;font-weight:700;opacity:.85}
 .bladzijde.n{animation:blzn .45s ease-out both}
 .bladzijde.p{animation:blzp .45s ease-out both}
 .bladzijde .plek{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:600;color:var(--bruin)}

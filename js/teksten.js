@@ -2,6 +2,9 @@
    Vertalen = dit bestand kopiëren en de teksten vervangen.
    {naam} tussen accolades wordt door de app ingevuld. */
 window.TEKST = {
+  hoofdstuk: { kind: 'Kindertijd', jeugd: 'Jeugd', later: 'Later', jaren: 'De jaren {tien}' },
+  lint: { leg: 'Leg het leeslint hier', hier: 'Het leeslint ligt hier. Tik om het weg te halen.', gelegd: 'Het leeslint ligt hier. Hier gaat je dagboek de volgende keer open.', weg: 'Het leeslint is weggehaald' },
+  omslag: { open: 'Dagboek openen', van: 'van {naam}', zonderNaam: 'van mij', tik: 'Tik om te openen', naamVeld: 'Je naam, voor op je dagboek' },
   sjabloon: {
     vraag: 'Hoe ziet de bladzijde eruit?',
     uitleg: 'Bij Automatisch kiest het dagboek zelf wat bij deze herinnering past.',
