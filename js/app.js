@@ -931,13 +931,13 @@
       : h('span', { class: 'verhaal' }, m.tekst);
     return h('div', { class: 'bladzijde vorm-' + vorm + (sla ? ' ' + sla : '') },
       leeslint(m), randje(m),
-      vorm === 'fotogroot' && plaatje,
       vorm === 'speciaal' && dag
         ? h('div', { class: 'knipsel' }, h('b', null, String(dag.getDate())), h('span', null, dag.toLocaleDateString('nl-NL', { month: 'long', year: 'numeric' })), h('small', null, m.toen ? T.sjabloon.waarWasJe : T.sjabloon.speciaal))
         : h('span', { class: 'etiket' }, m.label),
       m.plek && h('span', { class: 'plek' }, ic('plek', 18, 2.2), m.plek),
       h('h2', null, m.titel),
       m.steun && h('span', { class: 'bijschrift' }, m.steun),
+      vorm === 'fotogroot' && plaatje, // de foto ingelijst onder de titel, het verhaal eronder
       verhaal,
       vorm !== 'fotogroot' && plaatje,
       h('span', { class: 'klein', style: 'font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px' }, m.slot ? ic('slot', 16, 2.2) : null, m.slot ? T.zicht.labelSlot : m.inkomend ? vul(T.zicht.labelGedeeld, { naam: m.inkomend }) : T.zicht.label[m.zicht] || T.zicht.label.ik),

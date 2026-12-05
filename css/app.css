@@ -255,9 +255,8 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 .bladzijde .verhaal{font-size:var(--tekst);line-height:1.45;font-weight:600;white-space:pre-line;user-select:text;-webkit-user-select:text}
 .vorm-verhaal .verhaal::first-letter{float:left;margin:5px 1px 0 0;font-family:Lora,Georgia,serif;font-size:3.1em;line-height:.82;font-weight:600;color:#8A2A25}
 .vorm-verhaal h2,.vorm-speciaal h2{font-size:23px}
-.vorm-fotogroot{padding-top:0}
-.bladzijde.vorm-fotogroot .foto{width:calc(100% + 40px);max-width:none;max-height:300px;margin:0 -18px 0 -22px;border:0;border-radius:6px 18px 0 0;box-shadow:none}
-.vorm-fotogroot .foto+.bijschrift{margin-top:-4px;font-size:15px}
+.bladzijde.vorm-fotogroot .foto{max-height:300px;margin-top:4px;border:8px solid #fff;border-radius:6px;box-shadow:0 4px 12px rgba(70,55,30,.2),0 0 0 1px rgba(150,125,85,.14)}
+.vorm-fotogroot .foto+.bijschrift{align-self:center;font-family:Lora,Georgia,serif;font-weight:500;color:var(--lei-donker)}
 .plak{position:relative;align-self:center;width:82%;margin:14px 0 8px;padding:10px 10px 12px;background:#fff;box-shadow:0 5px 14px rgba(70,55,30,.22);rotate:-2.4deg;display:flex;flex-direction:column;gap:8px}
 .plak::before{content:'';position:absolute;left:50%;top:-13px;width:92px;height:26px;margin-left:-46px;background:rgba(226,207,160,.72);box-shadow:0 1px 2px rgba(70,55,30,.15);rotate:3deg}
 .plak img{width:100%;max-height:240px;object-fit:cover;display:block}
