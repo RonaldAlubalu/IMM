@@ -69,9 +69,7 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     ok('6 dagboek toont eerst de omslag', await page.locator('.omslag').isVisible());
     await foto('6-omslag');
     await page.locator('.omslag').click();
-    ok('6 dagboek begint met een hoofdstukblad', (await page.locator('.tussenblad h2').innerText()) === 'Kindertijd');
-    await foto('6-hoofdstuk');
-    await volgende();
+    ok('6 geen tussenblad bij een hoofdstuk met één herinnering', await page.locator('.tussenblad').count() === 0);
     ok('6 dagboek open met levenslijn', await tekst('1 van 4').isVisible());
     await foto('6-dagboek');
     // Delen en privé: een gedeelde herinnering van Anna, een afgeschermde bladzijde, zelf delen
@@ -162,29 +160,36 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.locator('#mtitel').fill('De rode fiets');
     await page.locator('input[type=file]').setInputFiles(path.join(__dirname, '..', 'assets', 'achtergronden', 'tuin-dag.jpg'));
     await page.locator('.fotorij img').waitFor();
+    await page.locator('input[type=file]').setInputFiles([path.join(__dirname, '..', 'assets', 'achtergronden', 'lucht-dag.jpg'), path.join(__dirname, '..', 'assets', 'achtergronden', 'tuin-nacht.jpg')]);
+    await page.locator('.fotorij img').nth(2).waitFor();
+    ok('drie foto\'s gekozen', await page.locator('.fotorij img').count() === 3);
     await page.locator('#mbij').fill('De tuin van vroeger');
     await page.getByRole('button', { name: 'Vrienden' }).click();
     await foto('8-bewaren');
     await page.getByRole('button', { name: 'Opslaan in het dagboek' }).click();
     ok('dagboek opent op de nieuwe bladzijde', await tekst('De rode fiets').isVisible() && await tekst('rond 1977').isVisible());
     ok('zichtbaarheid staat op de bladzijde', await tekst('Zichtbaar voor mijn vrienden').isVisible());
-    ok('de foto staat als plakboek op de bladzijde', await page.locator('.vorm-plakboek .plak img').isVisible());
+    ok('de foto staat als plakboek op de bladzijde', await page.locator('.vorm-plakboek .plak img').first().isVisible());
+    ok('de extra foto\'s staan erbij', await page.locator('.plak.klein img').count() === 2);
     await foto('8-plakboek');
     await page.getByRole('button', { name: 'Wijzigen' }).click();
     await page.getByRole('button', { name: 'Foto groot' }).click();
     await page.getByRole('button', { name: 'Opslaan', exact: true }).click();
-    ok('sjabloon omzetten naar Foto groot', await page.locator('.vorm-fotogroot .foto').isVisible());
+    ok('sjabloon omzetten naar Foto groot', await page.locator('.vorm-fotogroot .foto').first().isVisible());
+    ok('Foto groot toont de andere foto\'s eronder', await page.locator('.fotos img').count() === 2);
     await foto('8-fotogroot');
     if (naam !== 'computer') {
       const b = await page.locator('.leesvlak').boundingBox();
       await veeg(b.x + b.width - 40, b.y + 60, b.x + 40, b.y + 60);
-      ok('vegen in het dagboek slaat de bladzijde om', (await page.locator('.tussenblad h2').innerText()) === 'Jeugd');
+      ok('vegen in het dagboek slaat de bladzijde om', await tekst('3 van 5').isVisible());
     }
     await foto('8-nieuwe-bladzijde');
     await page.reload();
     ok('na herladen geen welkom meer', await page.getByRole('button', { name: 'Ik begrijp het' }).count() === 0);
     await page.getByRole('button', { name: 'Dagboek', exact: true }).click();
     await page.locator('.omslag').click();
+    ok('tussenblad bij twee herinneringen in een hoofdstuk', (await page.locator('.tussenblad h2').innerText()) === 'Kindertijd');
+    await foto('6-hoofdstuk');
     await volgende();
     ok('na herladen staat het moment er nog', await tekst('1 van 5').isVisible());
     // Leeslint: leg het op de tweede bladzijde, sluit, en het dagboek gaat daar weer open

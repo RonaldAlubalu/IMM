@@ -84,7 +84,7 @@
   var el = {}, wolkEl = {}, klokken = {}, herken = null;
 
   function leegFormulier(alleen) {
-    return { tekst: '', alleen: alleen || '', ook: false, wanneer: 'dag', datum: vandaag(), leeftijd: '', speciaal: false, titel: '', plek: '', wie: {}, foto: '', bijschrift: '', zicht: 'ik', slot: false };
+    return { tekst: '', alleen: alleen || '', ook: false, wanneer: 'dag', datum: vandaag(), leeftijd: '', speciaal: false, titel: '', plek: '', wie: {}, fotos: [], bijschrift: '', zicht: 'ik', slot: false };
   }
 
   /* ---------- Maat en plaats ---------- */
@@ -522,6 +522,7 @@
     if (S.f.tekst.trim()) return true;
     S.fout = T.schrijf.eerstIets; teken(); return false;
   }
+  var MAXFOTO = 4; // in de demo, omdat alles in de browser bewaard wordt
   function leesFoto(bestand, klaar) {
     var r = new FileReader();
     r.onload = function () {
@@ -537,14 +538,14 @@
     r.readAsDataURL(bestand);
   }
   function slaMomentOp() {
-    var f = S.f, m = { id: nieuwId('n'), tekst: f.tekst.trim(), plek: f.plek.trim(), wie: Object.keys(f.wie).filter(function (k) { return f.wie[k]; }), foto: f.foto, bijschrift: f.bijschrift.trim() };
+    var f = S.f, m = { id: nieuwId('n'), tekst: f.tekst.trim(), plek: f.plek.trim(), wie: Object.keys(f.wie).filter(function (k) { return f.wie[k]; }), foto: f.fotos[0] || '', meer: f.fotos.slice(1), bijschrift: f.bijschrift.trim() };
     if (f.wanneer === 'leeftijd') m.leeftijd = f.leeftijd.trim() || T.bewaar.jong;
     else { m.datum = f.datum || vandaag(); m.speciaal = f.speciaal; }
     m.zicht = f.zicht; m.slot = f.slot && f.zicht === 'ik';
     m.titel = f.titel.trim() || (m.speciaal ? T.bewaar.specialeTitel : T.bewaar.nieuweTitel);
     P.momenten.push(m);
     var vol = !bewaar();
-    if (vol) { m.foto = ''; bewaar(); }
+    if (vol) { m.foto = ''; m.meer = []; bewaar(); }
     sluitSchrijven();
     S.dagboek = true; S.sprong = ''; S.naar = m.id; S.sla = 'n';
     teken(true);
@@ -730,11 +731,17 @@
             return h('button', { class: 'pil zand' + (f.wie[m.id] ? ' gekozen' : ''), 'aria-pressed': f.wie[m.id] ? 'true' : 'false', onclick: function () { f.wie[m.id] = !f.wie[m.id]; teken(); } }, m.naam);
           }))],
         h('div', { class: 'fotorij' },
-          f.foto && h('img', { src: f.foto, alt: T.bewaar.fotoAlt }),
-          h('label', { class: 'fotoknop' }, ic('foto', 24), f.foto ? T.bewaar.andereFoto : T.bewaar.foto,
-            h('input', { type: 'file', accept: 'image/*', class: 'verborgen', onchange: function (e) { var b = e.target.files && e.target.files[0]; if (b) leesFoto(b, function (u) { f.foto = u; teken(); }); } }))),
-        f.foto && [
-          h('label', { class: 'veld', for: 'mbij' }, T.bewaar.watOpFoto),
+          f.fotos.map(function (u, x) {
+            return h('span', { class: 'duim' }, h('img', { src: u, alt: vul(T.bewaar.fotoAlt, { n: x + 1 }) }),
+              h('button', { 'aria-label': vul(T.bewaar.fotoWeg, { n: x + 1 }), onclick: function () { f.fotos.splice(x, 1); teken(); } }, '×'));
+          }),
+          f.fotos.length < MAXFOTO && h('label', { class: 'fotoknop' }, ic('foto', 24), f.fotos.length ? T.bewaar.nogFoto : T.bewaar.foto,
+            h('input', { type: 'file', accept: 'image/*', multiple: true, class: 'verborgen', onchange: function (e) {
+              [].slice.call(e.target.files || [], 0, MAXFOTO - f.fotos.length).forEach(function (b) { leesFoto(b, function (u) { if (f.fotos.length < MAXFOTO) f.fotos.push(u); teken(); }); });
+            } }))),
+        f.fotos.length === MAXFOTO && h('span', { class: 'klein' }, T.bewaar.fotoMax),
+        f.fotos.length > 0 && [
+          h('label', { class: 'veld', for: 'mbij' }, f.fotos.length > 1 ? T.bewaar.watOpFotos : T.bewaar.watOpFoto),
           veld(f, 'bijschrift', { id: 'mbij', placeholder: T.bewaar.watOpFotoPlek })],
         zichtKeuze(f),
         h('button', { class: 'groteknop warm', onclick: function () { G.fx('tik'); slaMomentOp(); } }, T.bewaar.knop),
@@ -809,10 +816,11 @@
     return vul(T.hoofdstuk.jaren, { tien: tien >= 1900 && tien < 2000 ? tien - 1900 : tien }); // 'De jaren 80', 'De jaren 2010'
   }
   function metHoofdstukken(lijst) {
-    var uit = [], vorig = '', nr = 0;
+    var uit = [], vorig = '', nr = 0, aantal = {};
+    lijst.forEach(function (m) { var hfd = hoofdstukVan(m); aantal[hfd] = (aantal[hfd] || 0) + 1; });
     lijst.forEach(function (m) {
       var hfd = hoofdstukVan(m);
-      if (hfd !== vorig) { uit.push({ id: 'hfd-' + hfd, hoofdstuk: hfd }); vorig = hfd; }
+      if (hfd !== vorig) { if (aantal[hfd] > 1) uit.push({ id: 'hfd-' + hfd, hoofdstuk: hfd }); vorig = hfd; } // een tussenblad alleen bij twee of meer herinneringen
       m.nr = ++nr; uit.push(m);
     });
     return uit;
@@ -909,9 +917,12 @@
         h('button', { class: 'groteknop warm', style: 'padding:0 24px', onclick: function () { S.pad = 'open'; S.padIn = ''; S.padMelding = T.slot.demo; teken(true); } }, T.slot.open)));
     var deel = P.delen[m.id], met = deel && P.mensen.filter(function (p) { return p.id === deel.naar; })[0], ink = m.inkomend ? P.inkomend : null;
     var dag = m.datum && !m.leeftijd ? new Date(m.datum + 'T12:00:00') : null;
+    var meer = (m.meer || []).filter(Boolean);
     var plaatje = m.foto && (vorm === 'plakboek'
-      ? h('div', { class: 'plak' }, h('img', { src: m.foto, alt: T.dagboek.fotoAlt }), m.bijschrift && h('span', null, m.bijschrift))
-      : [h('img', { class: 'foto', src: m.foto, alt: T.dagboek.fotoAlt }), m.bijschrift && h('span', { class: 'bijschrift' }, m.bijschrift)]);
+      ? [h('div', { class: 'plak' }, h('img', { src: m.foto, alt: T.dagboek.fotoAlt }), m.bijschrift && h('span', null, m.bijschrift)),
+        meer.length > 0 && h('div', { class: 'plakrij' }, meer.map(function (u) { return h('div', { class: 'plak klein' }, h('img', { src: u, alt: T.dagboek.fotoAlt })); }))]
+      : [h('img', { class: 'foto', src: m.foto, alt: T.dagboek.fotoAlt }), m.bijschrift && h('span', { class: 'bijschrift' }, m.bijschrift),
+        meer.length > 0 && h('div', { class: 'fotos n' + meer.length }, meer.map(function (u) { return h('img', { src: u, alt: T.dagboek.fotoAlt }); }))]);
     var verhaal = leeg ? [
       h('span', { class: 'serif', style: 'margin-top:10px;font-size:22px;line-height:31px;font-weight:600' }, T.dagboek.waarWasJij),
       h('button', { class: 'groteknop warm', style: 'align-self:flex-start;padding:0 22px', onclick: function () { beginBewerk(m); } }, T.dagboek.vertel)
