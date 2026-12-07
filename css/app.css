@@ -83,12 +83,12 @@ input,textarea{user-select:text;-webkit-user-select:text}
 .nacht #boek span{background:rgba(255,214,140,.8)}
 #boek img{position:absolute;left:8px;top:6px;width:96px}
 #thee{left:62px;top:246px;width:96px;height:80px}
-#thee span{position:absolute;left:8px;top:14px;width:80px;height:56px;border-radius:50%;background:rgba(255,240,190,.5);filter:blur(13px)}
-.nacht #thee span{background:rgba(255,214,140,.75)}
+#thee span{position:absolute;left:8px;top:14px;width:80px;height:56px;border-radius:50%;background:rgba(255,240,190,.28);filter:blur(13px)}
+.nacht #thee span{background:rgba(255,214,140,.38)}
 #thee img{position:absolute;left:6px;top:6px;width:84px}
 #schep{left:34px;top:322px;width:100px;height:110px;display:flex;align-items:center;justify-content:center}
 #schep img{position:relative;width:104px;transform:rotate(108deg)}
-#schep span{position:absolute;left:22px;top:6px;width:56px;height:98px;border-radius:50%;background:rgba(255,214,140,.75);filter:blur(13px);opacity:0;transition:opacity 1.6s ease}
+#schep span{position:absolute;left:22px;top:6px;width:56px;height:98px;border-radius:50%;background:rgba(255,214,140,.4);filter:blur(13px);opacity:0;transition:opacity 1.6s ease}
 .nacht #schep span{opacity:1}
 .plant{width:120px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .plant span{padding:3px 10px;border-radius:10px;background:rgba(255,255,255,.5);font-size:13px;line-height:16px;font-weight:700;color:#33414F;white-space:nowrap}
