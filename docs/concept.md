@@ -409,6 +409,17 @@ Wat het kost:
 - Zoeken gebeurt op het toestel, niet op de server.
 - De afgeschermde bladzijde met pincode in de demo is alleen een scherm ervoor, geen echte beveiliging. In de echte app komt de beveiliging van het versleutelen.
 
+### Back-up en een nieuwe telefoon
+
+Besluit eigenaar, 7 december 2026.
+
+- De sleutel hoort bij de gebruiker, niet bij de telefoon. Op een nieuwe telefoon log je in en vul je de herstelcode in; dan heb je dezelfde sleutel terug.
+- Het dagboek staat op het toestel. De server bewaart alleen een versleutelde back-up, die wij niet kunnen lezen. Zonder back-up is een kapotte of gestolen telefoon ook het einde van het dagboek.
+- De back-up van tekst is gratis: herinneringen, gedachten, plekjes in de tuin en de namen van mensen. Tekst kost bijna geen opslag, en niemand mag zijn dagboek kwijtraken omdat hij niet betaald heeft.
+- De back-up van foto's en stemopnames kost een klein bedrag per jaar, omdat die opslag elk jaar geld kost. Dit sluit aan op het familieabonnement uit het verdienmodel. Het bedrag is nog niet gekozen; eerst uitzoeken wat opslag kost. Een eenmalig bedrag (zoals € 0,99) dekt doorlopende opslag niet.
+- Altijd gratis ernaast: een versleuteld bestand van het hele dagboek, met foto's, dat je zelf kunt bewaren op je computer of in je eigen cloud. Niemand zit vast aan een abonnement.
+- Voorstel, nog te bevestigen: stopt iemand met betalen, dan blijven de foto's op het toestel staan en blijft de back-up ervan nog een jaar bewaard, met een paar seintjes vooraf. Er wordt niets meteen gewist.
+
 Open vragen voor de eigenaar:
 
 - Herstelcode of wachtzin? Voorstel: een herstelcode die je bij het aanmaken één keer ziet en kunt afdrukken.
@@ -552,6 +563,7 @@ Wolkjes worden automatisch vertaald naar de taal van de lezer, zodat gedachten u
 - Laat je bij "Ik weet het jaar" het jaar leeg, dan staat er "Ergens vroeger" op de bladzijde (geen datum van vandaag); zulke bladzijden staan vooraan in het dagboek. In de lijst met vragen krijgt een beantwoorde vraag een zacht vinkje; tik erop en je leest je antwoord (besluit eigenaar, 7 december 2026).
 - Bij een antwoord op een vraag staat de vraag klein onder de titel op de bladzijde. Onder "Meer…" staat "Nog iets vertellen bij deze vraag" (een tweede bladzijde bij dezelfde vraag). Bij "Ergens vroeger" kun je via Wijzigen alsnog een jaar invullen (besluit eigenaar, 7 december 2026).
 - Beveiliging: het dagboek wordt in de echte app op het toestel versleuteld, zodat de database alleen onleesbare inhoud bevat. Uitwerking en open vragen staan in het hoofdstuk Beveiliging (besluit eigenaar, 7 december 2026).
+- Back-up: versleuteld op de server. Tekst gratis, foto's en stemopnames tegen een klein bedrag per jaar, en altijd gratis een eigen versleuteld bestand (besluit eigenaar, 7 december 2026; zie Beveiliging).
 - Water geven: het plantje groeit pas nadat de gieter weg is, niet tijdens het gieten. De gieter blijft even groot (besluit 7 december 2026).
 - Seizoensrandje (5 december 2026): staat standaard uit en is een extra uit het winkeltje.
 - Foto's bij een herinnering (5 december 2026): hooguit drie, zodat je alleen de bijzondere bewaart, zoals in een fotoboek. Wie een gedeelde herinnering accepteert, mag er naast een eigen stuk tekst één foto aan toevoegen.
