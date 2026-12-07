@@ -495,6 +495,7 @@ Wolkjes worden automatisch vertaald naar de taal van de lezer, zodat gedachten u
 ## Besluiten
 
 - Terugblik (7 december 2026): in het dagboek staat een terugblik, alleen voor jou. "Vandaag in jouw leven" toont wat er op deze dag, in deze maand of in deze tijd van het jaar in je dagboek staat. "Wat jij deed" beschrijft per periode wat je zelf deed (gedachten losgelaten, gebaren gestuurd, herinneringen bewaard), in woorden en zonder cijfers, vanwege de regel "nergens tellers". Je opent hem zelf; de app duwt hem niet naar voren. Open vraag: of er toch echte aantallen bij mogen.
+- Dagboek 's avonds: het papier wordt warmer en iets donkerder, alsof er een lampje bij staat; het loopt gelijk op met de schemering. Tekstgrootte en contrast blijven gelijk. Op de eerste en laatste bladzijde is het pijltje dat niet kan weg.
 - Seizoensrandje (5 december 2026): staat standaard uit en is een extra uit het winkeltje.
 - Foto's bij een herinnering (5 december 2026): hooguit drie, zodat je alleen de bijzondere bewaart, zoals in een fotoboek. Wie een gedeelde herinnering accepteert, mag er naast een eigen stuk tekst één foto aan toevoegen.
 - Vragen die iets oproepen (5 december 2026): in het dagboek staat een lijst met vragen die herinneringen losmaken, in drie groepen: eerste keren (huisdier, schooldag, fiets, baantje), mensen (opa en oma van vaders en moeders kant, een juf of meester) en thuis en vroeger. Je kiest een vraag en begint meteen te vertellen. De lijst mag groeien.
@@ -763,4 +764,3 @@ De set voor de demo is compleet: geschilderd in waterverf en gouache, gemaakt me
 - De losse onderdelen worden per stuk uitgeknipt met een achtergrondverwijderaar.
 - Nog te maken: de lente-tuin, en de luchten voor herfst en winter.
 - Later: een professionele tekenaar maakt de definitieve kunst. Deze afbeeldingen dienen dan als stijlvoorbeeld.
-- Dagboek 's avonds: het papier wordt warmer en iets donkerder, alsof er een lampje bij staat; het loopt gelijk op met de schemering. Tekstgrootte en contrast blijven gelijk. Op de eerste en laatste bladzijde is het pijltje dat niet kan weg.
