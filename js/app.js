@@ -134,13 +134,17 @@
     return m >= 8 && m <= 10 ? 'herfst' : m === 11 || m <= 1 ? 'winter' : 'zomer';
   }
   function zetJaargetij() {
-    var j = jaargetij(), eigen = j !== 'zomer';
-    el.scherm.dataset.jaar = j;
+    // Een ander landschap uit het winkeltje (polder, duinen, bos, heide) heeft een eigen lucht en tuin, en nog geen herfst of winter
+    var a = P.stijl.achtergrond || 'eigen', ander = a !== 'eigen';
+    var j = ander ? 'zomer' : jaargetij(), eigen = j !== 'zomer';
+    el.scherm.dataset.jaar = j; el.scherm.dataset.achtergrond = a;
     if (eigen) el.jaarTuin.src = A + 'achtergronden/tuin-' + j + '.jpg';
     el.jaarTuin.style.display = eigen ? '' : 'none';
+    var zet = function (e, naam) { var u = A + 'achtergronden/' + naam + '.jpg'; if (e.getAttribute('src') !== u) e.src = u; };
+    zet(el.dagLucht, 'lucht-' + (ander ? a : 'dag')); zet(el.nachtLucht, 'lucht-' + (ander ? a + '-nacht' : 'nacht'));
+    zet(el.dagTuin, 'tuin-' + (ander ? a : 'dag'));
     // 's Nachts: dezelfde tuin, in het donker
-    var nacht = A + 'achtergronden/tuin-' + (eigen ? j + '-nacht' : 'nacht') + '.jpg';
-    if (el.nachtTuin.getAttribute('src') !== nacht) el.nachtTuin.src = nacht;
+    zet(el.nachtTuin, 'tuin-' + (ander ? a + '-nacht' : eigen ? j + '-nacht' : 'nacht'));
   }
   /* De maan staat zoals ze vannacht echt staat: 0 = nieuwe maan, 0.5 = volle maan. */
   function maanStand(d) {
@@ -1482,6 +1486,14 @@
   }
   /* ---------- Winkeltje: alleen uiterlijk, nooit functies. In de demo is alles gratis te proberen. ---------- */
   var STICKER = { robin: 'dieren/robin', konijn: 'dieren/konijn', vlinder: 'dieren/vlinder', uil: 'dieren/uil', zon: 'weer/zon', ster: 'weer/ster', boog: 'weer/regenboog', paraplu: 'weer/paraplu', blad: 'weer/blad', bloem: 'tuin/bloem', boom: 'tuin/boom', gieter: 'tuin/gieter' };
+  var STICKERSETS = [['basis', Object.keys(STICKER)]];
+  STICKERSETS.push(['tuin', ['gietertje', 'vogelhuisje', 'laarzen', 'appelmand', 'theepot', 'lantaarn']]);
+  STICKERSETS.push(['lente', ['tulpen', 'narcis', 'nestje', 'lammetje', 'bloesem', 'lieveheersbeestje']]);
+  STICKERSETS.push(['zomer', ['aardbei', 'schelp', 'strandbal', 'ijsje', 'zonnebloem', 'bootje']]);
+  STICKERSETS.push(['herfst', ['kastanje', 'paddenstoel', 'eikenblad', 'pompoen', 'egel', 'regenlaarzen']]);
+  STICKERSETS.push(['winter', ['sneeuwvlok', 'wanten', 'kaars', 'dennentak', 'chocomel', 'sneeuwpop']]);
+  STICKERSETS.slice(1).forEach(function (set) { set[1].forEach(function (k) { STICKER[k] = 'stickers/' + k; }); });
+
   function stijl(extra) {
     var a = { 'data-papier': P.stijl.papier, 'data-letter': P.stijl.letter, 'data-lijst': P.stijl.lijst, 'data-omslag': P.stijl.omslag }, k;
     for (k in extra || {}) a[k] = extra[k];
@@ -1492,8 +1504,8 @@
       var g = T.winkel[sleutel];
       return [h('span', { class: 'kopje', style: 'margin-top:8px' }, g.naam),
         h('div', { class: 'wrap' }, g.keuzes.map(function (k) {
-          var aan = P.stijl[sleutel] === k[0];
-          return h('button', { class: 'keuze staal' + (aan ? ' gekozen' : ''), 'aria-pressed': aan ? 'true' : 'false', onclick: function () { G.fx('tik'); P.stijl[sleutel] = k[0]; bewaar(); teken(); } },
+          var aan = (P.stijl[sleutel] || g.keuzes[0][0]) === k[0];
+          return h('button', { class: 'keuze staal' + (aan ? ' gekozen' : ''), 'aria-pressed': aan ? 'true' : 'false', onclick: function () { G.fx('tik'); P.stijl[sleutel] = k[0]; bewaar(); if (sleutel === 'achtergrond') zetJaargetij(); teken(); } },
             k[2] && h('i', { style: 'background:' + k[2] }), k[1], h('small', null, k[3] ? T.winkel.gratis : T.winkel.extra));
         }))];
     };
@@ -1507,9 +1519,13 @@
           h('img', { class: 'foto', src: A + 'achtergronden/tuin-dag.jpg', alt: '' }),
           h('span', { class: 'verhaal' }, T.winkel.proefTekst),
           P.stijl.randje === 'aan' && randje({ datum: '2026-07-01' }))),
+      groep('achtergrond'), h('p', { class: 'klein' }, T.winkel.achtergrondUitleg),
       groep('papier'), groep('letter'), groep('lijst'), groep('omslag'), groep('randje'),
       h('span', { class: 'kopje', style: 'margin-top:8px' }, T.winkel.stickers),
-      h('div', { class: 'stickervel', 'aria-hidden': 'true' }, Object.keys(STICKER).map(function (k) { return h('img', { src: A + STICKER[k] + '.png', alt: '' }); })),
+      STICKERSETS.map(function (set) {
+        return [h('span', { class: 'setkop' }, T.winkel.setNaam[set[0]], h('small', null, set[0] === 'basis' ? T.winkel.gratis : T.winkel.extra)),
+          h('div', { class: 'stickervel', 'aria-hidden': 'true' }, set[1].map(function (k) { return h('img', { src: A + STICKER[k] + '.png', alt: '' }); }))];
+      }),
       h('p', { class: 'klein' }, T.winkel.stickersUitleg),
       h('p', { class: 'klein' }, T.winkel.voet));
   }
@@ -1519,11 +1535,13 @@
       h('div', { class: 'vel', 'data-rol': 'sticker' },
         h('span', { class: 'titel', style: 'font-size:24px' }, T.winkel.kiesSticker),
         h('span', { class: 'uitleg' }, T.winkel.stickerUitleg),
-        h('div', { class: 'stickervel' }, Object.keys(STICKER).map(function (k) {
-          return h('button', { class: 'plakker', 'aria-label': T.winkel.stickerNaam[k], onclick: function () {
-            G.fx('tik'); var l = P.stickers[id] || []; if (l.length < 6) l.push(k); P.stickers[id] = l; bewaar(); dicht();
-          } }, h('img', { src: A + STICKER[k] + '.png', alt: '' }));
-        })),
+        STICKERSETS.map(function (set) {
+          return [h('span', { class: 'setkop' }, T.winkel.setNaam[set[0]]), h('div', { class: 'stickervel' }, set[1].map(function (k) {
+            return h('button', { class: 'plakker', 'aria-label': T.winkel.stickerNaam[k], onclick: function () {
+              G.fx('tik'); var l = P.stickers[id] || []; if (l.length < 6) l.push(k); P.stickers[id] = l; bewaar(); dicht();
+            } }, h('img', { src: A + STICKER[k] + '.png', alt: '' }));
+          }))];
+        }),
         h('button', { class: 'tekstknop', onclick: dicht }, T.vast.annuleren)));
   }
   function laagHulp(vers) {
@@ -1558,9 +1576,9 @@
     el.scherm = document.getElementById('scherm');
     var tegel = function (naam, top, nacht) { return h('img', { class: 'tegel' + (nacht ? ' nachttegel' : ''), src: A + 'achtergronden/' + naam + '.jpg', alt: '', style: 'top:' + top + 'px' }); };
     el.wereld = h('div', { id: 'wereld' },
-      tegel('lucht-dag', 0), el.nachtLucht = tegel('lucht-nacht', 0, true),
+      el.dagLucht = tegel('lucht-dag', 0), el.nachtLucht = tegel('lucht-nacht', 0, true),
       el.jaarLucht = h('div', { id: 'jaarlucht', 'aria-hidden': 'true' }),
-      tegel('tuin-dag', 844), el.jaarTuin = h('img', { class: 'tegel', alt: '', style: 'top:844px;display:none' }), el.nachtTuin = tegel('tuin-nacht', 844, true),
+      el.dagTuin = tegel('tuin-dag', 844), el.jaarTuin = h('img', { class: 'tegel', alt: '', style: 'top:844px;display:none' }), el.nachtTuin = tegel('tuin-nacht', 844, true),
       h('div', { id: 'naad', 'aria-hidden': 'true' }),
       el.schemer = h('div', { id: 'schemer', 'aria-hidden': 'true' }),
       el.tint = h('div', { id: 'tint', 'aria-hidden': 'true' }), el.regen = h('div', { id: 'regen', 'aria-hidden': 'true' }),

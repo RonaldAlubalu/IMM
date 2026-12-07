@@ -27,7 +27,7 @@ window.TEKST = {
   },
   winkel: {
     titel: 'Winkeltje',
-    kort: 'Papier, lijstjes, omslag en stickers',
+    kort: 'Landschap, papier, omslag en stickers',
     uitleg: 'Hier kies je hoe je dagboek eruitziet. Het verandert niets aan wat de app kan. In deze demo kun je alles gratis proberen.',
     gratis: 'gratis', extra: 'extra',
     proefDatum: 'Zomer 1974', proefTitel: 'Een voorbeeld', proefTekst: 'Zo ziet een bladzijde in je dagboek eruit.',
@@ -37,6 +37,9 @@ window.TEKST = {
     lijst: { naam: 'Lijstje om je foto\'s', keuzes: [['wit', 'Wit randje', '#FFFFFF', true], ['hout', 'Hout', '#B08456'], ['instant', 'Instantfoto', '#FFFFFF'], ['goud', 'Goudkleurig', '#D9BC6C']] },
     omslag: { naam: 'Kleur van de omslag', keuzes: [['rood', 'Rood', '#A8322C', true], ['blauw', 'Blauw', '#2F4A6B'], ['groen', 'Groen', '#3F6B4F'], ['oker', 'Oker', '#A9772B']] },
     randje: { naam: 'Seizoensrandje', keuzes: [['uit', 'Uit', '', true], ['aan', 'Aan', '']] },
+    achtergrond: { naam: 'Landschap', keuzes: [['eigen', 'Tuin', '#BFE3B4', true], ['polder', 'Polder', '#A9CFA0'], ['duinen', 'Duinen', '#EAD9B0'], ['bos', 'Bos', '#8DB48A'], ['heide', 'Heide', '#B99AC0']] },
+    achtergrondUitleg: 'Een ander landschap verandert de lucht en de tuin. Je bankje, je dagboek en je plantjes blijven waar ze zijn.',
+    setNaam: { basis: 'Van de tuin', tuin: 'Rond het huis', lente: 'Lente', zomer: 'Zomer', herfst: 'Herfst', winter: 'Winter' },
     stickers: 'Stickers',
     stickersUitleg: 'Plak ze op een bladzijde met de knop "Sticker plakken".',
     voet: 'Prijzen zijn nog niet bepaald. Muntjes zijn niet te koop en je koopt er hier niets mee. Grote letters en goed contrast zijn altijd gratis.',
@@ -44,7 +47,7 @@ window.TEKST = {
     kiesSticker: 'Kies een sticker',
     stickerUitleg: 'Hij komt onderaan de bladzijde. Tik later op een sticker om hem weer weg te halen.',
     stickerWeg: 'Sticker weghalen: {naam}',
-    stickerNaam: { robin: 'roodborstje', konijn: 'konijn', vlinder: 'vlinder', uil: 'uil', zon: 'zon', ster: 'ster', boog: 'regenboog', paraplu: 'paraplu', blad: 'blad', bloem: 'bloem', boom: 'boom', gieter: 'gieter' }
+    stickerNaam: { robin: 'roodborstje', konijn: 'konijn', vlinder: 'vlinder', uil: 'uil', zon: 'zon', ster: 'ster', boog: 'regenboog', paraplu: 'paraplu', blad: 'blad', bloem: 'bloem', boom: 'boom', gieter: 'gieter', gietertje: 'oude gieter', vogelhuisje: 'vogelhuisje', laarzen: 'groene laarzen', appelmand: 'mand met appels', theepot: 'theepot', lantaarn: 'lantaarn', tulpen: 'tulpen', narcis: 'narcis', nestje: 'nestje', lammetje: 'lammetje', bloesem: 'bloesem', lieveheersbeestje: 'lieveheersbeestje', aardbei: 'aardbei', schelp: 'schelp', strandbal: 'strandbal', ijsje: 'ijsje', zonnebloem: 'zonnebloem', bootje: 'papieren bootje', kastanje: 'kastanje', paddenstoel: 'paddenstoel', eikenblad: 'eikenblad', pompoen: 'pompoen', egel: 'egel', regenlaarzen: 'gele laarzen', sneeuwvlok: 'sneeuwvlok', wanten: 'wanten', kaars: 'kaars', dennentak: 'dennentak', chocomel: 'warme chocolademelk', sneeuwpop: 'sneeuwpop' }
   },
   vragen: {
     titel: 'Vragen die iets oproepen',

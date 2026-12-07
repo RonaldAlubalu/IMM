@@ -299,6 +299,8 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 .stickervel{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .stickervel>*{aspect-ratio:1;min-width:0}
 [data-rol=sticker] .stickervel{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.setkop{display:flex;align-items:baseline;gap:10px;margin-top:6px;font-size:15px;font-weight:700;color:var(--bruin)}
+.setkop small{font-size:13px;font-weight:700;opacity:.75}
 .keuze.staal{display:flex;align-items:center;gap:8px;padding:6px 14px;min-height:52px}
 .keuze.staal i{width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 0 3px rgba(90,81,66,.35)}
 .keuze.staal small{font-size:13px;font-weight:700;opacity:.75}

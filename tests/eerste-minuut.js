@@ -299,11 +299,25 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: /^Blauw/ }).first().click();
     await page.getByRole('button', { name: /^Hout/ }).click();
     await page.getByRole('button', { name: /^Groen/ }).last().click();
+    // Een ander landschap: lucht en tuin wisselen, ook 's nachts
+    await page.getByRole('button', { name: /^Polder/ }).click();
+    ok('winkeltje: polder als landschap', await page.locator('#wereld').evaluate((w) => { const u = [...w.querySelectorAll('img.tegel')].map((i) => i.getAttribute('src')).join(' '); return ['lucht-polder.jpg', 'lucht-polder-nacht.jpg', 'tuin-polder.jpg', 'tuin-polder-nacht.jpg'].every((n) => u.includes(n)); }));
+    ok('winkeltje: stickersetjes per jaargetij', await page.locator('[data-rol=winkel] .setkop').count() === 6 && await page.locator('[data-rol=winkel] .stickervel img').count() === 42);
     await page.locator('[data-rol=winkel]').evaluate((e) => { e.scrollTop = 0; });
     await foto('9-winkeltje-boven');
     await page.locator('[data-rol=winkel]').evaluate((e) => { e.scrollTop = 9999; });
     await foto('9-winkeltje');
     await page.getByRole('button', { name: 'Sluiten' }).click();
+    await page.getByRole('button', { name: 'Tuin', exact: true }).click();
+    await page.waitForTimeout(1300);
+    await foto('9-tuin-polder');
+    await page.getByRole('button', { name: 'Menu en account' }).click();
+    await page.getByRole('button', { name: /^Winkeltje/ }).click();
+    await page.getByRole('button', { name: /^Tuin/ }).click();
+    ok('winkeltje: terug naar de eigen tuin', await page.locator('#wereld').evaluate((w) => [...w.querySelectorAll('img.tegel')].some((i) => i.getAttribute('src').endsWith('tuin-dag.jpg'))));
+    await page.getByRole('button', { name: 'Sluiten' }).click();
+    await page.getByRole('button', { name: 'Lucht', exact: true }).click();
+    await page.waitForTimeout(1200);
     await page.getByRole('button', { name: 'Dagboek', exact: true }).click();
     ok('winkeltje: papier en omslag zijn toegepast', await page.locator('#dagboek').evaluate((e) => e.dataset.papier === 'blauw' && e.dataset.omslag === 'groen' && e.dataset.lijst === 'hout'));
     await page.getByRole('button', { name: 'Meer…' }).click();
