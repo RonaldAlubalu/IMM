@@ -839,6 +839,40 @@ The same illustration, but replace the rolling hills with gently rolling heathla
 
 Voor de duinen bestaat de luchttegel al (variant met duinen en zee, hierboven).
 
+### Stickersetjes per jaargetij (7 december 2026)
+
+Eén vel per setje, zes stickers. De grijsblauwe achtergrond is nodig om ze goed los te kunnen knippen. Geef een bestaande sticker (bijvoorbeeld het roodborstje) mee als stijlvoorbeeld.
+
+Basis, voor elk setje:
+
+```text
+A sticker sheet with six separate small objects, arranged in a grid of two rows of three with clear empty space between them, on a plain flat grey-blue background (#B8C2CC). Hand-painted watercolour and gouache, like a classic hand-drawn animated film: soft visible brushstrokes, warm natural light, soft pastel colours, calm and gentle. Each object is complete, not cropped, with no shadow on the background, no outline, no white border, no text, no labels. The six objects are: [LIST].
+```
+
+Herfst, in plaats van [LIST]:
+
+```text
+a shiny brown chestnut in its half-open husk, a red-and-white toadstool, an orange oak leaf, a small orange pumpkin, a little hedgehog curled up, a pair of yellow rain boots
+```
+
+Winter:
+
+```text
+a single soft snowflake, a pair of red knitted mittens, a small lit candle in a holder, a pine branch with a pine cone, a steaming mug of hot chocolate, a small friendly snowman
+```
+
+Lente:
+
+```text
+a bunch of three tulips, a yellow daffodil, a small bird's nest with three pale blue eggs, a little lamb, a branch of pink blossom, a ladybird on a leaf
+```
+
+Zomer:
+
+```text
+a strawberry, a seashell, a striped beach ball, an ice cream cone, a sunflower, a paper boat
+```
+
 Tegel 2, variant met schommel:
 
 ```text
