@@ -123,6 +123,51 @@ Verdienen, richting waar nu aan gedacht wordt:
 - Het gedrukte boek, waarin de gekozen lijstjes, kleuren en stickers meegedrukt worden.
 - Prijzen zijn nog niet bepaald.
 
+### Kosten en inkomsten (opgezocht op 7 december 2026)
+
+Let op: de prijzen komen uit vergelijkingssites en blogs, niet van de prijspagina's van de aanbieders zelf, en die bronnen spreken elkaar soms tegen. Het zijn orden van grootte. Vóór we een prijs kiezen, controleren we elk getal bij de aanbieder.
+
+| Kosten | Wat gevonden is | Wat dat betekent |
+| --- | --- | --- |
+| Opslag in de EU (foto's, stem) | Ongeveer € 7 tot € 16 per 1.000 GB per maand (Hetzner, Scaleway) | Een gebruiker met 5 GB kost ongeveer € 0,40 tot € 1 per jaar |
+| Spraak naar tekst | Ongeveer $ 0,003 tot $ 0,016 per minuut | 10 minuten inspreken per maand kost ongeveer € 0,30 tot € 1,80 per jaar |
+| Vertalen | Ongeveer $ 20 tot $ 25 per miljoen tekens (Google, DeepL) | Een wolkje van 100 tekens in 5 talen kost ongeveer 1 cent, als we elke vertaling één keer maken en bewaren |
+| E-mail voor inlogcodes | Ongeveer $ 10 tot $ 15 per maand voor 10.000 mails | Ongeveer 0,1 cent per inlogcode |
+| Appwinkels | Ongeveer 15% voor kleine ontwikkelaars (Apple en Google) | Gaat van elke betaling in de app af; de regels in de EU zijn in 2026 in beweging |
+| Beveiligingstest | Internationaal ongeveer € 4.000 tot € 30.000 per platform; geen Nederlandse prijs gevonden | Eenmalig vóór de start; offertes opvragen |
+| Moderatie van wolkjes | Niet op te zoeken: mensenwerk | Waarschijnlijk de grootste doorlopende post |
+| Btw | 21% in Nederland | Zit in de prijs die de gebruiker betaalt |
+
+Wat hieruit volgt:
+
+- Vertalen is de post om op te letten. Vertalen we elk wolkje opnieuw voor elke lezer, dan kost één actieve lezer al snel meer dan € 10 per jaar. Vertalen we elk wolkje één keer per taal en bewaren we dat, dan is het ongeveer een cent per geschreven wolkje.
+- Opslag en spraak zijn per gebruiker klein: samen ongeveer € 1 tot € 3 per jaar voor iemand die veel foto's en stem gebruikt.
+- De vaste kosten (moderatie, jurist, beveiligingstest, servers) bepalen hoeveel betalende gebruikers nodig zijn.
+
+Rekenvoorbeeld bij een jaarabonnement van € 12 (een voorbeeldprijs, geen besluit):
+
+| Stap | Bedrag |
+| --- | --- |
+| Gebruiker betaalt | € 12,00 |
+| Zonder 21% btw | ongeveer € 9,90 |
+| Na ongeveer 15% voor de appwinkel | ongeveer € 8,40 |
+| Na opslag en spraak (ongeveer € 1 tot € 3) | ongeveer € 5,40 tot € 7,40 |
+
+Bij € 5.000 vaste kosten per jaar (een aanname) zijn dat ongeveer 700 tot 900 abonnees.
+
+Wat er in het jaarabonnement kan zitten (voorstel, nog niet besloten): back-up van foto's en stem, samen een dagboek met partner of familie, stemmen bewaren, het dagboek nalaten aan een naaste, alle extra's uit het winkeltje, en korting op het gedrukte boek. Niet in het abonnement: muntjes, meer wolkjes en alles rond toegankelijkheid.
+
+Laagdrempelig verdienen, ideeën voor het winkeltje (voorstel, nog niet besloten):
+
+- Losse extra's voor een klein bedrag (ongeveer € 0,99 tot € 2,99): een omslag, een soort papier, een setje stickers, een randje.
+- Stickersetjes per jaargetij of feestdag.
+- "Trakteer op een kopje thee": een vrijwillige bijdrage van bijvoorbeeld € 1, € 3 of € 5, zonder dat je er iets voor terugkrijgt. Past bij de theekopjes op het bankje.
+- Eén herinnering als gedrukte kaart of klein prentje, goedkoper dan een heel boek.
+- De pdf in hoge kwaliteit als losse aankoop, voor wie geen boek wil.
+- Een boek of een jaarabonnement cadeau doen aan iemand anders.
+
+Bronnen: [opslag](https://sliplane.io/blog/cheap-object-storage-providers-europe), [opslag, vergelijking](https://www.nodion.com/en/blog/2611-european-s3-object-storage/), [spraak naar tekst, Google](https://cloud.google.com/speech-to-text/pricing?authuser=1), [spraak naar tekst, vergelijking](https://convertaudiototext.com/blog/speech-to-text-api-pricing-2026), [vertalen](https://chatscontrol.com/blog/translation-api-pricing-2026-deepl-google-azure), [appwinkels](https://payments-playbook.com/guides/app-store-fees), [appwinkels in de EU](https://blog.funnelfox.com/apple-app-store-fees-2026-eu-dma/), [e-mail](https://automationatlas.io/answers/postmark-pricing-explained-2026/), [beveiligingstest](https://www.stingrai.io/blog/mobile-app-penetration-testing-cost-2026).
+
 Afdrukken via een drukker met een koppeling, zonder afspraken met een winkelketen:
 
 | Drukker | Wat het biedt |
