@@ -23,7 +23,7 @@ Een rustige app in één getekend landschap: een **lucht** waar anonieme gedacht
 - Tips en hints vervagen vanzelf.
 
 **Geen oordeel**
-- Nergens tellers, likes, weergaven of ranglijsten. "Alles mag er zijn."
+- Nergens tellers, likes, weergaven of ranglijsten. "Alles mag er zijn." Enige uitzondering (eigenaar, 7 december 2026): de Terugblik in het dagboek toont echte getallen, alleen aan jezelf.
 - Gebaren bij een wolkje (regenboog, zonnestraal, paraplu, ik ook): één per wolkje, opnieuw tikken haalt het weg.
 
 **Privacy**

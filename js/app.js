@@ -211,7 +211,8 @@
     });
   }
   function binnen(i, duur, ver) {
-    return 'waai ' + (2 + i * 0.5) + 's ease-out both, ' + (ver ? 'drijfver ' : 'drijf ') + duur + 's ease-in-out ' + (2 + i * 0.5) + 's infinite alternate';
+    var komt = S.traag ? 10 + i * 1.6 : 2 + i * 0.5; // vanzelf komen ze rustig aandrijven; na een windvlaag snel
+    return 'waai ' + komt + 's ' + (S.traag ? 'cubic-bezier(.2,.5,.3,1)' : 'ease-out') + ' both, ' + (ver ? 'drijfver ' : 'drijf ') + duur + 's ease-in-out ' + komt + 's infinite alternate';
   }
   function maakWolk(w, animatie) {
     var b = h('button', { class: 'kaal wolk' + (S.weg[w.id] || w.verborgen ? ' weg' : ''), style: 'left:' + w.left + 'px;width:' + w.w + 'px;height:' + w.h + 'px;animation:' + animatie, onclick: function () { openWolk(w); } },
@@ -232,7 +233,7 @@
   function bouwDek(metWind) {
     var dek = el.dek; dek.textContent = '';
     var d = S.deck % 3, storm = S.weer === 'storm', vast = function (n) { return metWind && S.weer !== 'windstil' ? n : 'none'; };
-    S.dek = dekLijst();
+    S.dek = dekLijst(); S.dekSinds = Date.now();
     // Wolkjes van ver weg: klein, vaag, met drie puntjes
     // Ze zoeken een plek waar niets voor hangt, anders raak je ze kwijt achter een grote wolk
     var bezet = S.dek.filter(function (w) { return !w.verborgen; }).map(function (w) { return [w.left - 6, w.top, w.w + 46, w.h]; });
@@ -272,8 +273,31 @@
     S.dek.forEach(function (w, i) { dek.appendChild(maakWolk(w, vast(binnen(i, 22)))); }); // allemaal even snel: zo schuiven ze niet over elkaar
     zetY();
   }
-  function vlaag(kost) {
+  /* Vanzelf verversen: de wolken drijven rustig het beeld uit en er drijven nieuwe binnen. De windknop doet hetzelfde, maar snel. */
+  function nieuwDek(traag) {
+    // Niet alles is nieuw: een wolkje dat nog niet is opgelost, kan terugkomen
+    var over = S.dek.filter(function (w) { return !S.weg[w.id] && !w.verborgen && w.id.charAt(0) === 'c'; });
+    var t = over.length && Math.random() < 0.7 ? over[Math.floor(Math.random() * over.length)] : null;
+    S.terug = t ? { slot: Math.floor(Math.random() * 4), id: t.id, k: t.k, meta: t.meta, tekst: t.tekst } : null;
+    S.deck++; S.vlaag = false; el.bries.textContent = '';
+    S.traag = !!traag; bouwDek(true); S.traag = false;
+  }
+  function houPlek(b) { // begin waar het wolkje nu hangt, zodat het niet verspringt
+    var c = getComputedStyle(b), m = c.transform.match(/matrix\(([^)]+)\)/), d = m ? m[1].split(',') : [];
+    b.style.setProperty('--x0', (parseFloat(d[4]) || 0) + 'px'); b.style.setProperty('--y0', (parseFloat(d[5]) || 0) + 'px'); b.style.setProperty('--o0', c.opacity);
+  }
+  function drijfUit() {
     if (S.vlaag) return;
+    S.vlaag = 'traag';
+    Array.prototype.forEach.call(el.dek.children, function (b, i) {
+      houPlek(b);
+      b.style.animation = 'zweefuit 14s cubic-bezier(.45,0,.8,.6) ' + (i % 5) * 1.3 + 's both';
+    });
+    klokken.drijf = setTimeout(function () { klokken.drijf = 0; nieuwDek(true); }, 19500);
+  }
+  function vlaag(kost) {
+    if (S.vlaag === true) return;
+    clearTimeout(klokken.drijf); klokken.drijf = 0; // de knop versnelt het wegdrijven
     if (kost) {
       if (P.munten < 1) { bericht(T.wolk.geenMuntjeWind); return; }
       P.munten -= kost; bewaar();
@@ -282,15 +306,9 @@
     el.bries.textContent = '';
     el.bries.appendChild(h('img', { src: A + 'weer/windlijn.png', alt: '', style: 'top:' + sy(200) + 'px;width:280px;animation:bries 1.7s ease-in-out both' }));
     el.bries.appendChild(h('img', { src: A + 'weer/windlijn.png', alt: '', style: 'top:' + sy(430) + 'px;width:210px;animation:bries 1.6s ease-in-out .25s both' }));
-    Array.prototype.forEach.call(el.dek.children, function (b, i) { b.style.animation = 'uit 1.5s ease-in ' + (i % 4) * 0.12 + 's both'; });
+    Array.prototype.forEach.call(el.dek.children, function (b, i) { houPlek(b); b.style.animation = 'uit 1.5s ease-in ' + (i % 4) * 0.12 + 's both'; });
     tekenVast();
-    setTimeout(function () {
-      // Niet alles is nieuw: een wolkje dat nog niet is opgelost, kan terugkomen
-      var over = S.dek.filter(function (w) { return !S.weg[w.id] && !w.verborgen && w.id.charAt(0) === 'c'; });
-      var t = over.length && Math.random() < 0.7 ? over[Math.floor(Math.random() * over.length)] : null;
-      S.terug = t ? { slot: Math.floor(Math.random() * 4), id: t.id, k: t.k, meta: t.meta, tekst: t.tekst } : null;
-      S.deck++; S.vlaag = false; el.bries.textContent = '';
-      bouwDek(true);
+    setTimeout(function () { nieuwDek(false);
     }, 1900);
   }
   function rustig() {
@@ -1588,7 +1606,7 @@
     if (weggedreven) bericht(T.wolk.weggedreven); else if (nieuweDag) bericht(T.wolk.nieuweDag);
     window.addEventListener('resize', maat);
     setInterval(zetTijd, 60000);
-    setInterval(function () { if (rustig()) vlaag(0); }, 40000);
+    setInterval(function () { if (rustig() && !S.vlaag && Date.now() - (S.dekSinds || 0) > 55000) drijfUit(); }, 5000);
   }
 
   document.addEventListener('DOMContentLoaded', start);

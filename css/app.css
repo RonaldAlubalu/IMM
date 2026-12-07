@@ -407,7 +407,8 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 @keyframes drijfver{from{transform:translateX(0)}to{transform:translateX(13px)}}
 @keyframes deining{0%{scale:1}45%{scale:1.07}100%{scale:1.03}}
 @keyframes waai{0%{transform:translateX(-430px);opacity:.12}45%{opacity:.5}100%{transform:translateX(0)}}
-@keyframes uit{from{transform:translateX(0);opacity:1}to{transform:translateX(470px) translateY(-24px);opacity:0}}
+@keyframes zweefuit{0%{transform:translate(var(--x0,0),var(--y0,0));opacity:var(--o0,1)}78%{opacity:.8}100%{transform:translate(470px,-14px);opacity:0}}
+@keyframes uit{from{transform:translate(var(--x0,0),var(--y0,0));opacity:var(--o0,1)}to{transform:translateX(470px) translateY(-24px);opacity:0}}
 @keyframes bries{0%{transform:translateX(-240px);opacity:0}25%{opacity:1}100%{transform:translateX(480px);opacity:0}}
 @keyframes stijg{from{transform:translateY(240px);opacity:0}to{transform:translateY(0);opacity:1}}
 @keyframes rijs{from{transform:translateY(240px);opacity:0}to{transform:translateY(0);opacity:1}}
