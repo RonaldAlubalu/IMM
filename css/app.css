@@ -358,6 +358,9 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 .sprong{position:absolute;inset:0;z-index:2}
 .hoofdstuk{min-height:60px;flex-shrink:0;padding:8px 16px;border:0;border-bottom:2px dotted #D9CDB2;background:none;display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-align:left;font-family:Lora,Georgia,serif;font-size:21px;font-weight:600;color:var(--lei-donker)}
 .hoofdstuk.regel{min-height:56px;font-size:19px;font-weight:500}
+.hoofdstuk.regel.af{align-items:center}
+.hoofdstuk.regel.af>span:first-child{opacity:.72}
+.vinkje{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:#DDE7CF;color:#4F6B45;display:flex;align-items:center;justify-content:center}
 /* Inhoud: zes zachte tegels, daaronder een rustige lijst */
 .tegels{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex-shrink:0}
 .tegelknop{min-height:104px;padding:10px 8px 12px;border:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;font-family:Lora,Georgia,serif;font-size:19px;font-weight:600;color:var(--lei-donker);border-radius:28px 22px 30px 20px/22px 30px 20px 28px;background:radial-gradient(120% 150% at 28% 18%,rgba(191,217,236,.75),rgba(191,217,236,.3))}

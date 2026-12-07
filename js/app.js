@@ -33,6 +33,7 @@
     return e;
   }
   var IC = {
+    vink: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     mens: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
     wind: '<path d="M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h6"/>',
     boek: '<path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M9 4v16"/>',
@@ -608,6 +609,8 @@
         e.y = heeftJaar ? jaar + n : n;
         e.label = vul(T.dagboek.ikWas, { leeftijd: e.leeftijd }) + (heeftJaar ? vul(T.dagboek.rond, { jaar: Math.round(e.y) }) : '');
         e.wanneer = heeftJaar ? vul(T.dagboek.rondJaar, { jaar: Math.round(e.y) }) : vul(T.dagboek.ongeveer, { leeftijd: e.leeftijd });
+      } else if (e.vroeger) {
+        e.y = -1; e.label = e.kaal = T.dagboek.vroeger; e.wanneer = T.dagboek.vroegerKort;
       } else {
         var d = new Date((e.datum || vandaag()) + 'T12:00:00');
         e.y = d.getFullYear() + d.getMonth() / 12 + d.getDate() / 400;
@@ -677,7 +680,9 @@
     var f = S.f, m = { id: nieuwId('n'), tekst: f.tekst.trim(), plek: f.plek.trim(), wie: Object.keys(f.wie).filter(function (k) { return f.wie[k]; }), foto: f.fotos[0] || '', meer: f.fotos.slice(1), bijschrift: f.bijschrift.trim() };
     if (f.wanneer === 'leeftijd') m.leeftijd = f.leeftijd.trim() || T.bewaar.jong;
     else if (f.wanneer === 'jaar' && /^(1[89]|20)[0-9]{2}$/.test(f.jaar) && +f.jaar <= new Date().getFullYear()) { m.datum = f.jaar + '-07-01'; m.alleenJaar = true; }
-    else { m.datum = f.datum || vandaag(); m.speciaal = f.wanneer === 'dag' && f.speciaal; }
+    else if (f.wanneer === 'jaar') m.vroeger = true;
+    else { m.datum = f.datum || vandaag(); m.speciaal = f.speciaal; }
+    if (f.vraag) m.vraag = f.vraag;
     m.zicht = f.zicht; m.slot = f.slot && f.zicht === 'ik';
     m.titel = f.titel.trim() || (m.speciaal ? T.bewaar.specialeTitel : T.bewaar.nieuweTitel);
     m.gemaakt = Date.now(); P.momenten.push(m); daad('moment');
@@ -960,6 +965,7 @@
   /* Hoofdstukbladen: een rustig tussenblad waar een nieuwe tijd van je leven begint */
   function hoofdstukVan(m) {
     var jaar = parseInt(P.geboorte, 10), heeftJaar = jaar > 1880 && jaar < 2030, n = m.leeftijd ? m.y - (heeftJaar ? jaar : 0) : heeftJaar ? m.y - jaar : 99;
+    if (m.vroeger) return T.hoofdstuk.vroeger;
     if (n < 12) return T.hoofdstuk.kind;
     if (n < 20) return T.hoofdstuk.jeugd;
     if (m.leeftijd && !heeftJaar) return T.hoofdstuk.later;
@@ -1207,7 +1213,11 @@
       h('span', { class: 'uitleg' }, T.vragen.uitleg),
       T.vragen.groepen.map(function (g) {
         return [h('span', { class: 'kopje', style: 'margin-top:10px' }, g.naam), g.vragen.map(function (v) {
-          return h('button', { class: 'hoofdstuk regel', onclick: function () { S.sprong = ''; beginSchrijven('dagboek'); S.f.vraag = v[0]; S.f.titel = v[1]; S.f.wanneer = 'jaar'; teken(true); } }, h('span', null, v[0]));
+          var af = P.momenten.filter(function (m) { return m.vraag === v[0] && !P.weg[m.id] && !P.begraven[m.id]; })[0];
+          return h('button', { class: 'hoofdstuk regel' + (af ? ' af' : ''), 'aria-label': af ? v[0] + ' ' + T.vragen.af : null, onclick: function () {
+            if (af) { S.sprong = ''; S.naar = af.id; S.sla = 'n'; G.fx('papier'); teken(true); return; }
+            S.sprong = ''; beginSchrijven('dagboek'); S.f.vraag = v[0]; S.f.titel = v[1]; S.f.wanneer = 'jaar'; teken(true);
+          } }, h('span', null, v[0]), af ? h('span', { class: 'vinkje', 'aria-hidden': 'true' }, ic('vink', 18, 2.4)) : null);
         })];
       }));
   }

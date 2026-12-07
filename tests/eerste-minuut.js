@@ -265,6 +265,21 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: 'Opslaan in het dagboek' }).click();
     ok('vraag: op de bladzijde staat alleen het jaar', await tekst('Mijn eerste huisdier').isVisible() && (await page.locator('.bladzijde .etiket').first().innerText()).trim() === '1984');
     await foto('8-vraag-bladzijde');
+    // Beantwoorde vraag krijgt een zacht vinkje en opent de bladzijde; een leeg jaar wordt "Ergens vroeger"
+    await page.getByRole('button', { name: 'Inhoud' }).click();
+    await page.getByRole('button', { name: 'Vragen', exact: true }).click();
+    ok('vraag: beantwoorde vraag heeft een vinkje', await page.locator('.hoofdstuk.regel.af .vinkje').count() === 1);
+    await foto('8-vragen-vinkje');
+    await page.getByRole('button', { name: /^Wat was je eerste huisdier/ }).click();
+    ok('vraag: tik op een beantwoorde vraag opent de bladzijde', await tekst('Een zwart katje dat Moortje heette.').isVisible());
+    await page.getByRole('button', { name: 'Inhoud' }).click();
+    await page.getByRole('button', { name: 'Vragen', exact: true }).click();
+    await page.getByRole('button', { name: 'Wat was je eerste fiets?' }).click();
+    await page.locator('#schrijfveld').fill('Een blauwe met zijwieltjes.');
+    await page.getByRole('button', { name: 'Bewaren in het dagboek' }).click();
+    await page.getByRole('button', { name: 'Opslaan in het dagboek' }).click();
+    ok('vraag: zonder jaar staat er "Ergens vroeger"', await tekst('Een blauwe met zijwieltjes.').isVisible() && (await page.locator('.bladzijde .etiket').first().innerText()).trim().toLowerCase() === 'ergens vroeger');
+    await foto('8-vraag-vroeger');
     await page.getByRole('button', { name: 'Sluiten' }).click();
     // Winkeltje: papier en omslag kiezen, en een sticker plakken
     await page.getByRole('button', { name: 'Menu en account' }).click();

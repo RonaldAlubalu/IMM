@@ -52,6 +52,7 @@ window.TEKST = {
     kort: 'om op weg te komen',
     uitleg: 'Kies een vraag en vertel wat er bij je opkomt. Het hoeft niet te kloppen en niet af te zijn.',
     hulp: 'Weet je niet waar je moet beginnen? Kies een vraag',
+    af: '(al beantwoord, tik om te lezen)',
     groepen: [
       { naam: 'Eerste keren', vragen: [
         ['Wat was je eerste huisdier?', 'Mijn eerste huisdier'],
@@ -86,7 +87,7 @@ window.TEKST = {
     mensen: [['Bram', 'Mijn buurjongen van vroeger'], ['Corrie', 'Mijn tante'], ['Dirk', 'Collega van het eerste uur'], ['Els', 'Mijn beste vriendin'], ['Frans', 'Mijn oom'], ['Greet', 'Buurvrouw'], ['Henk', 'Mijn vader'], ['Ineke', 'Mijn moeder'], ['Jan', 'Mijn broer'], ['Karin', 'Vriendin van de middelbare school'], ['Leo', 'Trainer bij de voetbal'], ['Marja', 'Mijn schoonzus'], ['Nico', 'Mijn neef'], ['Oma Truus', 'Mijn oma van moeders kant'], ['Piet', 'De melkboer'], ['Ria', 'Juf van groep drie'], ['Sjaak', 'Studievriend'], ['Tineke', 'Mijn nicht'], ['Wim', 'Mijn schoonvader'], ['Yvonne', 'Collega']],
     titels: ['Zomer aan zee', 'De eerste schooldag', 'Verhuizen', 'Op de fiets naar oma', 'Kerst thuis', 'Een nieuw baantje', 'De schoolreis', 'Schaatsen op de sloot', 'Het buurtfeest', 'Kamperen in de regen', 'Mijn verjaardag', 'De bruiloft', 'Een dag in de stad', 'De oude auto', 'Appels plukken', 'Het concert', 'Sneeuw in april', 'De lange wandeling', 'Koninginnedag', 'Samen koken']
   },
-  hoofdstuk: { kind: 'Kindertijd', jeugd: 'Jeugd', later: 'Later', jaren: 'De jaren {tien}' },
+  hoofdstuk: { kind: 'Kindertijd', jeugd: 'Jeugd', later: 'Later', vroeger: 'Ergens vroeger', jaren: 'De jaren {tien}' },
   lint: { inhoud: 'Hier ligt je leeslint', leg: 'Leg het leeslint hier', hier: 'Het leeslint ligt hier. Tik om het weg te halen.', gelegd: 'Het leeslint ligt hier. Hier gaat je dagboek de volgende keer open.', weg: 'Het leeslint is weggehaald' },
   omslag: { open: 'Dagboek openen', van: 'van {naam}', zonderNaam: 'van mij', tik: 'Tik om te openen', naamVeld: 'Je naam, voor op je dagboek' },
   sjabloon: {
@@ -204,7 +205,7 @@ window.TEKST = {
     weetJaar: 'Ik weet het jaar',
     welkJaar: 'In welk jaar was dit?',
     welkJaarPlek: 'Bijvoorbeeld: 1984',
-    welkJaarUitleg: 'Weet je het niet precies? Een jaar is genoeg.',
+    welkJaarUitleg: 'Een jaar is genoeg. Weet je het niet? Laat het leeg, dan staat er "Ergens vroeger".',
     leeftijd: 'Ongeveer mijn leeftijd',
     datum: 'Datum',
     speciaal: 'Dit is een speciale dag voor mij',
@@ -332,6 +333,8 @@ window.TEKST = {
     ikWas: 'Ik was ongeveer {leeftijd}',
     rond: ' · rond {jaar}',
     rondJaar: 'Rond {jaar}',
+    vroeger: 'Ergens vroeger',
+    vroegerKort: 'Vroeger',
     ongeveer: 'Ongeveer {leeftijd}',
     waarWasJe: ' · Waar was je toen?',
     speciaal: ' · speciale dag',
