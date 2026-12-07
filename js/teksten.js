@@ -11,20 +11,19 @@ window.TEKST = {
     nietsVandaag: 'Bij deze tijd van het jaar staat er nog niets in je dagboek.',
     periode: 'Wat jij deed',
     per: { maand: 'Deze maand', jaar: 'Dit jaar', alles: 'Alles' },
-    vaak: ['één keer', 'een paar keer', 'meerdere keren', 'vaak'],
-    zin: {
-      wolk: 'Je liet {vaak} een gedachte los als wolkje.',
-      boog: 'Je stuurde {vaak} een regenboog.',
-      zon: 'Je stuurde {vaak} een zonnestraal.',
-      paraplu: 'Je schuilde {vaak} met iemand onder de paraplu.',
-      ikook: 'Je zei {vaak} "ik ook".',
-      moment: 'Je bewaarde {vaak} een herinnering in je dagboek.',
-      plekje: 'Je gaf {vaak} iets een plekje in de tuin.'
+    rij: {
+      wolk: ['gedachte losgelaten', 'gedachten losgelaten'],
+      boog: ['regenboog gestuurd', 'regenbogen gestuurd'],
+      zon: ['zonnestraal gestuurd', 'zonnestralen gestuurd'],
+      paraplu: ['keer geschuild onder de paraplu', 'keer geschuild onder de paraplu'],
+      ikook: ['keer "ik ook" gezegd', 'keer "ik ook" gezegd'],
+      moment: ['herinnering bewaard', 'herinneringen bewaard'],
+      plekje: ['plekje gegeven in de tuin', 'plekjes gegeven in de tuin']
     },
     stil: 'In deze periode is het stil geweest. Dat mag.',
     bewaard: 'Bewaard in deze periode',
     fotos: 'Foto\'s uit je dagboek',
-    voet: 'Hier staan geen aantallen. Het is geen score.'
+    voet: 'Alleen jij ziet deze getallen. Het is geen score.'
   },
   winkel: {
     titel: 'Winkeltje',
@@ -83,6 +82,8 @@ window.TEKST = {
   },
   proef: {
     tekst: 'Een voorbeeld-herinnering uit de proefstand, om te zien hoe een vol dagboek eruitziet.',
+    gedachten: ['Vandaag rook het buiten naar regen op warme stenen.', 'Ik moest ineens aan mama denken bij de bakker.', 'Soms is stil zijn ook een antwoord.', 'Ik wil vaker bellen in plaats van appen.', 'De herfst begint altijd eerder dan ik denk.', 'Wat was het licht mooi vanochtend.', 'Ik ben trots dat ik het toch gezegd heb.', 'Een liedje van vroeger, en alles kwam terug.', 'Vandaag mocht het langzaam.', 'Ik mis de geur van zijn jas.'],
+    mensen: [['Bram', 'Mijn buurjongen van vroeger'], ['Corrie', 'Mijn tante'], ['Dirk', 'Collega van het eerste uur'], ['Els', 'Mijn beste vriendin'], ['Frans', 'Mijn oom'], ['Greet', 'Buurvrouw'], ['Henk', 'Mijn vader'], ['Ineke', 'Mijn moeder'], ['Jan', 'Mijn broer'], ['Karin', 'Vriendin van de middelbare school'], ['Leo', 'Trainer bij de voetbal'], ['Marja', 'Mijn schoonzus'], ['Nico', 'Mijn neef'], ['Oma Truus', 'Mijn oma van moeders kant'], ['Piet', 'De melkboer'], ['Ria', 'Juf van groep drie'], ['Sjaak', 'Studievriend'], ['Tineke', 'Mijn nicht'], ['Wim', 'Mijn schoonvader'], ['Yvonne', 'Collega']],
     titels: ['Zomer aan zee', 'De eerste schooldag', 'Verhuizen', 'Op de fiets naar oma', 'Kerst thuis', 'Een nieuw baantje', 'De schoolreis', 'Schaatsen op de sloot', 'Het buurtfeest', 'Kamperen in de regen', 'Mijn verjaardag', 'De bruiloft', 'Een dag in de stad', 'De oude auto', 'Appels plukken', 'Het concert', 'Sneeuw in april', 'De lange wandeling', 'Koninginnedag', 'Samen koken']
   },
   hoofdstuk: { kind: 'Kindertijd', jeugd: 'Jeugd', later: 'Later', jaren: 'De jaren {tien}' },
@@ -353,6 +354,8 @@ window.TEKST = {
     tijdlijn: 'Tijdlijn',
     alle: 'Alle herinneringen',
     zoek: 'Zoek op een woord, naam of jaar',
+    zoekGedachten: 'Zoek op een woord of maand',
+    eerder: 'Eerder',
     zoekNiets: 'Niets gevonden. Probeer een ander woord.',
     afdrukken: 'Afdrukken of boek maken',
     tijdlijnUitleg: 'Jouw leven, van vroeger naar nu.',
@@ -362,6 +365,7 @@ window.TEKST = {
     vandaag: 'Vandaag'
   },
   mensen: {
+    zoek: 'Zoek op naam of wie het is',
     uitleg: 'De mensen in je herinneringen, elk met een eigen bladzijde.',
     toevoegen: 'Persoon toevoegen',
     nieuw: 'Nieuwe persoon',

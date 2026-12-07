@@ -82,7 +82,7 @@
     stap: '', spreekt: false, fout: '', f: null, wacht: null,
     opgegraven: null, dagboek: false, blz: 0, naar: '', sla: '', sprong: '', persoon: '', pf: null, gedachteBewerk: '', gedachteTekst: '', afdruk: { h: true, m: true, g: false, s: false }, afdrukBericht: '',
     bewerk: '', bf: null, zeker: false, ontgrendeld: false, pad: '', padIn: '', padMelding: '', padVoor: null, deelId: '', inDeel: '', menu: false, info: '', opnieuw: false, tip: true,
-    gast: ['robin', 'konijn', 'vlinder'][Math.floor(Math.random() * 3)], uilSlaapt: false
+    gast: ['robin', 'konijn', 'vlinder'][Math.floor(Math.random() * 3)], uilSlaapt: false, klap: {}
   };
   var L = { H: 844, g: 0 };
   var el = {}, wolkEl = {}, klokken = {}, herken = null;
@@ -548,6 +548,17 @@
       proefLijst.push({ id: 'proef' + k, datum: jaar + '-' + ('0' + (1 + (k * 5) % 12)).slice(-2) + '-' + ('0' + (1 + (k * 7) % 27)).slice(-2), titel: t + ' (' + jaar + ')', tekst: T.proef.tekst });
     }
     return proefLijst;
+  }
+  var proefG = null, proefM = null;
+  function gedachtenLijst() {
+    if (!S.proef) return P.gedachten;
+    if (!proefG) { proefG = []; for (var k = 0; k < 100; k++) { var d = new Date(Date.now() - k * 5.3 * 864e5); proefG.push({ id: 'proefg' + k, proef: true, tekst: T.proef.gedachten[k % T.proef.gedachten.length], datum: d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) }); } }
+    return P.gedachten.filter(function (g) { return g.datum; }).concat(proefG).concat(P.gedachten.filter(function (g) { return !g.datum; }));
+  }
+  function mensenLijst() {
+    if (!S.proef) return P.mensen;
+    if (!proefM) proefM = T.proef.mensen.map(function (m, k) { return { id: 'proefm' + k, proef: true, naam: m[0], wie: m[1], verhaal: T.proef.tekst, foto: '' }; });
+    return P.mensen.concat(proefM);
   }
   function momenten() {
     var jaar = parseInt(P.geboorte, 10), heeftJaar = jaar > 1880 && jaar < 2030;
@@ -1093,40 +1104,56 @@
   }
   /* Een vol dagboek: de hoofdstukken zijn ingeklapt (alleen dat van je leeslint of je bladzijde staat open), met een zoekveld erboven.
      Zoeken en open- en dichtklappen gaan zonder alles opnieuw te tekenen, zodat het zoekveld zijn plek houdt. */
-  function inhoudVeel(lijst, i) {
-    var groepen = [], huidig = null, hier = lijst[i] && !lijst[i].hoofdstuk ? lijst[i] : null;
-    lijst.forEach(function (m, x) {
-      if (m.hoofdstuk) return;
-      var hfd = hoofdstukVan(m);
-      if (!huidig || huidig.naam !== hfd) groepen.push(huidig = { naam: hfd, rijen: [] });
-      huidig.rijen.push({ m: m, x: x });
-    });
-    var open = S.openHfd || (function () { var doel = null; lijst.forEach(function (m) { if (m.id === P.lint) doel = m; }); doel = doel || hier; return doel ? hoofdstukVan(doel) : groepen[0].naam; })();
+  function klapLijst(groepen, open, sleutel, zoekTekst, rijKlas) {
     var niets = h('span', { class: 'uitleg', style: 'display:none', role: 'status' }, T.inhoud.zoekNiets);
     var doos = h('div', { class: 'hfdlijst' }, groepen.map(function (g) {
-      var jaar = 0, groep = h('div', { class: 'hfdgroep' + (g.naam === open ? '' : ' toe') },
+      var groep = h('div', { class: 'hfdgroep' + (g.naam === open ? '' : ' toe') },
         h('button', { class: 'hfdknop', 'aria-expanded': g.naam === open ? 'true' : 'false', onclick: function (e) {
-          var dicht = groep.classList.toggle('toe'); e.currentTarget.setAttribute('aria-expanded', dicht ? 'false' : 'true'); S.openHfd = dicht ? ' ' : g.naam; G.fx('tik');
+          var toe = groep.classList.toggle('toe'); e.currentTarget.setAttribute('aria-expanded', toe ? 'false' : 'true'); S.klap[sleutel] = toe ? ' ' : g.naam; G.fx('tik');
         } }, h('span', null, g.naam), ic('rechts', 20, 2.2)),
-        h('div', { class: 'rijen' }, g.rijen.map(function (r) {
-          var m = r.m, y = Math.floor(m.y), kop = g.rijen.length > 8 && y > 1800 && y !== jaar ? h('span', { class: 'jaarkop' }, y) : null; if (y > 1800) jaar = y;
-          var rij = h('button', { class: 'inhoudregel' + (m.id === P.lint ? ' hier' : ''), onclick: function () { slaOm(r.x, r.x >= i ? 'n' : 'p'); } }, h('span', null, m.id === P.lint ? h('span', { class: 'lintje', role: 'img', 'aria-label': T.lint.inhoud }) : null, m.kop), h('small', null, m.nr));
-          rij.dataset.zoek = ((m.kop || '') + ' ' + (m.tekst || '') + ' ' + (m.plek || '') + ' ' + (y > 1800 ? y : '')).toLowerCase();
-          return [kop, rij];
-        })));
+        h('div', { class: 'rijen' + (rijKlas ? ' ' + rijKlas : '') }, g.rijen));
       return groep;
     }));
-    var zoek = h('input', { type: 'text', class: 'zoekveld', placeholder: T.inhoud.zoek, 'aria-label': T.inhoud.zoek, oninput: function (e) {
+    var zoek = h('input', { type: 'text', class: 'zoekveld', placeholder: zoekTekst, 'aria-label': zoekTekst, oninput: function (e) {
       var q = e.target.value.trim().toLowerCase(), raak = 0;
       doos.classList.toggle('zoekt', !!q);
       Array.prototype.forEach.call(doos.querySelectorAll('.hfdgroep'), function (g) {
         var n = 0;
-        Array.prototype.forEach.call(g.querySelectorAll('.inhoudregel'), function (r) { var past = !q || r.dataset.zoek.indexOf(q) >= 0; r.style.display = past ? '' : 'none'; if (past) n++; });
+        Array.prototype.forEach.call(g.querySelectorAll('[data-zoek]'), function (r) { var past = !q || r.dataset.zoek.indexOf(q) >= 0; r.style.display = past ? '' : 'none'; if (past) n++; });
         g.style.display = n ? '' : 'none'; raak += n;
       });
       niets.style.display = raak ? 'none' : '';
     } });
     return [zoek, niets, doos];
+  }
+  function zoekbaar(el, tekst) { el.dataset.zoek = String(tekst).toLowerCase(); return el; }
+  function perHoofdstuk(lijst) {
+    var groepen = [], huidig = null;
+    lijst.forEach(function (m, x) {
+      if (m.hoofdstuk) return;
+      var hfd = hoofdstukVan(m);
+      if (!huidig || huidig.naam !== hfd) groepen.push(huidig = { naam: hfd, stuk: [], rijen: [] });
+      huidig.stuk.push({ m: m, x: x });
+    });
+    return groepen;
+  }
+  function openHoofdstuk(lijst, i, sleutel, groepen) {
+    if (S.klap[sleutel]) return S.klap[sleutel];
+    var doel = null; lijst.forEach(function (m) { if (m.id === P.lint) doel = m; });
+    doel = doel || (lijst[i] && !lijst[i].hoofdstuk ? lijst[i] : null);
+    return doel ? hoofdstukVan(doel) : groepen[0].naam;
+  }
+  function zoekVan(m) { var y = Math.floor(m.y); return (m.kop || '') + ' ' + (m.tekst || '') + ' ' + (m.plek || '') + ' ' + (y > 1800 ? y : ''); }
+  function inhoudVeel(lijst, i) {
+    var groepen = perHoofdstuk(lijst);
+    groepen.forEach(function (g) {
+      var jaar = 0;
+      g.rijen = g.stuk.map(function (r) {
+        var m = r.m, y = Math.floor(m.y), kop = g.stuk.length > 8 && y > 1800 && y !== jaar ? h('span', { class: 'jaarkop' }, y) : null; if (y > 1800) jaar = y;
+        return [kop, zoekbaar(h('button', { class: 'inhoudregel' + (m.id === P.lint ? ' hier' : ''), onclick: function () { slaOm(r.x, r.x >= i ? 'n' : 'p'); } }, h('span', null, m.id === P.lint ? h('span', { class: 'lintje', role: 'img', 'aria-label': T.lint.inhoud }) : null, m.kop), h('small', null, m.nr)), zoekVan(m))];
+      });
+    });
+    return klapLijst(groepen, openHoofdstuk(lijst, i, 'inhoud', groepen), 'inhoud', T.inhoud.zoek);
   }
   /* Vragen die iets oproepen: kies er een, en je begint meteen te vertellen */
   function sprongVragen() {
@@ -1139,12 +1166,12 @@
         })];
       }));
   }
-  /* Terugblik: wat er in een periode was, in woorden en zonder cijfers (geen tellers), en wat er op deze dag in je leven staat */
-  function hoeVaak(n) { return n === 1 ? T.terug.vaak[0] : n < 4 ? T.terug.vaak[1] : n < 10 ? T.terug.vaak[2] : T.terug.vaak[3]; }
+  /* Terugblik: wat er in een periode was, met echte getallen (alleen voor jou; besluit eigenaar 7 december 2026), en wat er op deze dag in je leven staat */
   function sprongTerugblik(lijst, i) {
     var per = S.terugblik || 'maand', nu = new Date(), vanaf = per === 'maand' ? nu.getTime() - 30 * 864e5 : per === 'jaar' ? new Date(nu.getFullYear(), 0, 1).getTime() : 0;
     var tel = {}; P.daden.forEach(function (d) { if (d.t >= vanaf) tel[d.soort] = (tel[d.soort] || 0) + 1; });
-    var zinnen = ['wolk', 'boog', 'zon', 'paraplu', 'ikook', 'moment', 'plekje'].filter(function (k) { return tel[k]; }).map(function (k) { return vul(T.terug.zin[k], { vaak: hoeVaak(tel[k]) }); });
+    var BEELD = { wolk: 'wolken/wolk1', boog: 'weer/regenboog', zon: 'weer/zon', paraplu: 'weer/paraplu', ikook: 'weer/blad', moment: 'tuin/dagboek-open', plekje: 'tuin/sprietje' };
+    var soorten = ['wolk', 'boog', 'zon', 'paraplu', 'ikook', 'moment', 'plekje'].filter(function (k) { return tel[k]; });
     var ga = function (m) { var x = lijst.indexOf(m); return function () { slaOm(x, x >= i ? 'n' : 'p'); }; };
     var echte = lijst.filter(function (m) { return !m.hoofdstuk; });
     // Vandaag in jouw leven: dezelfde dag, anders dezelfde maand, anders dezelfde tijd van het jaar
@@ -1169,8 +1196,9 @@
       h('div', { class: 'drie' }, ['maand', 'jaar', 'alles'].map(function (k) {
         return h('button', { class: 'keuze' + (per === k ? ' gekozen' : ''), 'aria-pressed': per === k ? 'true' : 'false', onclick: function () { S.terugblik = k; teken(); } }, T.terug.per[k]);
       })),
-      h('div', { class: 'kaart zand', style: 'gap:8px;flex-shrink:0' },
-        zinnen.length ? zinnen.map(function (z) { return h('span', { class: 'serif', style: 'font-size:18px;line-height:26px' }, z); }) : h('span', { class: 'serif', style: 'font-size:18px;line-height:26px' }, T.terug.stil)),
+      soorten.length ? h('div', { class: 'teltegels' }, soorten.map(function (k) {
+        return h('div', { class: 'teltegel' }, h('img', { src: A + BEELD[k] + '.png', alt: '' }), h('b', null, tel[k]), h('span', null, T.terug.rij[k][tel[k] === 1 ? 0 : 1]));
+      })) : h('div', { class: 'kaart zand', style: 'flex-shrink:0' }, h('span', { class: 'serif', style: 'font-size:18px;line-height:26px' }, T.terug.stil)),
       nieuw.length > 0 && [h('span', { class: 'kopje', style: 'margin-top:8px' }, T.terug.bewaard),
         nieuw.map(function (m) { return h('button', { class: 'hoofdstuk regel', onclick: ga(m) }, h('span', null, m.kop), h('small', null, m.wanneer)); })],
       fotos.length > 0 && [h('span', { class: 'kopje', style: 'margin-top:8px' }, T.terug.fotos),
@@ -1181,7 +1209,11 @@
     return h('div', { class: 'laag blad sprong', 'data-rol': 'tijdlijn', style: 'gap:10px' },
       kop(T.inhoud.tijdlijn, T.vast.terug, function () { S.sprong = 'inhoud'; teken(true); }),
       h('span', { class: 'uitleg' }, T.inhoud.tijdlijnUitleg),
-      h('div', { class: 'lijn' }, lijst.map(function (m, x) {
+      lijst.filter(function (m) { return !m.hoofdstuk; }).length > 12 ? (function () {
+        var groepen = perHoofdstuk(lijst);
+        groepen.forEach(function (g) { g.rijen = g.stuk.map(function (r) { return zoekbaar(h('button', { onclick: function () { slaOm(r.x, r.x >= i ? 'n' : 'p'); } }, h('i', { 'aria-hidden': 'true' }), h('b', null, r.m.wanneer), h('span', null, r.m.kop)), zoekVan(r.m)); }); });
+        return klapLijst(groepen, openHoofdstuk(lijst, i, 'tijdlijn', groepen), 'tijdlijn', T.inhoud.zoek, 'lijn');
+      })() : h('div', { class: 'lijn' }, lijst.map(function (m, x) {
         return m.hoofdstuk ? null : h('button', { onclick: function () { slaOm(x, x >= i ? 'n' : 'p'); } }, h('i', { 'aria-hidden': 'true' }), h('b', null, m.wanneer), h('span', null, m.kop));
       })));
   }
@@ -1189,7 +1221,8 @@
     return h('div', { class: 'laag blad sprong', 'data-rol': 'gedachten' },
       kop(T.inhoud.gedachten, T.vast.terug, function () { S.gedachteBewerk = ''; S.sprong = 'inhoud'; teken(true); }),
       h('span', { class: 'uitleg' }, T.inhoud.gedachtenUitleg),
-      P.gedachten.map(function (g) {
+      (function () {
+        var alle = gedachtenLijst(), kaart = function (g) {
         var wanneer = g.wanneer || ((g.datum === vandaag() ? T.inhoud.vandaag : datumTekst(g.datum)) + (g.soort ? ' · ' + g.soort : ''));
         if (S.gedachteBewerk === g.id) return h('div', { class: 'kaart', style: 'border-radius:22px;gap:8px;flex-shrink:0' },
           tekstvak(S, 'gedachteTekst', { 'aria-label': T.inhoud.jeGedachte, style: 'height:130px' }),
@@ -1199,21 +1232,47 @@
         return h('div', { class: 'kaart', style: 'border-radius:22px;gap:8px;flex-shrink:0' },
           h('span', { class: 'serif', style: 'font-size:var(--tekst);line-height:1.5;white-space:pre-line' }, g.tekst),
           h('span', { class: 'klein', style: 'font-size:15px;font-weight:700' }, wanneer),
-          h('div', { class: 'wrap' },
-            h('button', { class: 'pil', style: 'min-height:44px;font-size:15px', onclick: function () { S.gedachteBewerk = g.id; S.gedachteTekst = g.tekst; teken(); } }, T.dagboek.wijzigen),
+          !g.proef && h('div', { class: 'wrap' },
+            h('button', { class: 'pil', style: 'min-height:44px;font-size:15px', onclick: function () { S.gedachteBewerk = g.id; S.gedachteTekst = g.tekst; if (g.datum) S.klap.gedachten = new Date(g.datum + 'T12:00:00').toLocaleDateString('nl-NL', { month: 'long', year: 'numeric' }); teken(); } }, T.dagboek.wijzigen),
             h('button', { class: 'meld', style: 'color:#8A2A25', onclick: function () { P.gedachten = P.gedachten.filter(function (x) { return x.id !== g.id; }); bewaar(); teken(); } }, T.dagboek.verwijderen)));
-      }),
+        };
+        if (alle.length <= 12) return alle.map(kaart);
+        // Veel gedachten: per maand, de nieuwste maand open
+        var groepen = [], huidig = null;
+        alle.forEach(function (g) {
+          var naam = g.datum ? new Date(g.datum + 'T12:00:00').toLocaleDateString('nl-NL', { month: 'long', year: 'numeric' }) : T.inhoud.eerder;
+          if (!huidig || huidig.naam !== naam) groepen.push(huidig = { naam: naam, rijen: [] });
+          huidig.rijen.push(zoekbaar(kaart(g), g.tekst + ' ' + naam));
+        });
+        return klapLijst(groepen, S.klap.gedachten || groepen[0].naam, 'gedachten', T.inhoud.zoekGedachten, 'kaarten');
+      })(),
       P.gedachten.length === 0 && h('span', { class: 'lopend', style: 'color:var(--bruin)' }, T.inhoud.geenGedachten));
   }
   function sprongMensen() {
     return h('div', { class: 'laag blad sprong', 'data-rol': 'mensen' },
       kop(T.inhoud.mensen, T.vast.terug, function () { S.sprong = 'inhoud'; teken(true); }),
       h('span', { class: 'uitleg' }, T.mensen.uitleg),
-      P.mensen.map(function (p) { return h('button', { class: 'persoonrij', onclick: function () { S.persoon = p.id; S.sprong = 'persoon'; teken(true); } }, p.naam, h('small', null, p.wie)); }),
+      (function () {
+        var alle = mensenLijst(), rij = function (p) { return h('button', { class: 'persoonrij', onclick: function () { S.persoon = p.id; S.sprong = 'persoon'; teken(true); } }, p.naam, h('small', null, p.wie)); };
+        if (alle.length <= 12) return alle.map(rij);
+        // Veel mensen: op alfabet, met een zoekveld; de lijst blijft één geheel
+        var niets = h('span', { class: 'uitleg', style: 'display:none', role: 'status' }, T.inhoud.zoekNiets), letter = '';
+        var doos = h('div', { class: 'hfdlijst' }, alle.slice().sort(function (a, b) { return a.naam.localeCompare(b.naam, 'nl'); }).map(function (p) {
+          var l = p.naam.charAt(0).toUpperCase(), kop = l !== letter ? h('span', { class: 'jaarkop' }, l) : null; letter = l;
+          return [kop, zoekbaar(rij(p), p.naam + ' ' + p.wie)];
+        }));
+        var zoek = h('input', { type: 'text', class: 'zoekveld', placeholder: T.mensen.zoek, 'aria-label': T.mensen.zoek, oninput: function (e) {
+          var q = e.target.value.trim().toLowerCase(), raak = 0;
+          doos.classList.toggle('zoekt', !!q);
+          Array.prototype.forEach.call(doos.querySelectorAll('[data-zoek]'), function (r) { var past = !q || r.dataset.zoek.indexOf(q) >= 0; r.style.display = past ? '' : 'none'; if (past) raak++; });
+          niets.style.display = raak ? 'none' : '';
+        } });
+        return [zoek, niets, doos];
+      })(),
       h('button', { class: 'groteknop warm', onclick: function () { S.pf = { id: '', naam: '', wie: '', verhaal: '' }; S.sprong = 'persoonform'; teken(true); } }, T.mensen.toevoegen));
   }
   function sprongPersoon(lijst) {
-    var p = P.mensen.filter(function (x) { return x.id === S.persoon; })[0] || P.mensen[0];
+    var p = mensenLijst().filter(function (x) { return x.id === S.persoon; })[0] || P.mensen[0];
     if (!p) return sprongMensen();
     var bij = []; lijst.forEach(function (m, x) { if ((m.wie || []).indexOf(p.id) >= 0) bij.push([m, x]); });
     return h('div', { class: 'laag blad sprong', 'data-rol': 'persoon' },
@@ -1342,7 +1401,7 @@
       rij(T.menu.gegevens, '', T.menu.privacy, function () { S.info = 'privacy'; teken(true); }),
       h('span', { class: 'kopje' }, T.menu.demo),
       rij(T.menu.nacht, T.menu.nachtUitleg, T.menu.nachtKeuzes[S.nacht], function () { S.nacht = nachten[(nachten.indexOf(S.nacht) + 1) % 3]; zetTijd(); teken(); }),
-      rij(T.menu.proef, T.menu.proefUitleg, S.proef ? T.menu.proefAan : T.menu.proefUit, function () { S.proef = !S.proef; S.openHfd = ''; teken(); }),
+      rij(T.menu.proef, T.menu.proefUitleg, S.proef ? T.menu.proefAan : T.menu.proefUit, function () { S.proef = !S.proef; S.klap = {}; teken(); }),
       rij(T.menu.jaar, T.menu.jaarUitleg, T.menu.jaarKeuzes[S.jaar || 'kalender'], function () { S.jaar = jaren[(jaren.indexOf(S.jaar || 'kalender') + 1) % 4]; zetJaargetij(); teken(); }),
       rij(T.menu.diertje, T.menu.diertjeUitleg, T.tuin[S.gast], function () { S.gast = gasten[(gasten.indexOf(S.gast) + 1) % 3]; zetDieren(); teken(); }),
       S.opnieuw ? h('div', { class: 'kaart', style: 'gap:10px' },

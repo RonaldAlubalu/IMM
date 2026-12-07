@@ -245,7 +245,7 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     ok('inhoud: zes tegels, geen tellers', await page.locator('.tegelknop').count() === 6 && !/\d/.test((await page.locator('.tegels').innerText())));
     await foto('6-inhoud');
     await page.getByRole('button', { name: /^Terugblik/ }).click();
-    ok('terugblik: wat jij deed, in woorden en zonder cijfers', await tekst('een gedachte los als wolkje').isVisible() && await tekst('een herinnering in je dagboek').isVisible() && !/\d/.test(await page.locator('[data-rol=terugblik] .kaart').innerText()));
+    ok('terugblik: wat jij deed, met echte getallen', await page.locator('.teltegel', { hasText: /losgelaten/ }).locator('b').innerText().then((t) => /^\d+$/.test(t)) && await page.locator('.teltegel', { hasText: /bewaard/ }).isVisible());
     ok('terugblik: foto\'s uit het dagboek', await page.locator('.terugfotos img').count() >= 1);
     await foto('8-terugblik');
     await page.getByRole('button', { name: 'Terug', exact: true }).click();
@@ -311,6 +311,25 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.locator('.zoekveld').fill('2001');
     await page.locator('.inhoudregel:visible').first().click();
     ok('vol dagboek: een zoekresultaat opent die bladzijde', await tekst('(2001)').first().isVisible());
+    // Vol dagboek: ook Tijdlijn, Gedachten en Mensen
+    await page.getByRole('button', { name: 'Inhoud' }).click();
+    await page.getByRole('button', { name: 'Tijdlijn', exact: true }).click();
+    ok('volle tijdlijn: per hoofdstuk ingeklapt, één open', await page.locator('[data-rol=tijdlijn] .hfdgroep').count() >= 4 && await page.locator('[data-rol=tijdlijn] .hfdgroep:not(.toe)').count() === 1);
+    await foto('9-vol-tijdlijn');
+    await page.getByRole('button', { name: 'Terug', exact: true }).click();
+    await page.getByRole('button', { name: 'Gedachten', exact: true }).click();
+    ok('veel gedachten: per maand ingeklapt, de nieuwste open', await page.locator('[data-rol=gedachten] .hfdgroep').count() >= 10 && await page.locator('[data-rol=gedachten] .hfdgroep:not(.toe)').count() === 1);
+    await page.locator('[data-rol=gedachten] .zoekveld').fill('bakker');
+    ok('veel gedachten: zoeken toont alleen wat past', await page.locator('[data-rol=gedachten] [data-zoek]:visible').count() === 10);
+    await foto('9-vol-gedachten');
+    await page.getByRole('button', { name: 'Terug', exact: true }).click();
+    await page.getByRole('button', { name: 'Mensen', exact: true }).click();
+    ok('veel mensen: op alfabet met zoekveld', await page.locator('[data-rol=mensen] .persoonrij').count() === 22 && (await page.locator('[data-rol=mensen] .persoonrij').first().innerText()).startsWith('Anna'));
+    await page.locator('[data-rol=mensen] .zoekveld').fill('oma');
+    ok('veel mensen: zoeken op naam', await page.locator('[data-rol=mensen] .persoonrij:visible').count() === 1);
+    await foto('9-vol-mensen');
+    await page.getByRole('button', { name: 'Terug', exact: true }).click();
+    await page.getByRole('button', { name: 'Terug', exact: true }).click();
     await page.getByRole('button', { name: 'Sluiten' }).click();
     // De vlinder zit op een bloem
     await page.clock.setFixedTime(new Date('2026-06-15T14:00:00'));
