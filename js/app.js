@@ -1081,7 +1081,7 @@
     return h('div', { class: 'laag blad sprong inhoud', 'data-rol': 'inhoud', style: 'gap:10px' },
       kop(T.dagboek.inhoud, T.vast.terug, function () { S.sprong = ''; teken(); }),
       h('div', { class: 'tegels' },
-        tegel(T.inhoud.herinneringen, 'tuin/dagboek-open', function () { S.sprong = ''; teken(); }),
+        tegel(T.inhoud.herinneringen, 'tuin/dagboek-dicht', function () { S.sprong = ''; teken(); }),
         tegel(T.inhoud.gedachten, 'wolken/wolk1', function () { S.sprong = 'gedachten'; teken(true); }),
         tegel(T.inhoud.mensen, 'tuin/vogels', function () { S.sprong = 'mensen'; teken(true); }),
         tegel(T.inhoud.tijdlijn, 'tuin/boom', function () { S.sprong = 'tijdlijn'; teken(true); }),
