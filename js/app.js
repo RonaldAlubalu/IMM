@@ -88,7 +88,7 @@
   var el = {}, wolkEl = {}, klokken = {}, herken = null;
 
   function leegFormulier(alleen) {
-    return { tekst: '', alleen: alleen || '', ook: false, wanneer: 'dag', datum: vandaag(), leeftijd: '', speciaal: false, titel: '', plek: '', wie: {}, fotos: [], bijschrift: '', zicht: 'ik', slot: false };
+    return { tekst: '', alleen: alleen || '', ook: false, wanneer: 'dag', datum: vandaag(), jaar: '', leeftijd: '', speciaal: false, titel: '', plek: '', wie: {}, fotos: [], bijschrift: '', zicht: 'ik', slot: false };
   }
 
   /* ---------- Maat en plaats ---------- */
@@ -611,8 +611,8 @@
       } else {
         var d = new Date((e.datum || vandaag()) + 'T12:00:00');
         e.y = d.getFullYear() + d.getMonth() / 12 + d.getDate() / 400;
-        e.label = e.etiket || datumTekst(e.datum || vandaag()) + (e.toen ? T.dagboek.waarWasJe : e.speciaal ? T.dagboek.speciaal : '');
-        e.kaal = datumTekst(e.datum || vandaag());
+        e.kaal = e.alleenJaar ? String(d.getFullYear()) : datumTekst(e.datum || vandaag());
+        e.label = e.etiket || e.kaal + (e.toen ? T.dagboek.waarWasJe : e.speciaal ? T.dagboek.speciaal : '');
         e.wanneer = String(d.getFullYear());
       }
       e.dicht = !!e.slot && !S.ontgrendeld;
@@ -676,7 +676,8 @@
   function slaMomentOp() {
     var f = S.f, m = { id: nieuwId('n'), tekst: f.tekst.trim(), plek: f.plek.trim(), wie: Object.keys(f.wie).filter(function (k) { return f.wie[k]; }), foto: f.fotos[0] || '', meer: f.fotos.slice(1), bijschrift: f.bijschrift.trim() };
     if (f.wanneer === 'leeftijd') m.leeftijd = f.leeftijd.trim() || T.bewaar.jong;
-    else { m.datum = f.datum || vandaag(); m.speciaal = f.speciaal; }
+    else if (f.wanneer === 'jaar' && /^(1[89]|20)[0-9]{2}$/.test(f.jaar) && +f.jaar <= new Date().getFullYear()) { m.datum = f.jaar + '-07-01'; m.alleenJaar = true; }
+    else { m.datum = f.datum || vandaag(); m.speciaal = f.wanneer === 'dag' && f.speciaal; }
     m.zicht = f.zicht; m.slot = f.slot && f.zicht === 'ik';
     m.titel = f.titel.trim() || (m.speciaal ? T.bewaar.specialeTitel : T.bewaar.nieuweTitel);
     m.gemaakt = Date.now(); P.momenten.push(m); daad('moment');
@@ -868,7 +869,12 @@
         h('span', { class: 'titel', style: 'font-size:24px' }, T.bewaar.titel),
         h('div', { class: 'twee' },
           h('button', { class: 'keuze' + (f.wanneer === 'dag' ? ' gekozen' : ''), onclick: function () { f.wanneer = 'dag'; teken(); } }, T.bewaar.weetDag),
-          h('button', { class: 'keuze' + (f.wanneer === 'leeftijd' ? ' gekozen' : ''), onclick: function () { f.wanneer = 'leeftijd'; teken(); } }, T.bewaar.leeftijd)),
+          h('button', { class: 'keuze' + (f.wanneer === 'jaar' ? ' gekozen' : ''), onclick: function () { f.wanneer = 'jaar'; teken(); } }, T.bewaar.weetJaar),
+          h('button', { class: 'keuze' + (f.wanneer === 'leeftijd' ? ' gekozen' : ''), style: 'grid-column:1/-1', onclick: function () { f.wanneer = 'leeftijd'; teken(); } }, T.bewaar.leeftijd)),
+        f.wanneer === 'jaar' && [
+          h('label', { class: 'veld', for: 'mwelkjaar' }, T.bewaar.welkJaar),
+          veld(f, 'jaar', { id: 'mwelkjaar', inputMode: 'numeric', maxLength: 4, placeholder: T.bewaar.welkJaarPlek, na: function (e) { f.jaar = e.target.value = e.target.value.replace(/[^0-9]/g, ''); } }),
+          h('span', { class: 'klein' }, T.bewaar.welkJaarUitleg)],
         f.wanneer === 'dag' && [
           h('label', { class: 'veld', for: 'mdatum' }, T.bewaar.datum),
           veld(f, 'datum', { id: 'mdatum', type: 'date' }),
@@ -971,7 +977,7 @@
     return uit;
   }
   function seizoen(m) {
-    if (!m.datum || m.leeftijd) return '';
+    if (!m.datum || m.leeftijd || m.alleenJaar) return '';
     var mnd = new Date(m.datum + 'T12:00:00').getMonth();
     return mnd < 2 || mnd === 11 ? 'winter' : mnd < 5 ? 'lente' : mnd < 8 ? 'zomer' : 'herfst';
   }
@@ -1066,7 +1072,7 @@
         h('span', { class: 'uitleg' }, T.slot.uitleg),
         h('button', { class: 'groteknop warm', style: 'padding:0 24px', onclick: function () { S.pad = 'open'; S.padIn = ''; S.padMelding = T.slot.demo; teken(true); } }, T.slot.open)));
     var deel = P.delen[m.id], met = deel && P.mensen.filter(function (p) { return p.id === deel.naar; })[0], ink = m.inkomend ? P.inkomend : null;
-    var dag = m.datum && !m.leeftijd ? new Date(m.datum + 'T12:00:00') : null;
+    var dag = m.datum && !m.leeftijd && !m.alleenJaar ? new Date(m.datum + 'T12:00:00') : null;
     var meer = (m.meer || []).filter(Boolean);
     var plaatje = m.foto && (vorm === 'plakboek'
       ? [h('div', { class: 'plak' }, h('img', { src: m.foto, alt: T.dagboek.fotoAlt }), m.bijschrift && h('span', null, m.bijschrift)),
@@ -1201,7 +1207,7 @@
       h('span', { class: 'uitleg' }, T.vragen.uitleg),
       T.vragen.groepen.map(function (g) {
         return [h('span', { class: 'kopje', style: 'margin-top:10px' }, g.naam), g.vragen.map(function (v) {
-          return h('button', { class: 'hoofdstuk regel', onclick: function () { S.sprong = ''; beginSchrijven('dagboek'); S.f.vraag = v[0]; S.f.titel = v[1]; teken(true); } }, h('span', null, v[0]));
+          return h('button', { class: 'hoofdstuk regel', onclick: function () { S.sprong = ''; beginSchrijven('dagboek'); S.f.vraag = v[0]; S.f.titel = v[1]; S.f.wanneer = 'jaar'; teken(true); } }, h('span', null, v[0]));
         })];
       }));
   }
@@ -1215,7 +1221,7 @@
     var echte = lijst.filter(function (m) { return !m.hoofdstuk; });
     // Vandaag in jouw leven: dezelfde dag, anders dezelfde maand, anders dezelfde tijd van het jaar
     var szn = function (mnd) { return mnd < 2 || mnd === 11 ? 0 : mnd < 5 ? 1 : mnd < 8 ? 2 : 3; };
-    var toen = echte.filter(function (m) { return m.datum && !m.leeftijd && +m.datum.slice(0, 4) < nu.getFullYear(); }).map(function (m) {
+    var toen = echte.filter(function (m) { return m.datum && !m.leeftijd && !m.alleenJaar && +m.datum.slice(0, 4) < nu.getFullYear(); }).map(function (m) {
       var d = new Date(m.datum + 'T12:00:00'), trap = d.getMonth() === nu.getMonth() ? (d.getDate() === nu.getDate() ? 0 : 1) : szn(d.getMonth()) === szn(nu.getMonth()) ? 2 : 9;
       return { m: m, trap: trap, jaar: nu.getFullYear() - d.getFullYear() };
     }).filter(function (o) { return o.trap < 9; }).sort(function (a, b) { return a.trap - b.trap; });

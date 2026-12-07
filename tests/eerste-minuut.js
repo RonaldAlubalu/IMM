@@ -257,7 +257,14 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: 'Wat was je eerste huisdier?' }).click();
     ok('vraag staat boven het schrijfveld', await page.getByRole('dialog').getByText('Wat was je eerste huisdier?').isVisible());
     await foto('8-vraag-schrijven');
-    await page.getByRole('button', { name: 'Annuleren' }).click();
+    await page.locator('#schrijfveld').fill('Een zwart katje dat Moortje heette.');
+    await page.getByRole('button', { name: 'Bewaren in het dagboek' }).click();
+    ok('vraag: bij het bewaren staat "Ik weet het jaar" al gekozen', await page.locator('.twee .keuze.gekozen').first().innerText() === 'Ik weet het jaar' && await page.locator('#mwelkjaar').isVisible());
+    await page.locator('#mwelkjaar').fill('1984');
+    await foto('8-vraag-jaar');
+    await page.getByRole('button', { name: 'Opslaan in het dagboek' }).click();
+    ok('vraag: op de bladzijde staat alleen het jaar', await tekst('Mijn eerste huisdier').isVisible() && (await page.locator('.bladzijde .etiket').first().innerText()).trim() === '1984');
+    await foto('8-vraag-bladzijde');
     await page.getByRole('button', { name: 'Sluiten' }).click();
     // Winkeltje: papier en omslag kiezen, en een sticker plakken
     await page.getByRole('button', { name: 'Menu en account' }).click();

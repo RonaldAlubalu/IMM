@@ -201,6 +201,10 @@ window.TEKST = {
   bewaar: {
     titel: 'Wanneer was dit?',
     weetDag: 'Ik weet de dag',
+    weetJaar: 'Ik weet het jaar',
+    welkJaar: 'In welk jaar was dit?',
+    welkJaarPlek: 'Bijvoorbeeld: 1984',
+    welkJaarUitleg: 'Weet je het niet precies? Een jaar is genoeg.',
     leeftijd: 'Ongeveer mijn leeftijd',
     datum: 'Datum',
     speciaal: 'Dit is een speciale dag voor mij',

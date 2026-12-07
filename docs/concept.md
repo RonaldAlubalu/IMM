@@ -517,6 +517,7 @@ Wolkjes worden automatisch vertaald naar de taal van de lezer, zodat gedachten u
 - Bij het eerste bezoek van de dag hangen de wolken één minuut in plaats van twee, zodat je de wissel een keer meemaakt (besluit eigenaar, 7 december 2026).
 - Twee kopjes thee op het bankje: iemand heeft iets met je gedeeld en wacht op je antwoord. Tik erop en het dagboek opent op die bladzijde. Na Accepteren of Niet nu zijn de kopjes weg. Hetzelfde plaatje staat klein bij het label "Gedeeld door" (besluit eigenaar, 7 december 2026).
 - In de Inhoud staat bij elke herinnering het jaar (of "Rond 1973" als alleen een leeftijd bekend is), in plaats van het bladzijdenummer (besluit eigenaar, 7 december 2026).
+- Bij het bewaren van een herinnering is er een derde keuze: "Ik weet het jaar" (naast de dag en de leeftijd). Bij een antwoord op een vraag staat die al gekozen, want zo'n herinnering is bijna nooit van vandaag. Op de bladzijde staat dan alleen het jaar (besluit eigenaar, 7 december 2026).
 - Water geven: het plantje groeit pas nadat de gieter weg is, niet tijdens het gieten. De gieter blijft even groot (besluit 7 december 2026).
 - Seizoensrandje (5 december 2026): staat standaard uit en is een extra uit het winkeltje.
 - Foto's bij een herinnering (5 december 2026): hooguit drie, zodat je alleen de bijzondere bewaart, zoals in een fotoboek. Wie een gedeelde herinnering accepteert, mag er naast een eigen stuk tekst één foto aan toevoegen.
