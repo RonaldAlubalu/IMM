@@ -118,14 +118,14 @@ window.TEKST = {
     verMeta: 'Van ver weg · vertaald uit {taal}',
     sterMeta: 'Een ster · raakte vandaag veel mensen',
     luchtAria: 'Een wolkje van de lucht zelf',
-    haiku: 'Een haiku',
+    post: { haiku: 'Een haiku', gedicht: 'Een gedichtje', woord: 'Een zacht woord' },
     vraag: 'Een vraag',
-    haikuMeta: 'Van de lucht zelf · een haiku',
+    postMeta: 'Van de lucht zelf · {soort}',
     vraagMeta: 'Van de lucht zelf · een vraag',
     haikuKnop: 'Bewaar in mijn dagboek',
     vraagKnop: 'Vertel het in mijn dagboek',
     haikuBewaard: 'Bewaard bij je gedachten',
-    haikuWanneer: 'een haiku uit de lucht',
+    postWanneer: '{soort} uit de lucht',
     leesVoor: 'Lees voor',
     leesNiet: 'Voorlezen lukt niet in deze browser',
     gafMuntje: 'Je gaf 1 muntje',
@@ -497,8 +497,24 @@ window.VOORBEELD = {
     ['rain2', 170, 300, 200, -1, 'Vanavond · regenwolkje', 'Het huis is zo stil sinds de kinderen de deur uit zijn.'],
     ['regen', 24, 440, 220, 1, 'Vanmiddag · regenwolkje', 'Ik mis mijn vader vandaag meer dan anders.']
   ],
-  stormHaiku: 'Regen op het raam\nde thee wordt langzaam kouder\nniemand heeft haast nu',
-  haiku: 'Wasgoed aan de lijn\nde wind probeert elk hemd aan\nen laat ze weer los',
+  /* Wolkjes van de lucht zelf: elke dag en bij elk nieuw wolkendek een andere. Soort: haiku, gedicht of woord */
+  luchtpost: [
+    ['haiku', 'Wasgoed aan de lijn\nde wind probeert elk hemd aan\nen laat ze weer los'],
+    ['woord', 'Fijn dat je er bent. Kijk gerust even rond; je hoeft hier niets.'],
+    ['gedicht', 'Niet alles hoeft vandaag.\nDe lucht doet het ook\nwolk voor wolk.'],
+    ['haiku', 'Oude jas, de zak\nkastanje van vorig jaar\nnog even glanzend'],
+    ['woord', 'Je hoeft het niet mooi te zeggen. Zeg het zoals het is; dat is genoeg.'],
+    ['gedicht', 'Een dag mag klein zijn.\nEen kop thee, een raam,\niemand aan wie je denkt.'],
+    ['haiku', 'Lege koffiekop\nde ochtend is al verder\njij mag nog even'],
+    ['woord', 'Misschien denkt iemand vandaag met warmte aan jou, zonder dat je het weet.'],
+    ['gedicht', 'Wat je mist\nis er ooit geweest.\nDat neemt niemand je af.'],
+    ['haiku', 'Regen was beloofd\ntoch hangt daar een streepje blauw\niemand keek omhoog']
+  ],
+  stormpost: [
+    ['haiku', 'Regen op het raam\nde thee wordt langzaam kouder\nniemand heeft haast nu'],
+    ['gedicht', 'Ook deze bui\ntrekt verder.\nBlijf maar even binnen.'],
+    ['woord', 'Het mag vandaag zwaar zijn. Je hoeft er niets van te maken.']
+  ],
   vraag: 'Welke geur brengt je terug naar vroeger?',
   planten: [
     { id: 'p1', soort: 'sprietje', left: 14, top: 596, w: 54, bordje: 'Zwaar moment', tekst: 'De ruzie met mijn broer, die we nooit hebben uitgepraat.' },

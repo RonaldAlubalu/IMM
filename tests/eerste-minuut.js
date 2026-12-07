@@ -32,6 +32,9 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
 
     // 1. De lucht met voorbeeldwolkjes, zon, muntjes
     ok('1 vier wolkjes met een flard tekst', await page.locator('.flard').count() === 4);
+    ok('1 wolkje van de lucht zelf: haiku, gedichtje of zacht woord', ['Een haiku', 'Een gedichtje', 'Een zacht woord'].includes((await page.locator('.eigenlucht').innerText()).trim()));
+    ok('1 tien wolkjes van de lucht om af te wisselen', await page.evaluate(() => window.VOORBEELD.luchtpost.length === 10 && new Set(window.VOORBEELD.luchtpost.map((k) => k[1])).size === 10));
+    ok('1 lucht en tuin lopen in elkaar over', await page.locator('#naad').count() === 1);
     ok('1 de zon schijnt overdag', +(await page.locator('#zon').evaluate((e) => getComputedStyle(e).opacity)) === 1);
     ok('1 twaalf muntjes', await munten() === 12);
     await foto('1-lucht');

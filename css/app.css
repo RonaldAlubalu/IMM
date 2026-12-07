@@ -22,6 +22,8 @@ input,textarea{user-select:text;-webkit-user-select:text}
 .tegel{position:absolute;left:0;width:390px;height:844px;object-fit:cover;pointer-events:none}
 .nachttegel{opacity:0;transition:opacity 1.6s ease}
 #schemer{position:absolute;left:0;top:0;width:390px;height:1688px;pointer-events:none;opacity:0;transition:opacity 1.6s ease;background:linear-gradient(180deg,rgba(255,170,150,.18) 0,rgba(255,176,120,.5) 42%,rgba(255,190,140,.2) 60%,rgba(255,190,150,.12) 100%)}
+/* De naad tussen lucht en tuin: de twee tinten groen lopen zacht in elkaar over */
+#naad{position:absolute;left:0;top:704px;width:390px;height:280px;pointer-events:none;-webkit-backdrop-filter:blur(40px);backdrop-filter:blur(40px);-webkit-mask-image:linear-gradient(transparent,#000 38%,#000 62%,transparent);mask-image:linear-gradient(transparent,#000 38%,#000 62%,transparent)}
 #lucht{position:absolute;left:0;width:390px}
 #tuin{position:absolute;left:0;top:844px;width:390px;height:844px}
 .kaal{position:absolute;border:0;padding:0;background:none}

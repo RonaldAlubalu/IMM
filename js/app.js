@@ -244,7 +244,10 @@
     });
     // Eén wolkje van de lucht zelf (niet bij elk wolkendek)
     if (storm || d !== 1) {
-      var app = storm ? { id: 'app-s', app: 'haiku', label: T.wolk.haiku, tekst: V.stormHaiku, meta: T.wolk.haikuMeta } : d === 2 ? { id: 'app-v', app: 'vraag', label: T.wolk.vraag, tekst: V.vraag, meta: T.wolk.vraagMeta } : { id: 'app-h', app: 'haiku', label: T.wolk.haiku, tekst: V.haiku, meta: T.wolk.haikuMeta };
+      // Elke dag, en bij elk nieuw wolkendek, een ander stukje: een haiku, een gedichtje of een zacht woord
+      var nu = new Date(), beurt = Math.floor((Date.UTC(nu.getFullYear(), nu.getMonth(), nu.getDate()) - Date.UTC(nu.getFullYear(), 0, 0)) / 864e5) + Math.floor(S.deck / 3);
+      var post = function (id, lijst) { var k = lijst[beurt % lijst.length], soort = T.wolk.post[k[0]]; return { id: id, app: 'post', label: soort, soort: soort, tekst: k[1], meta: vul(T.wolk.postMeta, { soort: soort.toLowerCase() }) }; };
+      var app = storm ? post('app-s', V.stormpost) : d === 2 ? { id: 'app-v', app: 'vraag', label: T.wolk.vraag, tekst: V.vraag, meta: T.wolk.vraagMeta } : post('app-h', V.luchtpost);
       var ab = h('button', { class: 'kaal wolk eigenlucht' + (S.weg[app.id] ? ' weg' : ''), 'aria-label': T.wolk.luchtAria, style: 'animation:' + vast(binnen(3, 26)), onclick: function () { G.fx('tik'); vanaf(ab); S.open = app; S.gezegd = ''; teken(true); } },
         h('img', { class: 'wolkbeeld', src: A + 'wolken/veil2.png', alt: '' }),
         h('span', null, h('img', { src: A + 'weer/blad.png', alt: '', style: 'width:18px' }), app.label));
@@ -646,7 +649,7 @@
       o.app && h('button', { class: 'groteknop warm', onclick: function () {
         sluitWolk();
         if (o.app === 'vraag') { beginSchrijven(''); return; }
-        P.gedachten.unshift({ id: nieuwId('t'), tekst: o.tekst, datum: vandaag(), soort: T.wolk.haikuWanneer }); bewaar();
+        P.gedachten.unshift({ id: nieuwId('t'), tekst: o.tekst, datum: vandaag(), soort: vul(T.wolk.postWanneer, { soort: o.soort.toLowerCase() }) }); bewaar();
         teken(); bericht(T.wolk.haikuBewaard);
       } }, o.app === 'vraag' ? T.wolk.vraagKnop : T.wolk.haikuKnop),
       !gewoon && h('button', { class: 'rond vol', style: 'flex-shrink:0', onclick: function () { G.fx('tik'); sluitZacht('dicht'); } }, T.vast.sluiten));
@@ -1315,6 +1318,7 @@
     el.wereld = h('div', { id: 'wereld' },
       tegel('lucht-dag', 0), el.nachtLucht = tegel('lucht-nacht', 0, true),
       tegel('tuin-dag', 844), el.nachtTuin = tegel('tuin-nacht', 844, true),
+      h('div', { id: 'naad', 'aria-hidden': 'true' }),
       el.schemer = h('div', { id: 'schemer', 'aria-hidden': 'true' }),
       el.tint = h('div', { id: 'tint', 'aria-hidden': 'true' }), el.regen = h('div', { id: 'regen', 'aria-hidden': 'true' }),
       el.lucht = h('div', { id: 'lucht' },
