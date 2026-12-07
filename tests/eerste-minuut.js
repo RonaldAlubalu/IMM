@@ -69,9 +69,7 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     ok('6 dagboek ligt op het bankje', await page.locator('#boek').isVisible());
     await foto('6-tuin');
     await page.locator('#boek').click();
-    ok('6 dagboek toont eerst de omslag', await page.locator('.omslag').isVisible());
-    await foto('6-omslag');
-    await page.locator('.omslag').click();
+    ok('6 dagboek opent meteen, zonder omslag', await page.locator('.omslag').count() === 0);
     ok('6 geen tussenblad bij een hoofdstuk met één herinnering', await page.locator('.tussenblad').count() === 0);
     ok('6 dagboek open met levenslijn', await tekst('1 van 4').isVisible());
     ok('6 eerste bladzijde: geen pijltje terug', await page.locator('.blader .zij').first().evaluate((e) => getComputedStyle(e).visibility) === 'hidden');
@@ -202,7 +200,6 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.reload();
     ok('na herladen geen welkom meer', await page.getByRole('button', { name: 'Ik begrijp het' }).count() === 0);
     await page.getByRole('button', { name: 'Dagboek', exact: true }).click();
-    await page.locator('.omslag').click();
     ok('tussenblad bij twee herinneringen in een hoofdstuk', (await page.locator('.tussenblad h2').innerText()) === 'Kindertijd');
     await foto('6-hoofdstuk');
     await volgende();
@@ -287,6 +284,15 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: 'Tuin', exact: true }).click();
     await page.waitForTimeout(300);
     await foto('9-nacht-tuin');
+    // Jaargetij: herfst en winter hebben een eigen tuin
+    await page.getByRole('button', { name: 'Menu en account' }).click();
+    await page.getByRole('button', { name: /Jaargetij bekijken/ }).click();
+    await page.getByRole('button', { name: /Jaargetij bekijken/ }).click();
+    await page.getByRole('button', { name: /Jaargetij bekijken/ }).click();
+    ok('jaargetij: winter kiezen geeft de wintertuin', await page.locator('#scherm').evaluate((e) => e.dataset.jaar === 'winter' && [].some.call(e.querySelectorAll('.tegel'), (t) => /tuin-winter-nacht/.test(t.src))));
+    await page.getByRole('button', { name: /Jaargetij bekijken/ }).click();
+    ok('jaargetij: terug naar de kalender (juni = zomer)', await page.locator('#scherm').evaluate((e) => e.dataset.jaar === 'zomer'));
+    await page.getByRole('button', { name: 'Sluiten' }).click();
     await page.locator('#boek').click();
     if (await page.locator('.omslag').count()) await page.locator('.omslag').click();
     ok('nacht: het dagboek ligt bij een lampje', await page.locator('#dagboek').evaluate((e) => getComputedStyle(e, '::after').opacity) === '1');

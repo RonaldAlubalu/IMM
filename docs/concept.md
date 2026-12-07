@@ -499,6 +499,9 @@ Wolkjes worden automatisch vertaald naar de taal van de lezer, zodat gedachten u
 - Wolkjes van de lucht zelf: tien verschillende (haiku's, gedichtjes en zachte woorden), elke dag en bij elk nieuw wolkendek een andere; bij storm drie eigen.
 - Lucht en tuin lopen zacht in elkaar over; geen harde lijn meer tussen de twee tinten groen.
 - Plekje in de tuin: "Terugleggen" heet nu "Water geven". Met water groeit een plekje: na twee keer een bloem, na vijf keer een boom. Er staat nergens een teller. In de demo telt elke keer; in de echte app eerder één keer per dag (nog te beslissen).
+- Jaargetijden (7 december 2026): de tuin volgt de kalender. Herfst (september tot en met november) en winter (december tot en met februari) hebben een eigen aquarel van de eigenaar; de rest van het jaar is het de zomertuin. De nachtversies zijn uit dezelfde aquarel gemaakt, en de heuvels onder in de lucht kleuren mee. In het menu kun je een jaargetij bekijken.
+- Het dagboek opent meteen op de bladzijde; de omslag ertussen is weg (een klik minder). De omslagkleur zie je nog aan de rug en in het winkeltje.
+- Het konijntje springt naar rechts weg en heeft een schaduwtje. Het wolkje "Een zacht woord" heet "Een groet", zodat het in de wolk past.
 - Seizoensrandje (5 december 2026): staat standaard uit en is een extra uit het winkeltje.
 - Foto's bij een herinnering (5 december 2026): hooguit drie, zodat je alleen de bijzondere bewaart, zoals in een fotoboek. Wie een gedeelde herinnering accepteert, mag er naast een eigen stuk tekst één foto aan toevoegen.
 - Vragen die iets oproepen (5 december 2026): in het dagboek staat een lijst met vragen die herinneringen losmaken, in drie groepen: eerste keren (huisdier, schooldag, fiets, baantje), mensen (opa en oma van vaders en moeders kant, een juf of meester) en thuis en vroeger. Je kiest een vraag en begint meteen te vertellen. De lijst mag groeien.
@@ -765,5 +768,5 @@ De set voor de demo is compleet: geschilderd in waterverf en gouache, gemaakt me
 - Vallende regen, sneeuw en blaadjes maakt Claude Code in beweging.
 - Het dagboek krijgt 's nachts een zacht warm gloedje, zodat het vindbaar blijft.
 - De losse onderdelen worden per stuk uitgeknipt met een achtergrondverwijderaar.
-- Nog te maken: de lente-tuin, en de luchten voor herfst en winter.
+- Nog te maken: de lente-tuin, en eigen luchten voor herfst en winter (nu kleurt de zomerlucht mee).
 - Later: een professionele tekenaar maakt de definitieve kunst. Deze afbeeldingen dienen dan als stijlvoorbeeld.

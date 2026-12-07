@@ -126,6 +126,21 @@
     var tussen = function (x) { return Math.max(0, Math.min(1, x)); };
     return uur < 12 ? tussen((op + half - uur) / (2 * half)) : tussen((uur - (onder - half)) / (2 * half));
   }
+  /* Het jaargetij volgt de kalender: herfst en winter hebben een eigen tuin. (De lente-tuin is er nog niet.) */
+  function jaargetij() {
+    if (S.jaar && S.jaar !== 'kalender') return S.jaar;
+    var m = new Date().getMonth();
+    return m >= 8 && m <= 10 ? 'herfst' : m === 11 || m <= 1 ? 'winter' : 'zomer';
+  }
+  function zetJaargetij() {
+    var j = jaargetij(), eigen = j !== 'zomer';
+    el.scherm.dataset.jaar = j;
+    if (eigen) el.jaarTuin.src = A + 'achtergronden/tuin-' + j + '.jpg';
+    el.jaarTuin.style.display = eigen ? '' : 'none';
+    // 's Nachts: dezelfde tuin, in het donker
+    var nacht = A + 'achtergronden/tuin-' + (eigen ? j + '-nacht' : 'nacht') + '.jpg';
+    if (el.nachtTuin.getAttribute('src') !== nacht) el.nachtTuin.src = nacht;
+  }
   /* De maan staat zoals ze vannacht echt staat: 0 = nieuwe maan, 0.5 = volle maan. */
   function maanStand(d) {
     var q = /[?&]maan=([0-9.]+)/.exec(location.search); // om een stand te bekijken: index.html?maan=0.5
@@ -171,6 +186,7 @@
     el.schemer.style.opacity = 4 * n * (1 - n) * 0.9;
     el.scherm.classList.toggle('nacht', S.isNacht);
     el.scherm.style.setProperty('--avond', n);
+    zetJaargetij();
     G.nacht(S.isNacht);
     if (was !== S.isNacht) { bouwDek(false); zetDieren(); }
   }
@@ -437,8 +453,8 @@
         p.bordje ? h('span', null, p.bordje) : null));
     });
     // Diertjes: overdag één gast, 's nachts een uiltje en vuurvliegjes
-    el.konijn = h('button', { class: 'kaal dier', 'aria-label': T.tuin.konijn, style: 'left:280px;top:636px;width:70px;height:72px', onclick: konijnTik }, h('img', { src: A + 'dieren/konijn.png', alt: '', style: 'width:64px' }));
-    el.konijnHup = h('img', { src: A + 'dieren/konijnhop.png', alt: '', style: 'position:absolute;left:274px;top:650px;width:78px;opacity:0;pointer-events:none' });
+    el.konijn = h('button', { class: 'kaal dier', 'aria-label': T.tuin.konijn, style: 'left:280px;top:636px;width:70px;height:72px', onclick: konijnTik }, h('i', { class: 'schaduw' }), h('img', { src: A + 'dieren/konijn.png', alt: '', style: 'width:64px' }));
+    el.konijnHup = h('div', { class: 'hupper', style: 'position:absolute;left:274px;top:650px;width:78px;opacity:0;pointer-events:none' }, h('i', { class: 'schaduw' }), h('img', { src: A + 'dieren/konijnhop.png', alt: '', style: 'width:78px' }));
     el.vlinder = h('div', { 'aria-hidden': 'true', class: 'dier', style: 'position:absolute;left:40px;top:470px;width:44px;pointer-events:none;animation:fladder 16s ease-in-out infinite' }, h('img', { src: A + 'dieren/vlinder.png', alt: '', style: 'width:44px;animation:klap .45s ease-in-out infinite alternate' }));
     el.uil = h('button', { class: 'kaal dier', 'aria-label': T.tuin.uil, style: 'left:40px;top:148px;width:56px;height:66px;transition:opacity 1.6s ease', onclick: function () { S.uilSlaapt = !S.uilSlaapt; el.uil.firstChild.src = A + 'dieren/' + (S.uilSlaapt ? 'uilslaap' : 'uil') + '.png'; } }, h('img', { src: A + 'dieren/uil.png', alt: '', style: 'width:46px' }));
     el.vuur = h('div', { id: 'vuurvliegjes', 'aria-hidden': 'true' },
@@ -467,8 +483,8 @@
   }
   function konijnTik() {
     klokken.konijn = setTimeout(function () {
-      el.konijnHup.style.animation = 'hupterug 2.2s linear both';
-      klokken.konijn = setTimeout(function () { klokken.konijn = 0; el.konijnHup.style.animation = 'none'; zetDieren(); }, 2000);
+      el.konijnHup.classList.add('terug'); el.konijnHup.style.animation = 'hupterug 2.2s linear both';
+      klokken.konijn = setTimeout(function () { klokken.konijn = 0; el.konijnHup.style.animation = 'none'; el.konijnHup.classList.remove('terug'); zetDieren(); }, 2000);
     }, 8000);
     el.konijnHup.style.animation = 'hupweg 2s linear both'; zetDieren();
   }
@@ -506,7 +522,7 @@
       return e;
     }).filter(function (e) { return !(e.inkomend && P.inkomend.staat === 'nee'); }).sort(function (a, b) { return a.y - b.y; });
   }
-  function openDagboek() { G.fx('blad'); S.dagboek = true; S.sprong = ''; S.omslag = !S.omslagGezien; S.omslagGezien = true; if (P.lint) S.naar = P.lint; teken(true); }
+  function openDagboek() { G.fx('blad'); S.dagboek = true; S.sprong = ''; S.omslag = false; if (P.lint) S.naar = P.lint; teken(true); }
   function sluitDagboek() { G.fx('blad'); S.meer = false; S.dagboek = false; S.sprong = ''; S.ontgrendeld = false; teken(); }
   function slaOm(i, richting) { G.fx('blad'); S.meer = false; S.blz = i; S.naar = ''; S.sprong = ''; S.sla = richting; teken(); }
 
@@ -1209,7 +1225,7 @@
   /* Menu */
   function laagMenu(vers) {
     var rij = function (tekst, onder, rechts, actie) { return h('button', { class: 'rij', onclick: actie }, h('span', null, tekst, onder ? h('small', null, onder) : null), h('b', null, rechts)); };
-    var gasten = ['robin', 'konijn', 'vlinder'], nachten = ['klok', 'dag', 'nacht'];
+    var gasten = ['robin', 'konijn', 'vlinder'], nachten = ['klok', 'dag', 'nacht'], jaren = ['kalender', 'zomer', 'herfst', 'winter'];
     return h('div', { class: 'laag blad' + (vers ? ' nieuw' : ''), 'data-rol': 'menu', style: 'gap:10px', role: 'dialog', 'aria-modal': 'true' },
       kop(T.menu.titel, T.vast.sluiten, function () { G.fx('tik'); S.menu = false; S.opnieuw = false; teken(); }),
       h('div', { class: 'kaart zand', style: 'gap:4px' },
@@ -1237,6 +1253,7 @@
       rij(T.menu.gegevens, '', T.menu.privacy, function () { S.info = 'privacy'; teken(true); }),
       h('span', { class: 'kopje' }, T.menu.demo),
       rij(T.menu.nacht, T.menu.nachtUitleg, T.menu.nachtKeuzes[S.nacht], function () { S.nacht = nachten[(nachten.indexOf(S.nacht) + 1) % 3]; zetTijd(); teken(); }),
+      rij(T.menu.jaar, T.menu.jaarUitleg, T.menu.jaarKeuzes[S.jaar || 'kalender'], function () { S.jaar = jaren[(jaren.indexOf(S.jaar || 'kalender') + 1) % 4]; zetJaargetij(); teken(); }),
       rij(T.menu.diertje, T.menu.diertjeUitleg, T.tuin[S.gast], function () { S.gast = gasten[(gasten.indexOf(S.gast) + 1) % 3]; zetDieren(); teken(); }),
       S.opnieuw ? h('div', { class: 'kaart', style: 'gap:10px' },
         h('span', { class: 'lopend' }, T.menu.opnieuwVraag),
@@ -1332,7 +1349,8 @@
     var tegel = function (naam, top, nacht) { return h('img', { class: 'tegel' + (nacht ? ' nachttegel' : ''), src: A + 'achtergronden/' + naam + '.jpg', alt: '', style: 'top:' + top + 'px' }); };
     el.wereld = h('div', { id: 'wereld' },
       tegel('lucht-dag', 0), el.nachtLucht = tegel('lucht-nacht', 0, true),
-      tegel('tuin-dag', 844), el.nachtTuin = tegel('tuin-nacht', 844, true),
+      el.jaarLucht = h('div', { id: 'jaarlucht', 'aria-hidden': 'true' }),
+      tegel('tuin-dag', 844), el.jaarTuin = h('img', { class: 'tegel', alt: '', style: 'top:844px;display:none' }), el.nachtTuin = tegel('tuin-nacht', 844, true),
       h('div', { id: 'naad', 'aria-hidden': 'true' }),
       el.schemer = h('div', { id: 'schemer', 'aria-hidden': 'true' }),
       el.tint = h('div', { id: 'tint', 'aria-hidden': 'true' }), el.regen = h('div', { id: 'regen', 'aria-hidden': 'true' }),
