@@ -503,10 +503,10 @@
   }
   function konijnTik() {
     klokken.konijn = setTimeout(function () {
-      el.konijnHup.classList.add('terug'); el.konijnHup.style.animation = 'hupterug 2.2s linear both';
-      klokken.konijn = setTimeout(function () { klokken.konijn = 0; el.konijnHup.style.animation = 'none'; el.konijnHup.classList.remove('terug'); zetDieren(); }, 2000);
+      el.konijnHup.classList.add('terug'); el.konijnHup.style.animation = 'hupterug .85s linear both';
+      klokken.konijn = setTimeout(function () { klokken.konijn = 0; el.konijnHup.style.animation = 'none'; el.konijnHup.classList.remove('terug', 'springt'); zetDieren(); }, 800);
     }, 8000);
-    el.konijnHup.style.animation = 'hupweg 2s linear both'; zetDieren();
+    el.konijnHup.classList.add('springt'); el.konijnHup.style.animation = 'hupweg .8s linear both'; zetDieren(); // in één sprong weg
   }
   function geefPlekje(tekst, bordje, bron) {
     var p = { id: nieuwId('g'), tekst: tekst, bordje: bordje || '', bron: bron || '' };
