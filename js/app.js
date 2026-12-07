@@ -452,6 +452,11 @@
       var g = h('img', { class: 'giet', src: A + 'tuin/gieter-giet.png', alt: '', style: 'left:' + Math.min(250, waar.left + 52) + 'px;top:' + (waar.top - 96) + 'px' });
       el.tuin.appendChild(g); setTimeout(function () { if (g.parentNode) g.parentNode.removeChild(g); }, 2000);
     }
+    if (waar && nu !== was) [[-30, -8, 0], [34, -22, .12], [-12, -44, .24], [26, 6, .3], [4, -30, .4]].forEach(function (b) {
+      // Een paar blaadjes dwarrelen op rond het plantje dat net gegroeid is
+      var e = h('img', { class: 'groeiblad', src: A + 'weer/blad.png', alt: '', style: 'left:' + (waar.left + 51 + b[0]) + 'px;top:' + (waar.top + 26 + b[1]) + 'px;animation-delay:' + (1 + b[2]) + 's' });
+      el.tuin.appendChild(e); setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); }, 3200);
+    });
     bericht(nu !== was ? T.tuin.gegroeid[nu] : T.tuin.waterGegeven);
   }
   function bouwTuin(nieuwePlant) {
@@ -1071,7 +1076,7 @@
         tegel(T.vragen.tegel, 'tuin/sprietje', function () { S.sprong = 'vragen'; teken(true); }),
         tegel(T.terug.titel, 'weer/regenboog', function () { S.sprong = 'terugblik'; teken(true); })),
       h('span', { class: 'kopje', style: 'margin-top:12px' }, T.inhoud.alle),
-      lijst.map(function (m, x) { return m.hoofdstuk ? h('span', { class: 'tussenkop' }, m.hoofdstuk) : h('button', { class: 'inhoudregel', onclick: function () { slaOm(x, x >= i ? 'n' : 'p'); } }, h('span', null, m.kop), h('small', null, m.nr)); }),
+      lijst.map(function (m, x) { return m.hoofdstuk ? h('span', { class: 'tussenkop' }, m.hoofdstuk) : h('button', { class: 'inhoudregel' + (m.id === P.lint ? ' hier' : ''), onclick: function () { slaOm(x, x >= i ? 'n' : 'p'); } }, h('span', null, m.id === P.lint ? h('span', { class: 'lintje', role: 'img', 'aria-label': T.lint.inhoud }) : null, m.kop), h('small', null, m.nr)); }),
       h('button', { class: 'groteknop warm', style: 'margin-top:14px;min-height:60px;display:flex;align-items:center;justify-content:center;gap:10px', onclick: function () { S.sprong = 'afdruk'; S.afdrukBericht = ''; teken(true); } }, ic('print', 24), T.inhoud.afdrukken));
   }
   /* Vragen die iets oproepen: kies er een, en je begint meteen te vertellen */
