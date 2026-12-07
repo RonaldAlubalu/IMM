@@ -130,8 +130,8 @@ Let op: de prijzen komen uit vergelijkingssites en blogs, niet van de prijspagin
 | Kosten | Wat gevonden is | Wat dat betekent |
 | --- | --- | --- |
 | Opslag in de EU (foto's, stem) | Ongeveer € 7 tot € 16 per 1.000 GB per maand (Hetzner, Scaleway) | Een gebruiker met 5 GB kost ongeveer € 0,40 tot € 1 per jaar |
-| Spraak naar tekst | Ongeveer $ 0,003 tot $ 0,016 per minuut | 10 minuten inspreken per maand kost ongeveer € 0,30 tot € 1,80 per jaar |
-| Vertalen | Ongeveer $ 20 tot $ 25 per miljoen tekens (Google, DeepL) | Een wolkje van 100 tekens in 5 talen kost ongeveer 1 cent, als we elke vertaling één keer maken en bewaren |
+| Spraak naar tekst | Via een dienst ongeveer $ 0,003 tot $ 0,016 per minuut | Vervalt: de telefoon doet dit zelf (besluit hieronder), dus geen kosten |
+| Vertalen | Vertaaldienst: ongeveer $ 20 tot $ 25 per miljoen tekens (Google, DeepL). Via AI naar schatting een stuk goedkoper; die prijs is nog niet opgezocht | In het begin alleen Nederlands en Engels, elk wolkje één keer vertaald en bewaard: ruim onder een cent per wolkje |
 | E-mail voor inlogcodes | Ongeveer $ 10 tot $ 15 per maand voor 10.000 mails | Ongeveer 0,1 cent per inlogcode |
 | Appwinkels | Ongeveer 15% voor kleine ontwikkelaars (Apple en Google) | Gaat van elke betaling in de app af; de regels in de EU zijn in 2026 in beweging |
 | Beveiligingstest | Internationaal ongeveer € 4.000 tot € 30.000 per platform; geen Nederlandse prijs gevonden | Eenmalig vóór de start; offertes opvragen |
@@ -141,7 +141,7 @@ Let op: de prijzen komen uit vergelijkingssites en blogs, niet van de prijspagin
 Wat hieruit volgt:
 
 - Vertalen is de post om op te letten. Vertalen we elk wolkje opnieuw voor elke lezer, dan kost één actieve lezer al snel meer dan € 10 per jaar. Vertalen we elk wolkje één keer per taal en bewaren we dat, dan is het ongeveer een cent per geschreven wolkje.
-- Opslag en spraak zijn per gebruiker klein: samen ongeveer € 1 tot € 3 per jaar voor iemand die veel foto's en stem gebruikt.
+- Opslag is per gebruiker klein: ongeveer € 0,40 tot € 1 per jaar bij 5 GB. Spraak naar tekst kost niets, omdat de telefoon het zelf doet.
 - De vaste kosten (moderatie, jurist, beveiligingstest, servers) bepalen hoeveel betalende gebruikers nodig zijn.
 
 Rekenvoorbeeld bij een jaarabonnement van € 12 (een voorbeeldprijs, geen besluit):
@@ -151,16 +151,24 @@ Rekenvoorbeeld bij een jaarabonnement van € 12 (een voorbeeldprijs, geen beslu
 | Gebruiker betaalt | € 12,00 |
 | Zonder 21% btw | ongeveer € 9,90 |
 | Na ongeveer 15% voor de appwinkel | ongeveer € 8,40 |
-| Na opslag en spraak (ongeveer € 1 tot € 3) | ongeveer € 5,40 tot € 7,40 |
+| Na opslag (ongeveer € 0,40 tot € 1) | ongeveer € 7,40 tot € 8,00 |
 
-Bij € 5.000 vaste kosten per jaar (een aanname) zijn dat ongeveer 700 tot 900 abonnees.
+Bij € 5.000 vaste kosten per jaar (een aanname) zijn dat ongeveer 650 abonnees.
 
 Wat er in het jaarabonnement kan zitten (voorstel, nog niet besloten): back-up van foto's en stem, samen een dagboek met partner of familie, stemmen bewaren, het dagboek nalaten aan een naaste, alle extra's uit het winkeltje, en korting op het gedrukte boek. Niet in het abonnement: muntjes, meer wolkjes en alles rond toegankelijkheid.
 
-Laagdrempelig verdienen, ideeën voor het winkeltje (voorstel, nog niet besloten):
+Besloten (eigenaar, 7 december 2026), voor het winkeltje:
 
 - Losse extra's voor een klein bedrag (ongeveer € 0,99 tot € 2,99): een omslag, een soort papier, een setje stickers, een randje.
 - Stickersetjes per jaargetij of feestdag.
+
+Besloten (eigenaar, 7 december 2026), om kosten laag te houden:
+
+- Spraak naar tekst doet de telefoon zelf. Dat kost niets en de stem verlaat het toestel niet, wat ook past bij het versleutelen. Aandachtspunten: de kwaliteit verschilt per toestel en taal, en in een gewone browser gaat spraak soms toch naar de maker van de browser; in de echte app gebruiken we alleen herkenning op het toestel.
+- Vertalen van wolkjes gaat via AI, en in het begin alleen tussen Nederlands en Engels. Elk wolkje wordt één keer vertaald en bewaard. Dezelfde AI-stap kan een wolkje meteen een eerste keer beoordelen voor de moderatie, zodat een mens alleen de twijfelgevallen ziet. Alleen wolkjes gaan naar de AI; die zijn toch openbaar. Tekst uit het dagboek gaat er nooit heen.
+
+Verdere ideeën voor het winkeltje (voorstel, nog niet besloten):
+
 - "Trakteer op een kopje thee": een vrijwillige bijdrage van bijvoorbeeld € 1, € 3 of € 5, zonder dat je er iets voor terugkrijgt. Past bij de theekopjes op het bankje.
 - Eén herinnering als gedrukte kaart of klein prentje, goedkoper dan een heel boek.
 - De pdf in hoge kwaliteit als losse aankoop, voor wie geen boek wil.
@@ -442,7 +450,7 @@ Hoe we dat bereiken:
 - Zo min mogelijk leesbaar bewaren: alleen het e-mailadres en wat technisch nodig is om de app te laten werken.
 - Servers in de EU. Back-ups zijn ook versleuteld.
 - Geen meetprogramma's of foutmeldingen die inhoud van het dagboek meesturen.
-- Spraak naar tekst en vertalen: tekst uit het dagboek gaat niet leesbaar naar een andere partij, tenzij de gebruiker daar per keer voor kiest. Hoe dit samengaat met versleutelen moet nog worden uitgezocht.
+- Spraak naar tekst doet de telefoon zelf, dus de stem en de tekst verlaten het toestel niet (besluit 7 december 2026). Vertalen geldt alleen voor wolkjes; tekst uit het dagboek gaat nooit naar een andere partij.
 - Alles weg kunnen halen: het dagboek downloaden en het account echt verwijderen, ook uit de back-ups na de bewaartermijn.
 - Vóór de app live gaat test een extern bedrijf de beveiliging, naast de jurist die de privacyverklaring nakijkt.
 
@@ -578,6 +586,7 @@ Wolkjes worden automatisch vertaald naar de taal van de lezer, zodat gedachten u
 - Moderatie moet in elke ondersteunde taal werken.
 - Ingesproken herinneringen worden eerst naar tekst omgezet. De stem zelf blijft in de eigen taal.
 - De app start in het Nederlands en is vanaf het begin voorbereid op meer talen.
+- Besluit 7 december 2026: vertalen gaat via AI, in het begin alleen tussen Nederlands en Engels. Spraak naar tekst doet de telefoon zelf (zie Kosten en inkomsten).
 
 ## Besluiten
 
