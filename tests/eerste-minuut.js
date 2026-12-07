@@ -110,7 +110,7 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: 'Inhoud' }).click();
     ok('6 inhoudspagina met hoofdstukken', await page.getByRole('button', { name: 'Tijdlijn' }).isVisible());
     await foto('6-inhoud');
-    await page.getByRole('button', { name: 'Terug' }).click();
+    await page.getByRole('button', { name: 'Terug', exact: true }).click();
     await page.getByRole('button', { name: 'Sluiten' }).click();
     await page.waitForTimeout(300);
 
@@ -228,6 +228,11 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: 'Dagboek', exact: true }).click();
     await page.getByRole('button', { name: 'Inhoud' }).click();
     ok('inhoud: hoofdstukken als tussenkop, bladzijden goed genummerd', await tekst('Kindertijd').isVisible() && await page.getByText('undefined').count() === 0);
+    await page.getByRole('button', { name: /^Terugblik/ }).click();
+    ok('terugblik: wat jij deed, in woorden en zonder cijfers', await tekst('een gedachte los als wolkje').isVisible() && await tekst('een herinnering in je dagboek').isVisible() && !/\d/.test(await page.locator('[data-rol=terugblik] .kaart').innerText()));
+    ok('terugblik: foto\'s uit het dagboek', await page.locator('.terugfotos img').count() >= 1);
+    await foto('8-terugblik');
+    await page.getByRole('button', { name: 'Terug', exact: true }).click();
     await page.getByRole('button', { name: 'Vragen die iets oproepen' }).click();
     await foto('8-vragen');
     await page.getByRole('button', { name: 'Wat was je eerste huisdier?' }).click();

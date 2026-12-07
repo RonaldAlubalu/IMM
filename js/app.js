@@ -61,7 +61,7 @@
 
   /* ---------- Wat bewaard blijft (in de browser) ---------- */
   var SLEUTEL = 'imm-demo-1';
-  var P = { stijl: { lijst: 'wit', letter: 'rond', papier: 'creme', omslag: 'rood', randje: 'uit' }, stickers: {}, naam: '', lint: '', munten: 12, welkom: true, groot: false, geluid: false, links: false, openOp: 'lucht', geboorte: '', momenten: [], wijzig: {}, weg: {}, laatstWeg: '', begraven: {}, planten: [], plantWeg: {}, gedachten: null, mensen: null, wolken: [], dag: '', volg: 1, pin: '1234', delen: {}, inkomend: { staat: 'vraag', mijn: '' }, versie: 2 };
+  var P = { daden: [], stijl: { lijst: 'wit', letter: 'rond', papier: 'creme', omslag: 'rood', randje: 'uit' }, stickers: {}, naam: '', lint: '', munten: 12, welkom: true, groot: false, geluid: false, links: false, openOp: 'lucht', geboorte: '', momenten: [], wijzig: {}, weg: {}, laatstWeg: '', begraven: {}, planten: [], plantWeg: {}, gedachten: null, mensen: null, wolken: [], dag: '', volg: 1, pin: '1234', delen: {}, inkomend: { staat: 'vraag', mijn: '' }, versie: 2 };
   try { var oud = JSON.parse(localStorage.getItem(SLEUTEL) || '{}'); for (var k in oud) P[k] = oud[k]; } catch (e) {}
   if (!P.gedachten) P.gedachten = V.gedachten.slice();
   if (!P.mensen) P.mensen = V.mensen.slice();
@@ -71,6 +71,9 @@
   P.versie = 3;
   function bewaar() { try { localStorage.setItem(SLEUTEL, JSON.stringify(P)); return true; } catch (e) { return false; } }
   function nieuwId(letter) { return letter + (P.volg++); }
+  /* Wat je zelf deed, voor de terugblik. Alleen op dit toestel, alleen voor jou. */
+  function daad(soort, id) { P.daden.push({ t: Date.now(), soort: soort, id: id || '' }); if (P.daden.length > 600) P.daden.shift(); }
+  function daadWeg(id) { P.daden = P.daden.filter(function (d) { return !(d.id === id && d.gebaar); }); }
 
   /* ---------- De stand van het scherm ---------- */
   var S = {
@@ -344,7 +347,7 @@
   }
   function laatLos(tekst, uitTuin) {
     var w = { id: nieuwId('m'), n: P.wolken.length + P.volg, tekst: tekst, gemaakt: Date.now(), tuin: !!uitTuin };
-    P.wolken.push(w);
+    P.wolken.push(w); daad('wolk');
     if (!uitTuin) P.munten += 2;
     bewaar();
     S.view = 'lucht'; S.dagboek = false; plaatsWereld();
@@ -453,7 +456,7 @@
   }
   function geefPlekje(tekst, bordje, bron) {
     var p = { id: nieuwId('g'), tekst: tekst, bordje: bordje || '', bron: bron || '' };
-    P.planten.push(p);
+    P.planten.push(p); daad('plekje');
     if (bron) P.begraven[bron] = true;
     bewaar(); G.fx('schep');
     S.dagboek = false; S.sprong = ''; S.view = 'tuin'; plaatsWereld(); bouwTuin(p.id);
@@ -544,7 +547,7 @@
     else { m.datum = f.datum || vandaag(); m.speciaal = f.speciaal; }
     m.zicht = f.zicht; m.slot = f.slot && f.zicht === 'ik';
     m.titel = f.titel.trim() || (m.speciaal ? T.bewaar.specialeTitel : T.bewaar.nieuweTitel);
-    P.momenten.push(m);
+    m.gemaakt = Date.now(); P.momenten.push(m); daad('moment');
     var vol = !bewaar();
     if (vol) { m.foto = ''; m.meer = []; bewaar(); }
     sluitSchrijven();
@@ -623,8 +626,10 @@
         h('div', { class: 'twee' }, T.wolk.gebaren.map(function (g) {
           return h('button', { class: 'gebaar' + (S.gebaar[o.id] === g.soort ? ' gekozen' : ''), 'aria-pressed': S.gebaar[o.id] === g.soort ? 'true' : 'false', onclick: function () {
             G.fx('tik');
+            daadWeg(o.id);
             if (S.gebaar[o.id] === g.soort) { delete S.gebaar[o.id]; S.gezegd = vul(T.wolk.teruggenomen, { gebaar: g.naam }); }
-            else { S.gebaar[o.id] = g.soort; S.gezegd = vul(T.wolk.verstuurd, { gebaar: g.naam }); }
+            else { S.gebaar[o.id] = g.soort; S.gezegd = vul(T.wolk.verstuurd, { gebaar: g.naam }); daad(g.soort, o.id); P.daden[P.daden.length - 1].gebaar = true; }
+            bewaar();
             zetTeken(o.id); teken();
           } }, h('img', { src: A + TEKEN[g.soort] + '.png', alt: '' }), h('span', null, g.naam, h('small', null, g.uitleg)));
         })),
@@ -897,6 +902,7 @@
       S.sprong === 'inhoud' && sprongInhoud(lijst, i, vers),
       S.sprong === 'tijdlijn' && sprongTijdlijn(lijst, i),
       S.sprong === 'vragen' && sprongVragen(),
+      S.sprong === 'terugblik' && sprongTerugblik(lijst, i),
       S.sprong === 'gedachten' && sprongGedachten(),
       S.sprong === 'mensen' && sprongMensen(),
       S.sprong === 'persoon' && sprongPersoon(lijst),
@@ -992,6 +998,7 @@
       hoofdstuk(T.inhoud.mensen, p === 1 ? T.inhoud.persoon : vul(T.inhoud.personen, { n: p }), function () { S.sprong = 'mensen'; teken(true); }),
       hoofdstuk(T.inhoud.tijdlijn, T.inhoud.vroegerNu, function () { S.sprong = 'tijdlijn'; teken(true); }),
       hoofdstuk(T.vragen.titel, T.vragen.kort, function () { S.sprong = 'vragen'; teken(true); }),
+      hoofdstuk(T.terug.titel, T.terug.kort, function () { S.sprong = 'terugblik'; teken(true); }),
       h('span', { class: 'kopje', style: 'margin-top:14px' }, T.inhoud.alle),
       lijst.map(function (m, x) { return m.hoofdstuk ? h('span', { class: 'klein', style: 'margin-top:8px;font-size:15px;font-weight:700;color:#8A2A25' }, m.hoofdstuk) : h('button', { class: 'hoofdstuk regel', onclick: function () { slaOm(x, x >= i ? 'n' : 'p'); } }, h('span', null, m.kop), h('small', null, vul(T.inhoud.blz, { n: m.nr }))); }),
       h('button', { class: 'groteknop warm', style: 'margin-top:14px;min-height:60px;display:flex;align-items:center;justify-content:center;gap:10px', onclick: function () { S.sprong = 'afdruk'; S.afdrukBericht = ''; teken(true); } }, ic('print', 24), T.inhoud.afdrukken));
@@ -1006,6 +1013,44 @@
           return h('button', { class: 'hoofdstuk regel', onclick: function () { S.sprong = ''; beginSchrijven('dagboek'); S.f.vraag = v[0]; S.f.titel = v[1]; teken(true); } }, h('span', null, v[0]));
         })];
       }));
+  }
+  /* Terugblik: wat er in een periode was, in woorden en zonder cijfers (geen tellers), en wat er op deze dag in je leven staat */
+  function hoeVaak(n) { return n === 1 ? T.terug.vaak[0] : n < 4 ? T.terug.vaak[1] : n < 10 ? T.terug.vaak[2] : T.terug.vaak[3]; }
+  function sprongTerugblik(lijst, i) {
+    var per = S.terugblik || 'maand', nu = new Date(), vanaf = per === 'maand' ? nu.getTime() - 30 * 864e5 : per === 'jaar' ? new Date(nu.getFullYear(), 0, 1).getTime() : 0;
+    var tel = {}; P.daden.forEach(function (d) { if (d.t >= vanaf) tel[d.soort] = (tel[d.soort] || 0) + 1; });
+    var zinnen = ['wolk', 'boog', 'zon', 'paraplu', 'ikook', 'moment', 'plekje'].filter(function (k) { return tel[k]; }).map(function (k) { return vul(T.terug.zin[k], { vaak: hoeVaak(tel[k]) }); });
+    var ga = function (m) { var x = lijst.indexOf(m); return function () { slaOm(x, x >= i ? 'n' : 'p'); }; };
+    var echte = lijst.filter(function (m) { return !m.hoofdstuk; });
+    // Vandaag in jouw leven: dezelfde dag, anders dezelfde maand, anders dezelfde tijd van het jaar
+    var szn = function (mnd) { return mnd < 2 || mnd === 11 ? 0 : mnd < 5 ? 1 : mnd < 8 ? 2 : 3; };
+    var toen = echte.filter(function (m) { return m.datum && !m.leeftijd && +m.datum.slice(0, 4) < nu.getFullYear(); }).map(function (m) {
+      var d = new Date(m.datum + 'T12:00:00'), trap = d.getMonth() === nu.getMonth() ? (d.getDate() === nu.getDate() ? 0 : 1) : szn(d.getMonth()) === szn(nu.getMonth()) ? 2 : 9;
+      return { m: m, trap: trap, jaar: nu.getFullYear() - d.getFullYear() };
+    }).filter(function (o) { return o.trap < 9; }).sort(function (a, b) { return a.trap - b.trap; });
+    if (toen.length) toen = toen.filter(function (o) { return o.trap === toen[0].trap; }).slice(0, 3);
+    var nieuw = echte.filter(function (m) { return m.gemaakt && m.gemaakt >= vanaf; });
+    var fotos = echte.filter(function (m) { return m.foto && !m.dicht; }).slice(-6);
+    return h('div', { class: 'laag blad sprong', 'data-rol': 'terugblik', style: 'gap:10px' },
+      kop(T.terug.titel, T.vast.terug, function () { S.sprong = 'inhoud'; teken(true); }),
+      h('span', { class: 'uitleg' }, T.terug.uitleg),
+      h('span', { class: 'kopje', style: 'margin-top:8px' }, T.terug.vandaag),
+      toen.length ? toen.map(function (o) {
+        return h('button', { class: 'terugkaart', onclick: ga(o.m) },
+          o.m.foto && !o.m.dicht && h('img', { src: o.m.foto, alt: '' }),
+          h('span', null, h('small', null, vul(T.terug.trap[o.trap], { n: o.jaar })), h('b', null, o.m.kop), !o.m.dicht && o.m.tekst && h('i', null, flard(o.m.tekst, 14))));
+      }) : h('span', { class: 'lopend', style: 'color:var(--bruin)' }, T.terug.nietsVandaag),
+      h('span', { class: 'kopje', style: 'margin-top:12px' }, T.terug.periode),
+      h('div', { class: 'drie' }, ['maand', 'jaar', 'alles'].map(function (k) {
+        return h('button', { class: 'keuze' + (per === k ? ' gekozen' : ''), 'aria-pressed': per === k ? 'true' : 'false', onclick: function () { S.terugblik = k; teken(); } }, T.terug.per[k]);
+      })),
+      h('div', { class: 'kaart zand', style: 'gap:8px;flex-shrink:0' },
+        zinnen.length ? zinnen.map(function (z) { return h('span', { class: 'serif', style: 'font-size:18px;line-height:26px' }, z); }) : h('span', { class: 'serif', style: 'font-size:18px;line-height:26px' }, T.terug.stil)),
+      nieuw.length > 0 && [h('span', { class: 'kopje', style: 'margin-top:8px' }, T.terug.bewaard),
+        nieuw.map(function (m) { return h('button', { class: 'hoofdstuk regel', onclick: ga(m) }, h('span', null, m.kop), h('small', null, m.wanneer)); })],
+      fotos.length > 0 && [h('span', { class: 'kopje', style: 'margin-top:8px' }, T.terug.fotos),
+        h('div', { class: 'terugfotos' }, fotos.map(function (m) { return h('button', { 'aria-label': m.kop, onclick: ga(m) }, h('img', { src: m.foto, alt: '' })); }))],
+      h('span', { class: 'klein', style: 'margin-top:8px' }, T.terug.voet));
   }
   function sprongTijdlijn(lijst, i) {
     return h('div', { class: 'laag blad sprong', 'data-rol': 'tijdlijn', style: 'gap:10px' },

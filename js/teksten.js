@@ -2,6 +2,30 @@
    Vertalen = dit bestand kopiëren en de teksten vervangen.
    {naam} tussen accolades wordt door de app ingevuld. */
 window.TEKST = {
+  terug: {
+    titel: 'Terugblik',
+    kort: 'wat er was',
+    uitleg: 'Een rustige blik achterom. Alleen jij ziet dit.',
+    vandaag: 'Vandaag in jouw leven',
+    trap: ['Vandaag, {n} jaar geleden', 'Deze maand, {n} jaar geleden', 'In deze tijd van het jaar, {n} jaar geleden'],
+    nietsVandaag: 'Bij deze tijd van het jaar staat er nog niets in je dagboek.',
+    periode: 'Wat jij deed',
+    per: { maand: 'Deze maand', jaar: 'Dit jaar', alles: 'Alles' },
+    vaak: ['één keer', 'een paar keer', 'meerdere keren', 'vaak'],
+    zin: {
+      wolk: 'Je liet {vaak} een gedachte los als wolkje.',
+      boog: 'Je stuurde {vaak} een regenboog.',
+      zon: 'Je stuurde {vaak} een zonnestraal.',
+      paraplu: 'Je schuilde {vaak} met iemand onder de paraplu.',
+      ikook: 'Je zei {vaak} "ik ook".',
+      moment: 'Je bewaarde {vaak} een herinnering in je dagboek.',
+      plekje: 'Je gaf {vaak} iets een plekje in de tuin.'
+    },
+    stil: 'In deze periode is het stil geweest. Dat mag.',
+    bewaard: 'Bewaard in deze periode',
+    fotos: 'Foto\'s uit je dagboek',
+    voet: 'Hier staan geen aantallen. Het is geen score.'
+  },
   winkel: {
     titel: 'Winkeltje',
     kort: 'Papier, lijstjes, omslag en stickers',
