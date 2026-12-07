@@ -375,7 +375,7 @@ De app krijgt een privacyverklaring in gewone taal, met een korte versie in het 
 Wat erin moet staan:
 
 - Welke gegevens de app bewaart: e-mailadres, dagboektekst, stemopnames, foto's, de tuin, en wolkjes zolang ze drijven.
-- Waar het staat en hoe het beveiligd is: versleuteld, bij voorkeur op servers in de EU.
+- Waar het staat en hoe het beveiligd is: op het toestel versleuteld, op servers in de EU (zie het hoofdstuk Beveiliging).
 - Wie het kan zien: alleen de gebruiker en wie zelf is uitgenodigd. Een moderator ziet alleen gemelde wolkjes.
 - Welke andere partijen meewerken, bijvoorbeeld voor spraak naar tekst en vertalen.
 - Geen advertenties en geen verkoop van gegevens. Inloggen gaat alleen met een e-mailadres.
@@ -384,6 +384,37 @@ Wat erin moet staan:
 - Een minimumleeftijd, en hoe je vragen of klachten kwijt kunt.
 
 Aandachtspunt: verhalen over gevoelens en gezondheid kunnen onder de AVG als extra gevoelige gegevens tellen. Dat is het eerste punt voor de jurist.
+
+## Beveiliging
+
+Uitgangspunt (eigenaar, 7 december 2026): het dagboek is heel persoonlijk. Als er ooit iemand inbreekt in de database, mag er niets leesbaars op straat liggen.
+
+De demo heeft geen database: alles staat alleen in de browser op het eigen toestel. Dit hoofdstuk gaat over de echte app.
+
+Hoe we dat bereiken:
+
+- Versleutelen op het toestel: herinneringen, gedachten, plekjes in de tuin, foto's, stemopnames en de namen van mensen worden op het toestel versleuteld voordat ze naar de server gaan. De sleutel staat nooit op de server. Ook wij en de hostingpartij kunnen de inhoud niet lezen.
+- Zo min mogelijk leesbaar bewaren: alleen het e-mailadres en wat technisch nodig is om de app te laten werken.
+- Servers in de EU. Back-ups zijn ook versleuteld.
+- Geen meetprogramma's of foutmeldingen die inhoud van het dagboek meesturen.
+- Spraak naar tekst en vertalen: tekst uit het dagboek gaat niet leesbaar naar een andere partij, tenzij de gebruiker daar per keer voor kiest. Hoe dit samengaat met versleutelen moet nog worden uitgezocht.
+- Alles weg kunnen halen: het dagboek downloaden en het account echt verwijderen, ook uit de back-ups na de bewaartermijn.
+- Vóór de app live gaat test een extern bedrijf de beveiliging, naast de jurist die de privacyverklaring nakijkt.
+
+Wat het kost:
+
+- Sleutel kwijt is dagboek kwijt. Inloggen met e-mailadres en code levert geen sleutel op, dus er komt iets bij (zie de open vraag hieronder). Wij kunnen een dagboek niet voor iemand terughalen.
+- Delen is meer werk: een gedeelde herinnering wordt met een aparte sleutel voor de ander versleuteld.
+- Wolkjes zijn anders: die zijn bedoeld om door anderen gelezen te worden en worden gemodereerd. Ze kunnen dus niet zo versleuteld worden. Ze worden kort bewaard en los van het account.
+- Zoeken gebeurt op het toestel, niet op de server.
+- De afgeschermde bladzijde met pincode in de demo is alleen een scherm ervoor, geen echte beveiliging. In de echte app komt de beveiliging van het versleutelen.
+
+Open vragen voor de eigenaar:
+
+- Herstelcode of wachtzin? Voorstel: een herstelcode die je bij het aanmaken één keer ziet en kunt afdrukken.
+- Wat gebeurt er als iemand die kwijtraakt? Voorstel: eerlijk zeggen dat het dagboek dan niet terug te halen is, en vooraf een paar keer vragen of de code goed bewaard is.
+- Een tweede toestel toevoegen: via de herstelcode, of door het te bevestigen op het eerste toestel?
+- Overlijden: kan iemand de herstelcode aan een naaste nalaten?
 
 ## Geen vervanging van hulp
 
@@ -520,6 +551,7 @@ Wolkjes worden automatisch vertaald naar de taal van de lezer, zodat gedachten u
 - Bij het bewaren van een herinnering is er een derde keuze: "Ik weet het jaar" (naast de dag en de leeftijd). Bij een antwoord op een vraag staat die al gekozen, want zo'n herinnering is bijna nooit van vandaag. Op de bladzijde staat dan alleen het jaar (besluit eigenaar, 7 december 2026).
 - Laat je bij "Ik weet het jaar" het jaar leeg, dan staat er "Ergens vroeger" op de bladzijde (geen datum van vandaag); zulke bladzijden staan vooraan in het dagboek. In de lijst met vragen krijgt een beantwoorde vraag een zacht vinkje; tik erop en je leest je antwoord (besluit eigenaar, 7 december 2026).
 - Bij een antwoord op een vraag staat de vraag klein onder de titel op de bladzijde. Onder "Meer…" staat "Nog iets vertellen bij deze vraag" (een tweede bladzijde bij dezelfde vraag). Bij "Ergens vroeger" kun je via Wijzigen alsnog een jaar invullen (besluit eigenaar, 7 december 2026).
+- Beveiliging: het dagboek wordt in de echte app op het toestel versleuteld, zodat de database alleen onleesbare inhoud bevat. Uitwerking en open vragen staan in het hoofdstuk Beveiliging (besluit eigenaar, 7 december 2026).
 - Water geven: het plantje groeit pas nadat de gieter weg is, niet tijdens het gieten. De gieter blijft even groot (besluit 7 december 2026).
 - Seizoensrandje (5 december 2026): staat standaard uit en is een extra uit het winkeltje.
 - Foto's bij een herinnering (5 december 2026): hooguit drie, zodat je alleen de bijzondere bewaart, zoals in een fotoboek. Wie een gedeelde herinnering accepteert, mag er naast een eigen stuk tekst één foto aan toevoegen.
