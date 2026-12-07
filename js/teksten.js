@@ -53,6 +53,7 @@ window.TEKST = {
     uitleg: 'Kies een vraag en vertel wat er bij je opkomt. Het hoeft niet te kloppen en niet af te zijn.',
     hulp: 'Weet je niet waar je moet beginnen? Kies een vraag',
     af: '(al beantwoord, tik om te lezen)',
+    nogIets: 'Nog iets vertellen bij deze vraag',
     groepen: [
       { naam: 'Eerste keren', vragen: [
         ['Wat was je eerste huisdier?', 'Mijn eerste huisdier'],
@@ -333,6 +334,7 @@ window.TEKST = {
     ikWas: 'Ik was ongeveer {leeftijd}',
     rond: ' · rond {jaar}',
     rondJaar: 'Rond {jaar}',
+    veldJaar: 'In welk jaar was dit? Als je het weet',
     vroeger: 'Ergens vroeger',
     vroegerKort: 'Vroeger',
     ongeveer: 'Ongeveer {leeftijd}',

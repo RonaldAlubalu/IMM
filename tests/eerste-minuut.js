@@ -279,7 +279,19 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: 'Bewaren in het dagboek' }).click();
     await page.getByRole('button', { name: 'Opslaan in het dagboek' }).click();
     ok('vraag: zonder jaar staat er "Ergens vroeger"', await tekst('Een blauwe met zijwieltjes.').isVisible() && (await page.locator('.bladzijde .etiket').first().innerText()).trim().toLowerCase() === 'ergens vroeger');
+    ok('vraag: de vraag staat klein op de bladzijde', await page.locator('.bladzijde .vraagregel').innerText() === 'Wat was je eerste fiets?');
     await foto('8-vraag-vroeger');
+    await page.getByRole('button', { name: 'Meer…' }).click();
+    ok('vraag: knop om nog iets te vertellen', await page.getByRole('button', { name: 'Nog iets vertellen bij deze vraag' }).isVisible());
+    await foto('8-vraag-meer');
+    await page.getByRole('button', { name: 'Wijzigen' }).click();
+    await page.locator('#bjaar').fill('1979');
+    await foto('8-vraag-jaar-alsnog');
+    await page.getByRole('button', { name: 'Opslaan', exact: true }).click();
+    ok('vraag: alsnog een jaar bij "Ergens vroeger"', await tekst('Een blauwe met zijwieltjes.').isVisible() && (await page.locator('.bladzijde .etiket').first().innerText()).trim() === '1979');
+    await page.getByRole('button', { name: 'Nog iets vertellen bij deze vraag' }).click();
+    ok('vraag: nog iets vertellen opent het schrijfvel met de vraag', await page.locator('[data-rol=kies], .vel').getByText('Wat was je eerste fiets?').first().isVisible());
+    await page.getByRole('button', { name: 'Annuleren' }).click();
     await page.getByRole('button', { name: 'Sluiten' }).click();
     // Winkeltje: papier en omslag kiezen, en een sticker plakken
     await page.getByRole('button', { name: 'Menu en account' }).click();

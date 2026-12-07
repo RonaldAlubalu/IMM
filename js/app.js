@@ -676,10 +676,11 @@
     };
     r.readAsDataURL(bestand);
   }
+  function geldigJaar(j) { return /^(1[89]|20)[0-9]{2}$/.test(j) && +j <= new Date().getFullYear(); }
   function slaMomentOp() {
     var f = S.f, m = { id: nieuwId('n'), tekst: f.tekst.trim(), plek: f.plek.trim(), wie: Object.keys(f.wie).filter(function (k) { return f.wie[k]; }), foto: f.fotos[0] || '', meer: f.fotos.slice(1), bijschrift: f.bijschrift.trim() };
     if (f.wanneer === 'leeftijd') m.leeftijd = f.leeftijd.trim() || T.bewaar.jong;
-    else if (f.wanneer === 'jaar' && /^(1[89]|20)[0-9]{2}$/.test(f.jaar) && +f.jaar <= new Date().getFullYear()) { m.datum = f.jaar + '-07-01'; m.alleenJaar = true; }
+    else if (f.wanneer === 'jaar' && geldigJaar(f.jaar)) { m.datum = f.jaar + '-07-01'; m.alleenJaar = true; }
     else if (f.wanneer === 'jaar') m.vroeger = true;
     else { m.datum = f.datum || vandaag(); m.speciaal = f.speciaal; }
     if (f.vraag) m.vraag = f.vraag;
@@ -1098,6 +1099,7 @@
         : h('span', { class: 'etiket' }, m.label),
       m.plek && h('span', { class: 'plek' }, ic('plek', 18, 2.2), m.plek),
       h('h2', null, m.titel),
+      m.vraag && !leeg && h('span', { class: 'vraagregel' }, m.vraag),
       m.steun && h('span', { class: 'bijschrift' }, m.steun),
       vorm === 'fotogroot' && plaatje, // de foto ingelijst onder de titel, het verhaal eronder
       verhaal,
@@ -1131,6 +1133,7 @@
         ? h('button', { class: 'pil', 'aria-expanded': 'false', onclick: function () { G.fx('tik'); S.meer = true; teken(); } }, T.dagboek.meer) : [
         h('button', { class: 'pil tuinpil', onclick: function () { S.wacht = { tekst: m.titel + '. ' + m.tekst, bron: m.id }; S.stap = 'bordje'; teken(true); } }, ic('kiem', 22), T.dagboek.plekje),
         h('button', { class: 'pil', onclick: function () { beginBewerk(m); } }, T.dagboek.wijzigen),
+        m.vraag && h('button', { class: 'pil', onclick: function () { S.meer = false; beginSchrijven('dagboek'); S.f.vraag = m.vraag; S.f.titel = m.titel; S.f.wanneer = 'jaar'; teken(true); } }, T.vragen.nogIets),
         h('button', { class: 'pil', onclick: function () { S.deelId = m.id; S.sprong = 'delen'; teken(true); } }, T.delen.knop),
         h('button', { class: 'pil', onclick: function () { S.sticker = m.id; teken(true); } }, T.winkel.plak)]),
       (P.stickers[m.id] || []).length > 0 && h('div', { class: 'stickers' }, P.stickers[m.id].map(function (k, x) {
@@ -1388,7 +1391,7 @@
   }
 
   /* Een moment wijzigen of verwijderen */
-  function beginBewerk(m) { S.bewerk = m.id; S.bf = { titel: m.titel, plek: m.plek || '', tekst: m.tekst || '', zicht: m.zicht === 'vrienden' ? 'vrienden' : 'ik', slot: !!m.slot, vorm: m.vorm || '', fotos: [m.foto].concat(m.meer || []).filter(Boolean), bijschrift: m.bijschrift || '' }; S.zeker = false; teken(true); }
+  function beginBewerk(m) { S.bewerk = m.id; S.bf = { titel: m.titel, plek: m.plek || '', tekst: m.tekst || '', zicht: m.zicht === 'vrienden' ? 'vrienden' : 'ik', slot: !!m.slot, vorm: m.vorm || '', fotos: [m.foto].concat(m.meer || []).filter(Boolean), bijschrift: m.bijschrift || '', vroeger: !!m.vroeger, jaar: '' }; S.zeker = false; teken(true); }
   function laagBewerk(vers) {
     var f = S.bf, dicht = function () { S.bewerk = ''; S.bf = null; S.zeker = false; teken(); };
     return h('div', { class: 'laag schuif' + (vers ? ' nieuw' : ''), role: 'dialog', 'aria-modal': 'true' },
@@ -1403,6 +1406,9 @@
           veld(f, 'titel', { id: 'btitel' }),
           h('label', { class: 'veld', for: 'bplek' }, T.dagboek.veldWaar),
           veld(f, 'plek', { id: 'bplek' }),
+          f.vroeger && [
+            h('label', { class: 'veld', for: 'bjaar' }, T.dagboek.veldJaar),
+            veld(f, 'jaar', { id: 'bjaar', inputMode: 'numeric', maxLength: 4, placeholder: T.bewaar.welkJaarPlek, na: function (e) { f.jaar = e.target.value = e.target.value.replace(/[^0-9]/g, ''); } })],
           h('label', { class: 'veld', for: 'btekst' }, T.dagboek.veldTekst),
           tekstvak(f, 'tekst', { id: 'btekst', style: 'height:120px' }),
           fotoKeuze(f, 'bbij'),
@@ -1416,7 +1422,7 @@
             G.fx('blad');
             var w = { titel: f.titel.trim() || T.dagboek.zonderTitel, plek: f.plek.trim(), tekst: f.tekst.trim(), zicht: f.zicht, slot: f.slot && f.zicht === 'ik', vorm: f.vorm, foto: f.fotos[0] || '', meer: f.fotos.slice(1), bijschrift: f.bijschrift.trim() }, id = S.bewerk;
             var eigen = P.momenten.filter(function (m) { return m.id === id; })[0];
-            if (eigen) { eigen.titel = w.titel; eigen.plek = w.plek; eigen.tekst = w.tekst; eigen.zicht = w.zicht; eigen.slot = w.slot; eigen.vorm = w.vorm; eigen.foto = w.foto; eigen.meer = w.meer; eigen.bijschrift = w.bijschrift; } else P.wijzig[id] = w;
+            if (eigen) { eigen.titel = w.titel; eigen.plek = w.plek; eigen.tekst = w.tekst; eigen.zicht = w.zicht; eigen.slot = w.slot; eigen.vorm = w.vorm; eigen.foto = w.foto; eigen.meer = w.meer; eigen.bijschrift = w.bijschrift; if (f.vroeger && geldigJaar(f.jaar)) { eigen.datum = f.jaar + '-07-01'; eigen.alleenJaar = true; delete eigen.vroeger; S.naar = id; } } else P.wijzig[id] = w;
             if (!bewaar()) { w.foto = ''; w.meer = []; if (eigen) { eigen.foto = ''; eigen.meer = []; } bewaar(); bericht(T.bewaar.vol); }
             dicht();
           } }, T.vast.opslaan),

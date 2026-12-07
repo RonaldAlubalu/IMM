@@ -360,6 +360,7 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 .hoofdstuk.regel{min-height:56px;font-size:19px;font-weight:500}
 .hoofdstuk.regel.af{align-items:center}
 .hoofdstuk.regel.af>span:first-child{opacity:.72}
+.vraagregel{font-family:Nunito,sans-serif;font-size:15px;line-height:21px;font-weight:600;color:var(--bruin);opacity:.85;margin-top:-4px}
 .vinkje{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:#DDE7CF;color:#4F6B45;display:flex;align-items:center;justify-content:center}
 /* Inhoud: zes zachte tegels, daaronder een rustige lijst */
 .tegels{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex-shrink:0}
