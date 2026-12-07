@@ -89,6 +89,12 @@ input,textarea{user-select:text;-webkit-user-select:text}
 .plant{width:120px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .plant span{padding:3px 10px;border-radius:10px;background:rgba(255,255,255,.5);font-size:13px;line-height:16px;font-weight:700;color:#33414F;white-space:nowrap}
 .dier{transition:opacity .4s ease}
+/* De vlinder zit op een bloem; alleen als hij vliegt klapt hij snel met zijn vleugels */
+#vlinder{width:44px;height:44px;transition:left 2.4s ease-in-out,top 2.4s ease-in-out,opacity .4s ease}
+#vlinder img{width:44px;animation:klaprust 2.2s ease-in-out infinite alternate}
+#vlinder.vliegt img{animation:klap .22s ease-in-out infinite alternate}
+/* Water geven: de gieter komt even boven het plantje */
+.giet{position:absolute;width:104px;pointer-events:none;animation:giet 1.9s ease-in-out both}
 /* Een zacht schaduwtje op het gras, onder het konijntje */
 .schaduw{position:absolute;left:8%;right:8%;bottom:0;height:13px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,62,48,.42),rgba(40,62,48,0))}
 .dier img,.hupper img{position:relative}
@@ -211,7 +217,7 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 #gegraven .plantje{align-self:center;height:92px;margin:-4px 0 -2px}
 #gegraven .groteknop{border:0;color:var(--lei-donker);border-radius:26px 22px 28px 20px/22px 28px 20px 26px;background:radial-gradient(120% 150% at 28% 18%,rgba(170,204,230,.95),rgba(191,217,236,.5))}
 #gegraven .groteknop.water{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;color:#24482A;background:radial-gradient(120% 150% at 28% 18%,rgba(176,208,152,.98),rgba(206,226,188,.6))}
-#gegraven .groteknop.water img{width:46px}
+#gegraven .groteknop.water img{width:50px}
 #gegraven .groteknop.zand{min-height:52px;font-size:17px;background:radial-gradient(120% 150% at 28% 18%,rgba(232,216,190,.95),rgba(240,228,206,.55))}
 #gegraven.nieuw .vel{animation:pop .4s ease-out both}
 .etiket{font-size:15px;font-weight:700;color:var(--warm);text-transform:uppercase;letter-spacing:.2px}
@@ -385,6 +391,9 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 @keyframes hupje{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
 @keyframes hupjeterug{0%,100%{transform:translateY(0) scaleX(-1)}50%{transform:translateY(-20px) scaleX(-1)}}
 @keyframes hupschaduw{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.68);opacity:.5}}
-@keyframes fladder{0%{transform:translate(0,0)}25%{transform:translate(120px,-40px)}50%{transform:translate(230px,30px)}75%{transform:translate(110px,90px)}100%{transform:translate(0,0)}}
+@keyframes landen{0%{transform:translate(-150px,-130px);opacity:0}20%{opacity:1}55%{transform:translate(-30px,-64px)}80%{transform:translate(14px,-22px)}100%{transform:none}}
+@keyframes rondje{0%{transform:none}30%{transform:translate(26px,-58px)}60%{transform:translate(-22px,-74px)}85%{transform:translate(-8px,-20px)}100%{transform:none}}
 @keyframes klap{from{transform:scaleX(1)}to{transform:scaleX(.3)}}
+@keyframes klaprust{from{transform:scaleX(1)}to{transform:scaleX(.62)}}
+@keyframes giet{0%{transform:translate(30px,-16px) rotate(18deg);opacity:0}18%{transform:none;opacity:1}78%{transform:none;opacity:1}100%{transform:translate(20px,-10px) rotate(12deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

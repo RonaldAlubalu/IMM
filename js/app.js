@@ -441,6 +441,11 @@
     P.water[p.id] = (P.water[p.id] || 0) + 1; bewaar();
     var nu = gegroeid(p);
     S.opgegraven = null; bouwTuin(nu !== was ? p.id : null); teken();
+    var waar = planten().filter(function (q) { return q.id === p.id; })[0];
+    if (waar) {
+      var g = h('img', { class: 'giet', src: A + 'tuin/gieter-giet.png', alt: '', style: 'left:' + Math.min(250, waar.left + 52) + 'px;top:' + (waar.top - 96) + 'px' });
+      el.tuin.appendChild(g); setTimeout(function () { if (g.parentNode) g.parentNode.removeChild(g); }, 2000);
+    }
     bericht(nu !== was ? T.tuin.gegroeid[nu] : T.tuin.waterGegeven);
   }
   function bouwTuin(nieuwePlant) {
@@ -455,7 +460,8 @@
     // Diertjes: overdag één gast, 's nachts een uiltje en vuurvliegjes
     el.konijn = h('button', { class: 'kaal dier', 'aria-label': T.tuin.konijn, style: 'left:280px;top:636px;width:70px;height:72px', onclick: konijnTik }, h('i', { class: 'schaduw' }), h('img', { src: A + 'dieren/konijn.png', alt: '', style: 'width:64px' }));
     el.konijnHup = h('div', { class: 'hupper', style: 'position:absolute;left:274px;top:650px;width:78px;opacity:0;pointer-events:none' }, h('i', { class: 'schaduw' }), h('img', { src: A + 'dieren/konijnhop.png', alt: '', style: 'width:78px' }));
-    el.vlinder = h('div', { 'aria-hidden': 'true', class: 'dier', style: 'position:absolute;left:40px;top:470px;width:44px;pointer-events:none;animation:fladder 16s ease-in-out infinite' }, h('img', { src: A + 'dieren/vlinder.png', alt: '', style: 'width:44px;animation:klap .45s ease-in-out infinite alternate' }));
+    el.vlinder = h('button', { id: 'vlinder', class: 'kaal dier vliegt', 'aria-label': T.tuin.vlinder, onclick: vlinderTik }, h('img', { src: A + 'dieren/vlinder.png', alt: '' }));
+    zetVlinder(); el.vlinder.style.animation = 'landen 2.6s ease-out both'; clearTimeout(klokken.vlinder); klokken.vlinder = setTimeout(function () { el.vlinder.classList.remove('vliegt'); }, 2600);
     el.uil = h('button', { class: 'kaal dier', 'aria-label': T.tuin.uil, style: 'left:40px;top:148px;width:56px;height:66px;transition:opacity 1.6s ease', onclick: function () { S.uilSlaapt = !S.uilSlaapt; el.uil.firstChild.src = A + 'dieren/' + (S.uilSlaapt ? 'uilslaap' : 'uil') + '.png'; } }, h('img', { src: A + 'dieren/uil.png', alt: '', style: 'width:46px' }));
     el.vuur = h('div', { id: 'vuurvliegjes', 'aria-hidden': 'true' },
       h('img', { src: A + 'dieren/vuurvlieg.png', alt: '', style: 'left:200px;top:520px;width:26px;animation:fladder 24s ease-in-out infinite, puls 2.6s ease-in-out infinite' }),
@@ -473,6 +479,20 @@
     el.vlinder.classList.toggle('onzichtbaar', !(dag && S.gast === 'vlinder'));
     el.uil.classList.toggle('onzichtbaar', !S.isNacht);
     el.vuur.style.opacity = S.isNacht && S.weer !== 'storm' ? 1 : 0;
+  }
+  /* De vlinder zit op een bloem in je tuin. Tik je hem aan, dan fladdert hij op en landt hij weer (op een andere bloem als die er is). */
+  function vlinderPlek() {
+    var bloemen = planten().filter(function (p) { return gegroeid(p) === 'bloem'; });
+    if (!bloemen.length) return [58, 452]; // geen eigen bloem: op de klaver in het gras
+    var b = bloemen[(S.vlinderBloem || 0) % bloemen.length];
+    return [b.left + 44, b.top - 12];
+  }
+  function zetVlinder() { var xy = vlinderPlek(); el.vlinder.style.left = xy[0] + 'px'; el.vlinder.style.top = xy[1] + 'px'; }
+  function vlinderTik() {
+    G.fx('blad'); S.vlinderBloem = (S.vlinderBloem || 0) + 1;
+    el.vlinder.classList.add('vliegt'); el.vlinder.style.animation = 'none'; void el.vlinder.offsetWidth; el.vlinder.style.animation = 'rondje 2.4s ease-in-out both';
+    zetVlinder();
+    clearTimeout(klokken.vlinder); klokken.vlinder = setTimeout(function () { el.vlinder.classList.remove('vliegt'); }, 2400);
   }
   function robinTik() {
     klokken.robin = setTimeout(function () {

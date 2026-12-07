@@ -284,6 +284,23 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: 'Tuin', exact: true }).click();
     await page.waitForTimeout(300);
     await foto('9-nacht-tuin');
+    // De vlinder zit op een bloem
+    await page.clock.setFixedTime(new Date('2026-06-15T14:00:00'));
+    await page.reload();
+    await page.getByRole('button', { name: 'Tuin', exact: true }).click();
+    await page.getByRole('button', { name: 'Menu en account' }).click();
+    for (let i = 0; i < 3 && !(await page.getByRole('button', { name: /Diertje bij het bankje/ }).innerText()).includes('Vlinder'); i++) await page.getByRole('button', { name: /Diertje bij het bankje/ }).click();
+    await page.getByRole('button', { name: 'Sluiten' }).click();
+    await page.waitForTimeout(300);
+    ok('vlinder zit op een bloem', await page.evaluate(() => {
+      const v = document.getElementById('vlinder').getBoundingClientRect(), m = v.left + v.width / 2;
+      return [].some.call(document.querySelectorAll('.plant img'), (b) => { const r = b.getBoundingClientRect(); return /bloem/.test(b.src) && m > r.left && m < r.right && Math.abs(v.bottom - r.top) < 40 * r.width / 62; });
+    }));
+    await foto('9-vlinder');
+    await page.clock.setFixedTime(new Date('2026-06-15T23:30:00'));
+    await page.reload();
+    await page.getByRole('button', { name: 'Tuin', exact: true }).click();
+    await page.waitForTimeout(300);
     // Jaargetij: herfst en winter hebben een eigen tuin
     await page.getByRole('button', { name: 'Menu en account' }).click();
     await page.getByRole('button', { name: /Jaargetij bekijken/ }).click();

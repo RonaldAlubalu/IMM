@@ -502,6 +502,8 @@ Wolkjes worden automatisch vertaald naar de taal van de lezer, zodat gedachten u
 - Jaargetijden (7 december 2026): de tuin volgt de kalender. Herfst (september tot en met november) en winter (december tot en met februari) hebben een eigen aquarel van de eigenaar; de rest van het jaar is het de zomertuin. De nachtversies zijn uit dezelfde aquarel gemaakt, en de heuvels onder in de lucht kleuren mee. In het menu kun je een jaargetij bekijken.
 - Het dagboek opent meteen op de bladzijde; de omslag ertussen is weg (een klik minder). De omslagkleur zie je nog aan de rug en in het winkeltje.
 - Het konijntje springt naar rechts weg en heeft een schaduwtje. Het wolkje "Een zacht woord" heet "Een groet", zodat het in de wolk past.
+- De vlinder vliegt niet meer rond maar landt op een bloem in je tuin (veel mensen vinden dat symbolisch). Tik je hem aan, dan fladdert hij op en landt hij weer, op een andere bloem als die er is. Zonder eigen bloem zit hij op de klaver in het gras.
+- Gieter: de aquarel van de eigenaar (staand en gietend). Bij water geven komt de gietende gieter even boven het plantje.
 - Seizoensrandje (5 december 2026): staat standaard uit en is een extra uit het winkeltje.
 - Foto's bij een herinnering (5 december 2026): hooguit drie, zodat je alleen de bijzondere bewaart, zoals in een fotoboek. Wie een gedeelde herinnering accepteert, mag er naast een eigen stuk tekst één foto aan toevoegen.
 - Vragen die iets oproepen (5 december 2026): in het dagboek staat een lijst met vragen die herinneringen losmaken, in drie groepen: eerste keren (huisdier, schooldag, fiets, baantje), mensen (opa en oma van vaders en moeders kant, een juf of meester) en thuis en vroeger. Je kiest een vraag en begint meteen te vertellen. De lijst mag groeien.
