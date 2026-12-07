@@ -77,4 +77,5 @@ Delen en afschermen zitten in de demo, maar het delen is nagespeeld: de ander "a
 ## Werkwijze
 
 - De eigenaar is Nederlandstalig; antwoord in het Nederlands, kort en met het antwoord eerst.
+- Geef bij elke wijziging ook kort je eigen feedback en een paar suggesties (eigenaar, 7 december 2026).
 - Het prototype is "blind" gebouwd en nooit op een echt scherm gecontroleerd. Posities (schepje, diertjes, dagboek op het bankje, wolkhoogtes), blazen in de microfoon, vasthouden-om-te-spreken, bladeren met vegen en de geluiden zijn **ongetest**: controleer ze in de browser.

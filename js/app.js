@@ -413,13 +413,27 @@
     });
     return V.planten.filter(function (p) { return !P.plantWeg[p.id]; }).concat(eigen);
   }
+  /* Wie een plekje water geeft, ziet het groeien: sprietje, bloem, boom. Aandacht laat het groeien. */
+  var GROEI = ['sprietje', 'bloem', 'boom'];
+  function gegroeid(p) {
+    var n = (P.water || {})[p.id] || 0;
+    return GROEI[Math.min(2, GROEI.indexOf(p.soort) + (n >= 5 ? 2 : n >= 2 ? 1 : 0))];
+  }
+  function geefWater(p) {
+    var was = gegroeid(p);
+    if (!P.water) P.water = {};
+    P.water[p.id] = (P.water[p.id] || 0) + 1; bewaar();
+    var nu = gegroeid(p);
+    S.opgegraven = null; bouwTuin(nu !== was ? p.id : null); teken();
+    bericht(nu !== was ? T.tuin.gegroeid[nu] : T.tuin.waterGegeven);
+  }
   function bouwTuin(nieuwePlant) {
     var t = el.tuin; t.textContent = '';
     t.appendChild(h('button', { id: 'boek', class: 'kaal', 'aria-label': T.tuin.dagboekOpen, onclick: openDagboek }, h('span'), h('img', { src: A + 'tuin/dagboek-dicht.png', alt: '' })));
     t.appendChild(h('button', { id: 'schep', class: 'kaal', 'aria-label': T.tuin.schep, onclick: function () { G.fx('schep'); beginSchrijven('plekje'); } }, h('span'), h('img', { src: A + 'tuin/schepplat.png', alt: '' })));
     planten().forEach(function (p) {
       t.appendChild(h('button', { class: 'kaal plant', 'aria-label': p.bordje || T.tuin.plant, style: 'left:' + p.left + 'px;top:' + p.top + 'px;' + (p.id === nieuwePlant ? 'animation:pop 1s ease-out both' : ''), onclick: function () { G.fx('schep'); S.opgegraven = p; S.losZeker = false; teken(true); } },
-        h('img', { src: A + PLANT[p.soort][0] + '.png', alt: '', style: 'width:' + (p.eigen ? 44 : PLANT[p.soort][1]) + 'px' }),
+        h('img', { src: A + PLANT[gegroeid(p)][0] + '.png', alt: '', style: 'width:' + (p.eigen && gegroeid(p) === 'sprietje' ? 44 : PLANT[gegroeid(p)][1]) + 'px' }),
         p.bordje ? h('span', null, p.bordje) : null));
     });
     // Diertjes: overdag één gast, 's nachts een uiltje en vuurvliegjes
@@ -660,6 +674,7 @@
     var p = S.opgegraven;
     return h('div', { id: 'gegraven', class: 'laag' + (vers ? ' nieuw' : ''), role: 'dialog', 'aria-modal': 'true' },
       h('div', { class: 'vel' },
+        h('img', { class: 'plantje', src: A + PLANT[gegroeid(p)][0] + '.png', alt: '' }),
         h('span', { class: 'etiket' }, T.tuin.opgegraven + (p.bordje ? ' · ' + p.bordje : '')),
         h('p', { class: 'gedachte', style: 'font-size:23px;line-height:32px' }, p.tekst),
         h('span', { class: 'uitleg' }, T.tuin.alleenJij),
@@ -670,11 +685,11 @@
             if (p.bron) P.momenten = P.momenten.filter(function (m) { return m.id !== p.bron; });
             laatLos(p.tekst, true); bouwTuin(); teken(); bericht(T.tuin.losgelaten);
           } }, T.tuin.loslatenJa),
-          h('button', { class: 'rond vol', onclick: function () { S.losZeker = false; teken(); } }, T.tuin.loslatenNee)],
+          h('button', { class: 'groteknop zand', onclick: function () { S.losZeker = false; teken(); } }, T.tuin.loslatenNee)],
         !S.losZeker && [
-        h('button', { class: 'rond vol', onclick: function () { G.fx('tik'); S.opgegraven = null; teken(); } }, T.tuin.terugleggen),
+        h('button', { class: 'groteknop water', onclick: function () { G.fx('blad'); geefWater(p); } }, h('img', { src: A + 'tuin/gieter.png', alt: '' }), h('span', null, T.tuin.water, h('small', null, T.tuin.waterUitleg))),
         h('button', { class: 'groteknop blauw', onclick: function () { S.losZeker = true; teken(); } }, T.tuin.loslaten, h('small', null, T.tuin.loslatenUitleg)),
-        h('button', { class: 'groteknop licht', style: 'min-height:52px;font-size:17px', onclick: function () {
+        h('button', { class: 'groteknop zand', onclick: function () {
           haalPlantWeg(p); S.opgegraven = null;
           if (p.bron) { delete P.begraven[p.bron]; S.naar = p.bron; }
           else { var m = { id: nieuwId('u'), datum: vandaag(), titel: p.bordje || T.tuin.uitDeTuin, tekst: p.tekst }; P.momenten.push(m); S.naar = m.id; }

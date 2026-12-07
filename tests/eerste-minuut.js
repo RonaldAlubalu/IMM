@@ -134,7 +134,12 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: 'Loslaten als wolk' }).click();
     ok('7 loslaten vraagt eerst om bevestiging', await tekst('Weet je het zeker?').isVisible());
     await page.getByRole('button', { name: 'Nee, bewaren' }).click();
-    await page.getByRole('button', { name: 'Terugleggen' }).click();
+    await page.getByRole('button', { name: 'Water geven' }).click();
+    ok('7 één keer water: nog een sprietje', await page.locator('.plant', { hasText: 'Zwaar moment' }).last().locator('img').getAttribute('src').then((s) => s.includes('sprietje')));
+    await page.locator('.plant', { hasText: 'Zwaar moment' }).last().click();
+    await page.getByRole('button', { name: 'Water geven' }).click();
+    ok('7 twee keer water: het sprietje is een bloem', await page.locator('.plant', { hasText: 'Zwaar moment' }).last().locator('img').getAttribute('src').then((s) => s.includes('bloem')));
+    await foto('7-gegroeid');
 
     // Vegen met een vinger (of slepen met de muis): omlaag naar de lucht, omhoog naar de tuin
     const veeg = async (x1, y1, x2, y2) => {
