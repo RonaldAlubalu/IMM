@@ -67,6 +67,7 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: 'Tuin', exact: true }).click();
     await page.waitForTimeout(300);
     ok('6 dagboek ligt op het bankje', await page.locator('#boek').isVisible());
+    ok('6 thee op het bankje: Anna heeft iets gedeeld', await page.getByRole('button', { name: 'Anna heeft iets met je gedeeld. Open het in je dagboek' }).isVisible());
     await foto('6-tuin');
     await page.locator('#boek').click();
     ok('6 dagboek opent meteen, zonder omslag', await page.locator('.omslag').count() === 0);
@@ -85,6 +86,7 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await volgende();
     ok('delen: Anna wil een herinnering delen', await tekst('Anna wil deze herinnering met je delen.').isVisible());
     await page.getByRole('button', { name: 'Accepteren' }).click();
+    ok('delen: na het antwoord is de thee van het bankje', await page.locator('#thee').count() === 0);
     await page.locator('#mijndeel').fill('Ik weet vooral nog dat mijn slaapzak nat was.');
     await page.locator('.blok input[type=file]').setInputFiles(path.join(__dirname, '..', 'assets', 'achtergronden', 'lucht-dag.jpg'));
     await page.locator('.blok .duim img').waitFor();

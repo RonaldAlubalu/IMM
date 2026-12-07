@@ -295,6 +295,7 @@ window.TEKST = {
   tuin: {
     dagboekOpen: 'Dagboek openen',
     schep: 'Geef iets een plekje',
+    thee: '{naam} heeft iets met je gedeeld. Open het in je dagboek',
     plant: 'Een plekje in je tuin',
     opgegraven: 'Een plekje in je tuin',
     alleenJij: 'Alleen jij kunt dit lezen.',

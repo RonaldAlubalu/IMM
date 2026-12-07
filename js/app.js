@@ -504,6 +504,9 @@
         h('img', { src: A + PLANT[gegroeid(p)][0] + '.png', alt: '', style: 'width:' + (p.eigen && gegroeid(p) === 'sprietje' ? 44 : PLANT[gegroeid(p)][1]) + 'px' + (gegroeid(p) === 'zaadje' ? ';margin-top:26px' : '') }),
         p.bordje ? h('span', null, p.bordje) : null));
     });
+    // Twee kopjes thee op het bankje: iemand heeft iets met je gedeeld en wacht op je antwoord
+    var gedeeld = P.inkomend.staat === 'vraag' && V.momenten.filter(function (m) { return m.inkomend && !P.weg[m.id]; })[0];
+    if (gedeeld) t.appendChild(h('button', { id: 'thee', class: 'kaal', 'aria-label': vul(T.tuin.thee, { naam: gedeeld.inkomend }), onclick: function () { openDagboek(); S.naar = gedeeld.id; teken(true); } }, h('span'), h('img', { src: A + 'tuin/thee.png', alt: '' })));
     // Diertjes: overdag één gast, 's nachts een uiltje en vuurvliegjes
     el.konijn = h('button', { class: 'kaal dier', 'aria-label': T.tuin.konijn, style: 'left:280px;top:636px;width:70px;height:72px', onclick: konijnTik }, h('i', { class: 'schaduw' }), h('img', { src: A + 'dieren/konijn.png', alt: '', style: 'width:64px' }));
     el.konijnHup = h('div', { class: 'hupper', style: 'position:absolute;left:274px;top:650px;width:78px;opacity:0;pointer-events:none' }, h('i', { class: 'schaduw' }), h('img', { src: A + 'dieren/konijnhop.png', alt: '', style: 'width:78px' }));
@@ -1087,7 +1090,7 @@
       vorm === 'fotogroot' && plaatje, // de foto ingelijst onder de titel, het verhaal eronder
       verhaal,
       vorm !== 'fotogroot' && plaatje,
-      h('span', { class: 'klein', style: 'font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px' }, m.slot ? ic('slot', 16, 2.2) : null, m.slot ? T.zicht.labelSlot : m.inkomend ? vul(T.zicht.labelGedeeld, { naam: m.inkomend }) : T.zicht.label[m.zicht] || T.zicht.label.ik),
+      h('span', { class: 'klein', style: 'font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px' }, m.slot ? ic('slot', 16, 2.2) : m.inkomend ? h('img', { src: A + 'tuin/thee.png', alt: '', style: 'width:30px;margin:-4px 0' }) : null, m.slot ? T.zicht.labelSlot : m.inkomend ? vul(T.zicht.labelGedeeld, { naam: m.inkomend }) : T.zicht.label[m.zicht] || T.zicht.label.ik),
       met && deel.staat === 'wacht' && h('div', { class: 'blok' }, h('span', { class: 'lopend', style: 'font-size:16px;line-height:22px' }, vul(T.delen.wacht, { naam: met.naam }))),
       met && deel.staat === 'ok' && h('div', { class: 'blok' }, h('b', null, vul(T.delen.aanvulling, { naam: met.naam })), h('span', { class: 'serif' }, deel.tekst),
         deel.foto && h('img', { class: 'deelfoto', src: deel.foto, alt: vul(T.delen.fotoVan, { naam: met.naam }) })),
@@ -1095,8 +1098,8 @@
       ink && ink.staat === 'vraag' && h('div', { class: 'blok' },
         h('span', { style: 'font-size:17px;line-height:24px;font-weight:700;color:var(--lei-donker)' }, vul(T.delen.wil, { naam: m.inkomend })),
         h('div', { class: 'twee' },
-          h('button', { class: 'groteknop warm', style: 'min-height:52px;font-size:17px', onclick: function () { P.inkomend = { staat: 'ok', mijn: '' }; bewaar(); teken(); } }, T.delen.accepteren),
-          h('button', { class: 'groteknop licht', style: 'min-height:52px;font-size:17px', onclick: function () { P.inkomend = { staat: 'nee', mijn: '' }; bewaar(); S.sla = 'n'; teken(); } }, T.delen.nietNu))),
+          h('button', { class: 'groteknop warm', style: 'min-height:52px;font-size:17px', onclick: function () { P.inkomend = { staat: 'ok', mijn: '' }; bewaar(); bouwTuin(); teken(); } }, T.delen.accepteren),
+          h('button', { class: 'groteknop licht', style: 'min-height:52px;font-size:17px', onclick: function () { P.inkomend = { staat: 'nee', mijn: '' }; bewaar(); bouwTuin(); S.sla = 'n'; teken(); } }, T.delen.nietNu))),
       ink && ink.staat === 'ok' && !ink.mijn && h('div', { class: 'blok' },
         h('label', { class: 'veld', for: 'mijndeel' }, T.delen.hoeJij),
         tekstvak(S, 'inDeel', { id: 'mijndeel', style: 'height:96px;font-size:17px' }),
@@ -1603,6 +1606,7 @@
     Object.keys(P.delen).forEach(function (id) { if (P.delen[id].staat === 'wacht') wachtOpDelen(id); });
     // Elke dag een paar muntjes
     var dag = vandaag(), nieuweDag = P.dag && P.dag !== dag;
+    S.eersteVandaag = P.dag !== dag;
     if (nieuweDag) P.munten += 3;
     P.dag = dag;
     // Eigen wolkjes van een vorig bezoek: nog in de lucht, of intussen weggedreven
@@ -1626,11 +1630,12 @@
     setInterval(zetTijd, 60000);
     // Wolken hangen eerst een tijd zacht heen en weer; pas daarna drijven ze weg. Alleen de tijd dat je rustig naar de lucht kijkt telt mee,
     // en wie terugkomt uit de tuin of het dagboek ziet ze altijd eerst nog een poos hangen.
-    var HANGTIJD = 120;
+    // Bij het eerste bezoek van de dag duurt het hangen één minuut, zodat je de wissel een keer meemaakt (besluit eigenaar, 7 december 2026).
     setInterval(function () {
+      var HANGTIJD = S.eersteVandaag ? 60 : 120;
       if (!rustig() || S.vlaag) { S.dekRust = Math.min(S.dekRust || 0, HANGTIJD - 45); return; }
       S.dekRust = (S.dekRust || 0) + 5;
-      if (S.dekRust >= HANGTIJD) drijfUit();
+      if (S.dekRust >= HANGTIJD) { S.eersteVandaag = false; drijfUit(); }
     }, 5000);
   }
 
