@@ -421,24 +421,30 @@
 
   /* ---------- De tuin ---------- */
   var PLEK = [[6, 440], [76, 470], [146, 436], [196, 596], [72, 626]];
-  var PLANT = { sprietje: ['tuin/sprietje', 54], bloem: ['tuin/bloem', 62], boom: ['tuin/boom', 108] };
+  var PLANT = { zaadje: ['tuin/zaadje', 40], sprietje: ['tuin/sprietje', 54], bloem: ['tuin/bloem', 62], boom: ['tuin/boom', 108] };
   function planten() {
     var eigen = P.planten.map(function (p, i) {
       var xy = PLEK[i % PLEK.length], schuif = Math.floor(i / PLEK.length) * 14;
-      return { id: p.id, eigen: true, soort: 'sprietje', left: xy[0] + schuif, top: xy[1] + schuif, w: 44, bordje: p.bordje, tekst: p.tekst, bron: p.bron };
+      return { id: p.id, eigen: true, soort: 'zaadje', left: xy[0] + schuif, top: xy[1] + schuif, w: 44, bordje: p.bordje, tekst: p.tekst, bron: p.bron };
     });
     return V.planten.filter(function (p) { return !P.plantWeg[p.id]; }).concat(eigen);
   }
   /* Wie een plekje water geeft, ziet het groeien: sprietje, bloem, boom. Aandacht laat het groeien. */
-  var GROEI = ['sprietje', 'bloem', 'boom'];
+  /* Fases: zaadje, spruit, bloem, boom. In de echte app telt water geven één keer per dag: na 1, 7 en 30 dagen.
+     Dagen hoeven niet achter elkaar, en er verwelkt nooit iets. In de demo telt elke keer, met kortere stappen, zodat je het kunt laten zien. */
+  var GROEI = ['zaadje', 'sprietje', 'bloem', 'boom'], GROEI_DAGEN = [1, 7, 30], GROEI_DEMO = [1, 3, 6], DEMO_GROEI = true;
   function gegroeid(p) {
-    var n = (P.water || {})[p.id] || 0;
-    return GROEI[Math.min(2, GROEI.indexOf(p.soort) + (n >= 5 ? 2 : n >= 2 ? 1 : 0))];
+    var stap = DEMO_GROEI ? GROEI_DEMO : GROEI_DAGEN, begin = GROEI.indexOf(p.soort), w = (P.water || {})[p.id];
+    var n = (typeof w === 'number' ? w : w ? w.n : 0) + (begin > 0 ? stap[begin - 1] : 0);
+    return GROEI[stap.filter(function (x) { return n >= x; }).length];
   }
   function geefWater(p) {
     var was = gegroeid(p);
     if (!P.water) P.water = {};
-    P.water[p.id] = (P.water[p.id] || 0) + 1; bewaar();
+    var w = P.water[p.id]; if (typeof w === 'number') w = { n: w, dag: '' };
+    w = w || { n: 0, dag: '' };
+    if (DEMO_GROEI || w.dag !== vandaag()) { w.n++; w.dag = vandaag(); } // één keer per dag telt
+    P.water[p.id] = w; bewaar();
     var nu = gegroeid(p);
     S.opgegraven = null; bouwTuin(nu !== was ? p.id : null); teken();
     var waar = planten().filter(function (q) { return q.id === p.id; })[0];
@@ -454,7 +460,7 @@
     t.appendChild(h('button', { id: 'schep', class: 'kaal', 'aria-label': T.tuin.schep, onclick: function () { G.fx('schep'); beginSchrijven('plekje'); } }, h('span'), h('img', { src: A + 'tuin/schepplat.png', alt: '' })));
     planten().forEach(function (p) {
       t.appendChild(h('button', { class: 'kaal plant', 'aria-label': p.bordje || T.tuin.plant, style: 'left:' + p.left + 'px;top:' + p.top + 'px;' + (p.id === nieuwePlant ? 'animation:pop 1s ease-out both' : ''), onclick: function () { G.fx('schep'); S.opgegraven = p; S.losZeker = false; teken(true); } },
-        h('img', { src: A + PLANT[gegroeid(p)][0] + '.png', alt: '', style: 'width:' + (p.eigen && gegroeid(p) === 'sprietje' ? 44 : PLANT[gegroeid(p)][1]) + 'px' }),
+        h('img', { src: A + PLANT[gegroeid(p)][0] + '.png', alt: '', style: 'width:' + (p.eigen && gegroeid(p) === 'sprietje' ? 44 : PLANT[gegroeid(p)][1]) + 'px' + (gegroeid(p) === 'zaadje' ? ';margin-top:26px' : '') }),
         p.bordje ? h('span', null, p.bordje) : null));
     });
     // Diertjes: overdag één gast, 's nachts een uiltje en vuurvliegjes
@@ -466,7 +472,7 @@
     el.vuur = h('div', { id: 'vuurvliegjes', 'aria-hidden': 'true' },
       h('img', { src: A + 'dieren/vuurvlieg.png', alt: '', style: 'left:200px;top:520px;width:26px;animation:fladder 24s ease-in-out infinite, puls 2.6s ease-in-out infinite' }),
       h('img', { src: A + 'dieren/vuurvlieg.png', alt: '', style: 'left:70px;top:600px;width:22px;animation:fladder 31s ease-in-out -9s infinite, puls 3.1s ease-in-out infinite' }));
-    el.robin = h('button', { class: 'kaal dier', 'aria-label': T.tuin.robin, style: 'left:38px;top:164px;width:58px;height:48px', onclick: robinTik }, h('img', { src: A + 'dieren/robin.png', alt: '', style: 'width:48px' }));
+    el.robin = h('button', { class: 'kaal dier', 'aria-label': T.tuin.robin, style: 'left:38px;top:164px;width:58px;height:48px', onclick: robinTik }, h('i', { class: 'schaduw klein' }), h('img', { src: A + 'dieren/robin.png', alt: '', style: 'width:48px' }));
     el.robinVlieg = h('img', { src: A + 'dieren/robinvlieg.png', alt: '', style: 'position:absolute;left:30px;top:140px;width:66px;opacity:0;pointer-events:none' });
     [el.konijn, el.konijnHup, el.vlinder, el.uil, el.vuur, el.robin, el.robinVlieg].forEach(function (e) { t.appendChild(e); });
     zetDieren();
@@ -501,10 +507,16 @@
     }, 9000);
     el.robinVlieg.style.animation = 'vlieg 2.2s ease-in both'; zetDieren();
   }
+  /* De tuin leeft: af en toe hupt het konijntje uit zichzelf weg en komt het terug (niet als je om minder beweging hebt gevraagd) */
+  setInterval(function () {
+    if (!el.konijn || document.hidden || S.view !== 'tuin' || S.dagboek || S.menu || S.opgegraven || klokken.konijn) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!el.konijn.classList.contains('onzichtbaar') && Math.random() < 0.5) konijnTik();
+  }, 24000);
   function konijnTik() {
     klokken.konijn = setTimeout(function () {
       el.konijnHup.classList.add('terug'); el.konijnHup.style.animation = 'hupterug .85s linear both';
-      klokken.konijn = setTimeout(function () { klokken.konijn = 0; el.konijnHup.style.animation = 'none'; el.konijnHup.classList.remove('terug', 'springt'); zetDieren(); }, 800);
+      klokken.konijn = setTimeout(function () { klokken.konijn = 0; el.konijnHup.style.animation = 'none'; el.konijnHup.classList.remove('terug', 'springt'); zetDieren(); el.konijn.classList.remove('landt'); void el.konijn.offsetWidth; el.konijn.classList.add('landt'); }, 800);
     }, 8000);
     el.konijnHup.classList.add('springt'); el.konijnHup.style.animation = 'hupweg .8s linear both'; zetDieren(); // in één sprong weg
   }
@@ -710,7 +722,7 @@
     var p = S.opgegraven;
     return h('div', { id: 'gegraven', class: 'laag' + (vers ? ' nieuw' : ''), role: 'dialog', 'aria-modal': 'true' },
       h('div', { class: 'vel' },
-        h('img', { class: 'plantje', src: A + PLANT[gegroeid(p)][0] + '.png', alt: '' }),
+        h('img', { class: 'plantje' + (gegroeid(p) === 'zaadje' ? ' zaad' : ''), src: A + PLANT[gegroeid(p)][0] + '.png', alt: '' }),
         h('span', { class: 'etiket' }, T.tuin.opgegraven + (p.bordje ? ' · ' + p.bordje : '')),
         h('p', { class: 'gedachte', style: 'font-size:23px;line-height:32px' }, p.tekst),
         h('span', { class: 'uitleg' }, T.tuin.alleenJij),
@@ -1048,18 +1060,18 @@
       })));
   }
   function sprongInhoud(lijst, i, vers) {
-    var n = lijst.filter(function (m) { return !m.hoofdstuk; }).length, g = P.gedachten.length, p = P.mensen.length;
-    var hoofdstuk = function (naam, rechts, actie) { return h('button', { class: 'hoofdstuk', onclick: actie }, h('span', null, naam), h('small', null, rechts)); };
-    return h('div', { class: 'laag blad sprong', 'data-rol': 'inhoud', style: 'gap:10px' },
+    var tegel = function (naam, beeld, actie) { return h('button', { class: 'tegelknop', onclick: actie }, h('img', { src: A + beeld + '.png', alt: '' }), h('span', null, naam)); };
+    return h('div', { class: 'laag blad sprong inhoud', 'data-rol': 'inhoud', style: 'gap:10px' },
       kop(T.dagboek.inhoud, T.vast.terug, function () { S.sprong = ''; teken(); }),
-      hoofdstuk(T.inhoud.herinneringen, n === 1 ? T.inhoud.bladzijde : vul(T.inhoud.bladzijden, { n: n }), function () { S.sprong = ''; teken(); }),
-      hoofdstuk(T.inhoud.gedachten, g === 1 ? T.inhoud.gedachte : vul(T.inhoud.gedachtenN, { n: g }), function () { S.sprong = 'gedachten'; teken(true); }),
-      hoofdstuk(T.inhoud.mensen, p === 1 ? T.inhoud.persoon : vul(T.inhoud.personen, { n: p }), function () { S.sprong = 'mensen'; teken(true); }),
-      hoofdstuk(T.inhoud.tijdlijn, T.inhoud.vroegerNu, function () { S.sprong = 'tijdlijn'; teken(true); }),
-      hoofdstuk(T.vragen.titel, T.vragen.kort, function () { S.sprong = 'vragen'; teken(true); }),
-      hoofdstuk(T.terug.titel, T.terug.kort, function () { S.sprong = 'terugblik'; teken(true); }),
-      h('span', { class: 'kopje', style: 'margin-top:14px' }, T.inhoud.alle),
-      lijst.map(function (m, x) { return m.hoofdstuk ? h('span', { class: 'klein', style: 'margin-top:8px;font-size:15px;font-weight:700;color:var(--warm)' }, m.hoofdstuk) : h('button', { class: 'hoofdstuk regel', onclick: function () { slaOm(x, x >= i ? 'n' : 'p'); } }, h('span', null, m.kop), h('small', null, vul(T.inhoud.blz, { n: m.nr }))); }),
+      h('div', { class: 'tegels' },
+        tegel(T.inhoud.herinneringen, 'tuin/dagboek-open', function () { S.sprong = ''; teken(); }),
+        tegel(T.inhoud.gedachten, 'wolken/wolk1', function () { S.sprong = 'gedachten'; teken(true); }),
+        tegel(T.inhoud.mensen, 'tuin/bankje', function () { S.sprong = 'mensen'; teken(true); }),
+        tegel(T.inhoud.tijdlijn, 'tuin/boom', function () { S.sprong = 'tijdlijn'; teken(true); }),
+        tegel(T.vragen.tegel, 'tuin/sprietje', function () { S.sprong = 'vragen'; teken(true); }),
+        tegel(T.terug.titel, 'weer/regenboog', function () { S.sprong = 'terugblik'; teken(true); })),
+      h('span', { class: 'kopje', style: 'margin-top:12px' }, T.inhoud.alle),
+      lijst.map(function (m, x) { return m.hoofdstuk ? h('span', { class: 'tussenkop' }, m.hoofdstuk) : h('button', { class: 'inhoudregel', onclick: function () { slaOm(x, x >= i ? 'n' : 'p'); } }, h('span', null, m.kop), h('small', null, m.nr)); }),
       h('button', { class: 'groteknop warm', style: 'margin-top:14px;min-height:60px;display:flex;align-items:center;justify-content:center;gap:10px', onclick: function () { S.sprong = 'afdruk'; S.afdrukBericht = ''; teken(true); } }, ic('print', 24), T.inhoud.afdrukken));
   }
   /* Vragen die iets oproepen: kies er een, en je begint meteen te vertellen */

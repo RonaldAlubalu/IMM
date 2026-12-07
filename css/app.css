@@ -89,6 +89,9 @@ input,textarea{user-select:text;-webkit-user-select:text}
 .plant{width:120px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .plant span{padding:3px 10px;border-radius:10px;background:rgba(255,255,255,.5);font-size:13px;line-height:16px;font-weight:700;color:#33414F;white-space:nowrap}
 .dier{transition:opacity .4s ease}
+@keyframes landt{0%{transform:scale(1.06,.86)}55%{transform:scale(.98,1.04)}100%{transform:none}}
+.dier.landt img{transform-origin:50% 100%;animation:landt .38s ease-out both}
+.schaduw.klein{left:22%;right:22%;height:9px;bottom:2px}
 /* De vlinder zit op een bloem; alleen als hij vliegt klapt hij snel met zijn vleugels */
 #vlinder{width:44px;height:44px;transition:left 2.4s ease-in-out,top 2.4s ease-in-out,opacity .4s ease}
 #vlinder img{width:44px;animation:klaprust 2.2s ease-in-out infinite alternate}
@@ -351,6 +354,15 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 .sprong{position:absolute;inset:0;z-index:2}
 .hoofdstuk{min-height:60px;flex-shrink:0;padding:8px 16px;border:0;border-bottom:2px dotted #D9CDB2;background:none;display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-align:left;font-family:Lora,Georgia,serif;font-size:21px;font-weight:600;color:var(--lei-donker)}
 .hoofdstuk.regel{min-height:56px;font-size:19px;font-weight:500}
+/* Inhoud: zes zachte tegels, daaronder een rustige lijst */
+.tegels{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex-shrink:0}
+.tegelknop{min-height:104px;padding:10px 8px 12px;border:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;font-family:Lora,Georgia,serif;font-size:19px;font-weight:600;color:var(--lei-donker);border-radius:28px 22px 30px 20px/22px 30px 20px 28px;background:radial-gradient(120% 150% at 28% 18%,rgba(191,217,236,.75),rgba(191,217,236,.3))}
+.tegelknop:nth-child(4n+2),.tegelknop:nth-child(4n+3){background:radial-gradient(120% 150% at 70% 20%,rgba(206,226,188,.8),rgba(206,226,188,.32));border-radius:22px 28px 20px 30px/30px 20px 28px 22px}
+.tegelknop img{height:50px;max-width:96px;object-fit:contain}
+.tussenkop{margin-top:10px;font-size:14px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--warm)}
+.inhoudregel{min-height:48px;flex-shrink:0;padding:6px 4px;border:0;background:none;display:flex;justify-content:space-between;align-items:baseline;gap:14px;text-align:left;font-family:Lora,Georgia,serif;font-size:18px;font-weight:500;color:var(--lei-donker)}
+.inhoudregel small{font-family:Nunito,sans-serif;font-size:14px;font-weight:600;color:var(--bruin);opacity:.75}
+#gegraven .plantje.zaad{height:38px;margin:26px 0 8px}
 .hoofdstuk small{font-family:Nunito,sans-serif;font-size:16px;font-weight:700;color:var(--bruin);white-space:nowrap}
 .lijn{display:flex;flex-direction:column;border-left:3px solid #D9CDB2;margin-left:10px}
 .lijn button{position:relative;min-height:76px;padding:10px 8px 10px 24px;border:0;background:none;display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:left;color:var(--lei-donker)}

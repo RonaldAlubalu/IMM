@@ -124,7 +124,7 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: 'Geef het een plekje in de tuin' }).click();
     await foto('7-bordje-kiezen');
     await page.getByRole('dialog').getByRole('button', { name: 'Zwaar moment' }).click();
-    ok('7 nieuw sprietje met bordje', await page.locator('.plant', { hasText: 'Zwaar moment' }).count() === 2);
+    ok('7 nieuw plekje begint als zaadje, met bordje', await page.locator('.plant', { hasText: 'Zwaar moment' }).count() === 2 && await page.locator('.plant', { hasText: 'Zwaar moment' }).last().locator('img').getAttribute('src').then((s) => s.includes('zaadje')));
     await foto('7-tuin-met-plekje');
     await page.locator('.plant', { hasText: 'Zwaar moment' }).last().click();
     ok('7 opgraven toont de tekst', await tekst('afscheid nam van mijn werk').isVisible());
@@ -133,10 +133,12 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     ok('7 loslaten vraagt eerst om bevestiging', await tekst('Weet je het zeker?').isVisible());
     await page.getByRole('button', { name: 'Nee, bewaren' }).click();
     await page.getByRole('button', { name: 'Water geven' }).click();
-    ok('7 één keer water: nog een sprietje', await page.locator('.plant', { hasText: 'Zwaar moment' }).last().locator('img').getAttribute('src').then((s) => s.includes('sprietje')));
+    ok('7 één keer water: een spruitje', await page.locator('.plant', { hasText: 'Zwaar moment' }).last().locator('img').getAttribute('src').then((s) => s.includes('sprietje')));
     await page.locator('.plant', { hasText: 'Zwaar moment' }).last().click();
     await page.getByRole('button', { name: 'Water geven' }).click();
-    ok('7 twee keer water: het sprietje is een bloem', await page.locator('.plant', { hasText: 'Zwaar moment' }).last().locator('img').getAttribute('src').then((s) => s.includes('bloem')));
+    await page.locator('.plant', { hasText: 'Zwaar moment' }).last().click();
+    await page.getByRole('button', { name: 'Water geven' }).click();
+    ok('7 drie keer water: het spruitje is een bloem', await page.locator('.plant', { hasText: 'Zwaar moment' }).last().locator('img').getAttribute('src').then((s) => s.includes('bloem')));
     await foto('7-gegroeid');
 
     // Vegen met een vinger (of slepen met de muis): omlaag naar de lucht, omhoog naar de tuin
@@ -236,12 +238,14 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: 'Dagboek', exact: true }).click();
     await page.getByRole('button', { name: 'Inhoud' }).click();
     ok('inhoud: hoofdstukken als tussenkop, bladzijden goed genummerd', await tekst('Kindertijd').isVisible() && await page.getByText('undefined').count() === 0);
+    ok('inhoud: zes tegels, geen tellers', await page.locator('.tegelknop').count() === 6 && !/\d/.test((await page.locator('.tegels').innerText())));
+    await foto('6-inhoud');
     await page.getByRole('button', { name: /^Terugblik/ }).click();
     ok('terugblik: wat jij deed, in woorden en zonder cijfers', await tekst('een gedachte los als wolkje').isVisible() && await tekst('een herinnering in je dagboek').isVisible() && !/\d/.test(await page.locator('[data-rol=terugblik] .kaart').innerText()));
     ok('terugblik: foto\'s uit het dagboek', await page.locator('.terugfotos img').count() >= 1);
     await foto('8-terugblik');
     await page.getByRole('button', { name: 'Terug', exact: true }).click();
-    await page.getByRole('button', { name: 'Vragen die iets oproepen' }).click();
+    await page.getByRole('button', { name: 'Vragen', exact: true }).click();
     await foto('8-vragen');
     await page.getByRole('button', { name: 'Wat was je eerste huisdier?' }).click();
     ok('vraag staat boven het schrijfveld', await page.getByRole('dialog').getByText('Wat was je eerste huisdier?').isVisible());
