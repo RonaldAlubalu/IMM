@@ -235,7 +235,7 @@
   function bouwDek(metWind, behoud) {
     var dek = el.dek; if (!behoud) dek.textContent = ''; // behoud: de oude wolkjes drijven nog weg terwijl de nieuwe komen
     var d = S.deck % 3, storm = S.weer === 'storm', vast = function (n) { return metWind && S.weer !== 'windstil' ? n : 'none'; };
-    S.dek = dekLijst(); S.dekSinds = Date.now();
+    S.dek = dekLijst(); S.dekRust = 0;
     // Wolkjes van ver weg: klein, vaag, met drie puntjes
     // Ze zoeken een plek waar niets voor hangt, anders raak je ze kwijt achter een grote wolk
     var bezet = S.dek.filter(function (w) { return !w.verborgen; }).map(function (w) { return [w.left - 6, w.top, w.w + 46, w.h]; });
@@ -477,18 +477,23 @@
     if (DEMO_GROEI || w.dag !== vandaag()) { w.n++; w.dag = vandaag(); } // één keer per dag telt
     P.water[p.id] = w; bewaar();
     var nu = gegroeid(p);
-    S.opgegraven = null; bouwTuin(nu !== was ? p.id : null); teken();
+    S.opgegraven = null; teken();
     var waar = planten().filter(function (q) { return q.id === p.id; })[0];
-    if (waar) {
+    var stil = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (waar && !stil) {
       var g = h('img', { class: 'giet', src: A + 'tuin/gieter-giet.png', alt: '', style: 'left:' + Math.min(250, waar.left + 52) + 'px;top:' + (waar.top - 96) + 'px' });
       el.tuin.appendChild(g); setTimeout(function () { if (g.parentNode) g.parentNode.removeChild(g); }, 4400);
     }
-    if (waar && nu !== was) [[-30, -8, 0], [34, -22, .12], [-12, -44, .24], [26, 6, .3], [4, -30, .4]].forEach(function (b) {
-      // Een paar blaadjes dwarrelen op rond het plantje dat net gegroeid is
-      var e = h('img', { class: 'groeiblad', src: A + 'weer/blad.png', alt: '', style: 'left:' + (waar.left + 51 + b[0]) + 'px;top:' + (waar.top + 26 + b[1]) + 'px;animation-delay:' + (2.4 + b[2] * 2) + 's' });
-      el.tuin.appendChild(e); setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); }, 6500);
-    });
-    bericht(nu !== was ? T.tuin.gegroeid[nu] : T.tuin.waterGegeven);
+    if (nu === was) { bericht(T.tuin.waterGegeven); return; }
+    // Eerst gieten; pas als de gieter weg is, groeit het plantje, met een paar blaadjes die opdwarrelen
+    var groei = function () {
+      bouwTuin(p.id); bericht(T.tuin.gegroeid[nu]);
+      if (waar) [[-30, -8, 0], [34, -22, .12], [-12, -44, .24], [26, 6, .3], [4, -30, .4]].forEach(function (b) {
+        var e = h('img', { class: 'groeiblad', src: A + 'weer/blad.png', alt: '', style: 'left:' + (waar.left + 51 + b[0]) + 'px;top:' + (waar.top + 26 + b[1]) + 'px;animation-delay:' + (0.3 + b[2] * 2) + 's' });
+        el.tuin.appendChild(e); setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); }, 4500);
+      });
+    };
+    if (stil) groei(); else setTimeout(groei, 4100);
   }
   function bouwTuin(nieuwePlant) {
     var t = el.tuin; t.textContent = '';
@@ -1619,7 +1624,14 @@
     if (weggedreven) bericht(T.wolk.weggedreven); else if (nieuweDag) bericht(T.wolk.nieuweDag);
     window.addEventListener('resize', maat);
     setInterval(zetTijd, 60000);
-    setInterval(function () { if (rustig() && !S.vlaag && Date.now() - (S.dekSinds || 0) > 100000) drijfUit(); }, 5000);
+    // Wolken hangen eerst een tijd zacht heen en weer; pas daarna drijven ze weg. Alleen de tijd dat je rustig naar de lucht kijkt telt mee,
+    // en wie terugkomt uit de tuin of het dagboek ziet ze altijd eerst nog een poos hangen.
+    var HANGTIJD = 120;
+    setInterval(function () {
+      if (!rustig() || S.vlaag) { S.dekRust = Math.min(S.dekRust || 0, HANGTIJD - 45); return; }
+      S.dekRust = (S.dekRust || 0) + 5;
+      if (S.dekRust >= HANGTIJD) drijfUit();
+    }, 5000);
   }
 
   document.addEventListener('DOMContentLoaded', start);
