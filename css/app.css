@@ -316,7 +316,10 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 .leegboek{margin-top:40px;text-align:center;font-family:Lora,Georgia,serif;font-size:22px;line-height:32px;color:var(--bruin)}
 .blader{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:20px;flex-shrink:0}
 .blader .zij{height:60px;padding:0 18px;border:0;border-radius:20px;background:var(--zand);display:flex;align-items:center;gap:6px;font-size:17px;font-weight:700}
-.blader .zij.dof{opacity:.35}
+.blader .zij.dof{visibility:hidden}
+.bladzijde .groteknop.warm{border:0;color:#5A2E22;border-radius:26px 22px 28px 20px/22px 28px 20px 26px;background:radial-gradient(120% 150% at 28% 18%,rgba(240,196,172,.98),rgba(246,216,196,.6))}
+/* 's Avonds ligt het boek bij een lampje: warmer en iets donkerder naar de randen */
+#dagboek::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;mix-blend-mode:multiply;opacity:var(--avond,0);background:radial-gradient(130% 90% at 80% 4%,#FFF7E6 0,#F5E5C9 42%,#DFCBAB 100%)}
 .plus{width:64px;height:64px;flex-shrink:0;border:3px solid #fff;border-radius:32px;background:#F6D2BF;color:#4A2F28;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(90,70,40,.18)}
 .sprong{position:absolute;inset:0;z-index:2}
 .hoofdstuk{min-height:60px;flex-shrink:0;padding:8px 16px;border:0;border-bottom:2px dotted #D9CDB2;background:none;display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-align:left;font-family:Lora,Georgia,serif;font-size:21px;font-weight:600;color:var(--lei-donker)}

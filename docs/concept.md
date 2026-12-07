@@ -763,3 +763,4 @@ De set voor de demo is compleet: geschilderd in waterverf en gouache, gemaakt me
 - De losse onderdelen worden per stuk uitgeknipt met een achtergrondverwijderaar.
 - Nog te maken: de lente-tuin, en de luchten voor herfst en winter.
 - Later: een professionele tekenaar maakt de definitieve kunst. Deze afbeeldingen dienen dan als stijlvoorbeeld.
+- Dagboek 's avonds: het papier wordt warmer en iets donkerder, alsof er een lampje bij staat; het loopt gelijk op met de schemering. Tekstgrootte en contrast blijven gelijk. Op de eerste en laatste bladzijde is het pijltje dat niet kan weg.

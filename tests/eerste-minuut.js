@@ -71,6 +71,7 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.locator('.omslag').click();
     ok('6 geen tussenblad bij een hoofdstuk met één herinnering', await page.locator('.tussenblad').count() === 0);
     ok('6 dagboek open met levenslijn', await tekst('1 van 4').isVisible());
+    ok('6 eerste bladzijde: geen pijltje terug', await page.locator('.blader .zij').first().evaluate((e) => getComputedStyle(e).visibility) === 'hidden');
     await foto('6-dagboek');
     // Delen en privé: een gedeelde herinnering van Anna, een afgeschermde bladzijde, zelf delen
     await page.getByRole('button', { name: 'Meer…' }).click();
@@ -278,6 +279,11 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: 'Tuin', exact: true }).click();
     await page.waitForTimeout(300);
     await foto('9-nacht-tuin');
+    await page.locator('#boek').click();
+    if (await page.locator('.omslag').count()) await page.locator('.omslag').click();
+    ok('nacht: het dagboek ligt bij een lampje', await page.locator('#dagboek').evaluate((e) => getComputedStyle(e, '::after').opacity) === '1');
+    await foto('9-nacht-dagboek');
+    await page.getByRole('button', { name: 'Sluiten' }).click();
     await page.getByRole('button', { name: 'Menu en account' }).click();
     await foto('9-menu');
 

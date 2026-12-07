@@ -170,6 +170,7 @@
     el.hemel.setAttribute('aria-label', T.adem.knop + ' · ' + (S.isNacht ? T.maan[stand] : T.vast.zon));
     el.schemer.style.opacity = 4 * n * (1 - n) * 0.9;
     el.scherm.classList.toggle('nacht', S.isNacht);
+    el.scherm.style.setProperty('--avond', n);
     G.nacht(S.isNacht);
     if (was !== S.isNacht) { bouwDek(false); zetDieren(); }
   }
