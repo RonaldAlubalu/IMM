@@ -544,7 +544,7 @@
   }
   function openDagboek() { G.fx('blad'); S.dagboek = true; S.sprong = ''; S.omslag = false; if (P.lint) S.naar = P.lint; teken(true); }
   function sluitDagboek() { G.fx('blad'); S.meer = false; S.dagboek = false; S.sprong = ''; S.ontgrendeld = false; teken(); }
-  function slaOm(i, richting) { G.fx('blad'); S.meer = false; S.blz = i; S.naar = ''; S.sprong = ''; S.sla = richting; teken(); }
+  function slaOm(i, richting) { G.fx('papier'); S.meer = false; S.blz = i; S.naar = ''; S.sprong = ''; S.sla = richting; teken(); }
 
   /* ---------- Schrijven: eerst vertellen, daarna kiezen ---------- */
   function beginSchrijven(alleen, spreken) {
@@ -965,6 +965,9 @@
       S.sprong === 'afdruk' && sprongAfdruk(),
       S.sprong === 'delen' && sprongDelen()
     ], vers || !!sla);
+    // Vooruit bladeren: het vel dat je omslaat draait weg over de nieuwe bladzijde
+    var blz = sla === 'n' && d.querySelector('.bladzijde');
+    if (blz) blz.appendChild(h('span', { class: 'omvel', 'aria-hidden': 'true' }));
   }
   /* Welk sjabloon past bij deze bladzijde? De app kiest zelf; bij Wijzigen kun je het omzetten. */
   function vormVan(m) {

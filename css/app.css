@@ -313,8 +313,10 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 .omslag b{font-family:Lora,Georgia,serif;font-size:40px;line-height:1.1;font-weight:600}
 .omslag .kader span{font-family:Lora,Georgia,serif;font-size:21px;font-weight:500}
 .omslag small{font-size:16px;font-weight:700;opacity:.85}
-.bladzijde.n{animation:blzn .45s ease-out both}
-.bladzijde.p{animation:blzp .45s ease-out both}
+.bladzijde.n{animation:blzn .5s ease-out both}
+.bladzijde.p{transform-origin:0 50%;animation:blzp .6s cubic-bezier(.3,.6,.3,1) both}
+/* Het vel dat wegdraait bij vooruit bladeren: papier met een schaduw langs de rug */
+.omvel{position:absolute;inset:0;z-index:4;border-radius:inherit;pointer-events:none;transform-origin:0 50%;background:linear-gradient(90deg,rgba(90,70,50,.16),rgba(90,70,50,0) 14%,rgba(255,255,255,.25) 60%,rgba(90,70,50,.1)),var(--blad,#FBF3E4);box-shadow:8px 0 26px rgba(60,50,40,.22);animation:omvel .6s cubic-bezier(.5,0,.75,.5) both}
 .bladzijde .plek{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:600;color:var(--bruin)}
 .bladzijde h2{margin:0;font-family:Lora,Georgia,serif;font-size:20px;line-height:1.3;font-weight:600;color:var(--lei-donker)}
 .bladzijde .verhaal{font-size:var(--tekst);line-height:1.45;font-weight:600;white-space:pre-line;user-select:text;-webkit-user-select:text}
@@ -382,8 +384,9 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes vervaag{0%{opacity:0}8%,78%{opacity:1}100%{opacity:0}}
 @keyframes puls{0%,100%{opacity:1}50%{opacity:.35}}
-@keyframes blzn{from{transform:translateX(46px) rotateY(-28deg);opacity:0}to{transform:none;opacity:1}}
-@keyframes blzp{from{transform:translateX(-46px) rotateY(28deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes blzn{from{opacity:.6}to{opacity:1}}
+@keyframes blzp{0%{transform:rotateY(-96deg);box-shadow:-30px 0 40px rgba(60,50,40,.28)}70%{box-shadow:-10px 0 22px rgba(60,50,40,.14)}100%{transform:none;box-shadow:none}}
+@keyframes omvel{0%{transform:rotateY(0);opacity:1}82%{opacity:1}100%{transform:rotateY(-100deg);opacity:0}}
 @keyframes vlieg{0%{transform:translate(0,0) scaleX(-1);opacity:1}100%{transform:translate(300px,-250px) scaleX(-1);opacity:0}}
 @keyframes vliegterug{0%{transform:translate(300px,-250px);opacity:0}20%{opacity:1}92%{transform:translate(0,0);opacity:1}100%{transform:translate(0,0);opacity:0}}
 @keyframes hupweg{0%{transform:translateX(0);opacity:1}80%{opacity:1}100%{transform:translateX(130px);opacity:0}}
@@ -396,4 +399,4 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 @keyframes klap{from{transform:scaleX(1)}to{transform:scaleX(.3)}}
 @keyframes klaprust{from{transform:scaleX(1)}to{transform:scaleX(.62)}}
 @keyframes giet{0%{transform:translate(30px,-16px) rotate(18deg);opacity:0}18%{transform:none;opacity:1}78%{transform:none;opacity:1}100%{transform:translate(20px,-10px) rotate(12deg);opacity:0}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.omvel{display:none}}

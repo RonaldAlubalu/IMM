@@ -504,6 +504,7 @@ Wolkjes worden automatisch vertaald naar de taal van de lezer, zodat gedachten u
 - Het konijntje springt naar rechts weg en heeft een schaduwtje. Het wolkje "Een zacht woord" heet "Een groet", zodat het in de wolk past.
 - De vlinder vliegt niet meer rond maar landt op een bloem in je tuin (veel mensen vinden dat symbolisch). Tik je hem aan, dan fladdert hij op en landt hij weer, op een andere bloem als die er is. Zonder eigen bloem zit hij op de klaver in het gras.
 - Gieter: de aquarel van de eigenaar (staand en gietend). Bij water geven komt de gietende gieter even boven het plantje.
+- Bladeren in het dagboek: vooruit draait het vel weg over de nieuwe bladzijde, terug draait de bladzijde vanaf de rug weer open. Met geluid aan hoor je papier ritselen (gemaakt in de app, geen opname).
 - Seizoensrandje (5 december 2026): staat standaard uit en is een extra uit het winkeltje.
 - Foto's bij een herinnering (5 december 2026): hooguit drie, zodat je alleen de bijzondere bewaart, zoals in een fotoboek. Wie een gedeelde herinnering accepteert, mag er naast een eigen stuk tekst één foto aan toevoegen.
 - Vragen die iets oproepen (5 december 2026): in het dagboek staat een lijst met vragen die herinneringen losmaken, in drie groepen: eerste keren (huisdier, schooldag, fiets, baantje), mensen (opa en oma van vaders en moeders kant, een juf of meester) en thuis en vroeger. Je kiest een vraag en begint meteen te vertellen. De lijst mag groeien.

@@ -45,7 +45,7 @@ window.GELUID = (function () {
     a = null;
   }
 
-  /* Kleine effecten: 'tik' (knop of wolkje), 'blad' (bladzijde, windvlaag), 'schep' (aarde), 'donder' */
+  /* Kleine effecten: 'tik' (knop of wolkje), 'blad' (windvlaag, blaadje), 'papier' (bladzijde omslaan), 'schep' (aarde), 'donder' */
   function fx(soort) {
     if (!a || a.ctx.state !== 'running') return;
     try {
@@ -62,6 +62,13 @@ window.GELUID = (function () {
         f.type = 'lowpass'; f.frequency.setValueAtTime(160, t);
         g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.4, t + 0.15); g.gain.exponentialRampToValueAtTime(0.001, t + 1.9);
         n.start(t); n.stop(t + 2);
+      } else if (soort === 'papier') {
+        // Een bladzijde omslaan: eerst het optillen (kort, droog geritsel), dan het neerkomen (zachte veeg)
+        f.type = 'highpass'; f.frequency.setValueAtTime(1700, t); f.frequency.exponentialRampToValueAtTime(3200, t + 0.2); f.frequency.exponentialRampToValueAtTime(1300, t + 0.5);
+        var kromme = new Float32Array(48);
+        for (var k = 0; k < 48; k++) { var x = k / 47, vorm = x < 0.45 ? Math.sin(Math.PI * x / 0.45) : 0.55 * Math.sin(Math.PI * (x - 0.45) / 0.55); kromme[k] = 0.0001 + 0.1 * vorm * (0.45 + 0.55 * Math.random()); }
+        g.gain.setValueCurveAtTime(kromme, t, 0.5);
+        n.start(t, Math.random() * 0.5); n.stop(t + 0.52);
       } else if (soort === 'blad') {
         f.type = 'bandpass'; f.Q.value = 0.8; f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(3800, t + 0.28);
         g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.06); g.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
