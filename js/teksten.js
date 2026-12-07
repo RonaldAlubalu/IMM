@@ -311,6 +311,7 @@ window.TEKST = {
     teller: '{nu} van {alle}',
     inhoud: 'Inhoud',
     leeg: 'Je dagboek is nog leeg. Tik onderaan op het plusje om je eerste herinnering te bewaren.',
+    meer: 'Meer…',
     vorige: 'Vorige',
     volgende: 'Volgende',
     nieuw: 'Nieuw moment toevoegen',

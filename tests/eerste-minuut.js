@@ -73,6 +73,7 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     ok('6 dagboek open met levenslijn', await tekst('1 van 4').isVisible());
     await foto('6-dagboek');
     // Delen en privé: een gedeelde herinnering van Anna, een afgeschermde bladzijde, zelf delen
+    await page.getByRole('button', { name: 'Meer…' }).click();
     await page.getByRole('button', { name: 'Deel met…' }).click();
     await page.getByRole('button', { name: /^Opa/ }).click();
     ok('delen: wacht tot de ander accepteert', await tekst('Gedeeld met Opa · nog niet geaccepteerd').isVisible());
@@ -174,6 +175,7 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     ok('de foto staat als plakboek op de bladzijde', await page.locator('.vorm-plakboek .plak img').first().isVisible());
     ok('de extra foto\'s staan erbij', await page.locator('.plak.klein img').count() === 2);
     await foto('8-plakboek');
+    await page.getByRole('button', { name: 'Meer…' }).click();
     await page.getByRole('button', { name: 'Wijzigen' }).click();
     await page.getByRole('button', { name: 'Foto groot' }).click();
     ok('wijzigen toont de foto\'s', await page.locator('.fotorij img').count() === 3);
@@ -253,6 +255,7 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: 'Sluiten' }).click();
     await page.getByRole('button', { name: 'Dagboek', exact: true }).click();
     ok('winkeltje: papier en omslag zijn toegepast', await page.locator('#dagboek').evaluate((e) => e.dataset.papier === 'blauw' && e.dataset.omslag === 'groen' && e.dataset.lijst === 'hout'));
+    await page.getByRole('button', { name: 'Meer…' }).click();
     await page.getByRole('button', { name: 'Sticker plakken' }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'roodborstje', exact: true }).click();
     ok('sticker staat op de bladzijde', await page.getByRole('button', { name: 'Sticker weghalen: roodborstje' }).isVisible());

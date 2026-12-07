@@ -197,7 +197,7 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 #gegraven{background:rgba(40,60,40,.45);justify-content:center;padding:0 24px}
 #gegraven .vel{padding:26px;border-radius:32px;background:var(--papier);display:flex;flex-direction:column;gap:14px}
 #gegraven.nieuw .vel{animation:pop .4s ease-out both}
-.etiket{font-size:15px;font-weight:700;color:#8A2A25;text-transform:uppercase;letter-spacing:.2px}
+.etiket{font-size:15px;font-weight:700;color:var(--warm);text-transform:uppercase;letter-spacing:.2px}
 
 /* Schrijfvel */
 .schuif{background:rgba(43,51,64,.45);justify-content:flex-end}
@@ -225,12 +225,19 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 .fotoknop{flex-grow:1;min-height:56px;padding:0 16px;border-radius:16px;border:2px dashed #8A7B5C;background:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;font-weight:700;cursor:pointer;position:relative}
 
 /* Dagboek */
-#dagboek{position:absolute;inset:0;box-sizing:border-box;padding:20px 20px 0;background:var(--papier);display:flex;flex-direction:column;gap:16px;transform:perspective(1400px) rotateY(-96deg);transform-origin:left center;opacity:0;pointer-events:none;transition:transform .7s ease,opacity .45s ease;overflow:hidden}
+#dagboek{position:absolute;inset:0;box-sizing:border-box;padding:20px 20px 0;background:radial-gradient(90% 46% at 0 0,rgba(191,217,236,.5),rgba(191,217,236,0) 70%),radial-gradient(100% 40% at 100% 100%,rgba(196,219,176,.5),rgba(196,219,176,0) 70%),radial-gradient(70% 30% at 100% 12%,rgba(250,224,204,.45),rgba(250,224,204,0) 70%),var(--papier);display:flex;flex-direction:column;gap:16px;transform:perspective(1400px) rotateY(-96deg);transform-origin:left center;opacity:0;pointer-events:none;transition:transform .7s ease,opacity .45s ease;overflow:hidden}
 #dagboek.open{transform:perspective(1400px) rotateY(0);opacity:1;pointer-events:auto}
-#dagboek .rug{height:10px;margin:-20px -20px 0;background:var(--kaft,#A8322C);flex-shrink:0}
+#dagboek .rug{height:16px;margin:-20px -20px -6px;background:var(--kaft,#A8322C);opacity:.5;-webkit-mask-image:linear-gradient(#000 20%,transparent);mask-image:linear-gradient(#000 20%,transparent);flex-shrink:0}
 #dagboek h1{line-height:1.1}
 #dagboek h1 small{display:block;font-family:Nunito,sans-serif;font-size:15px;font-weight:700;color:var(--bruin)}
 .lint{height:44px;padding:0 16px 0 12px;border:0;border-radius:22px;background:var(--zand);display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700}
+/* Het dagboek in aquarel: zachte vlekken in de kleuren van lucht en gras, geen strakke kaders */
+#dagboek .sluit,#dagboek .lint,#dagboek .blader .zij,.bladzijde .pil{border:0;color:var(--lei-donker);border-radius:26px 22px 28px 20px/22px 28px 20px 26px;background:radial-gradient(120% 150% at 28% 18%,rgba(170,204,230,.95),rgba(191,217,236,.5))}
+#dagboek .lint,.bladzijde .pil.tuinpil{background:radial-gradient(120% 150% at 28% 18%,rgba(186,214,166,.95),rgba(206,226,188,.55));color:#24482A}
+.bladzijde .pil.tuinpil{color:#24482A}
+#dagboek .blader .zij{width:60px;padding:0;justify-content:center;border-radius:52% 48% 46% 54%/50% 54% 46% 50%}
+.bladzijde .blok{background:radial-gradient(130% 120% at 20% 10%,rgba(191,217,236,.45),rgba(191,217,236,.2));border-radius:22px 18px 24px 16px/18px 24px 16px 22px}
+.vorm-brief .blok{background:#FFFEFA;border-radius:4px}
 .leesvlak{flex-grow:1;min-height:0;overflow-y:auto;perspective:1200px}
 .bladzijde{box-sizing:border-box;min-height:100%;padding:20px 18px 20px 22px;border-radius:6px 18px 18px 6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(90deg,rgba(120,95,55,.2),rgba(120,95,55,.05) 9px,rgba(255,255,255,.5) 15px,rgba(255,255,255,0) 30px),radial-gradient(120% 60% at 85% 0,rgba(246,226,190,.5),rgba(246,226,190,0) 60%),radial-gradient(90% 50% at 10% 100%,rgba(222,231,224,.55),rgba(222,231,224,0) 65%),var(--blad,#FFFCF3);box-shadow:0 2px 8px rgba(90,70,40,.14),0 0 0 1px rgba(150,125,85,.12);display:flex;flex-direction:column;gap:10px;transform-origin:left center}
 .bladzijde{position:relative}
@@ -247,7 +254,7 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 .terugkaart{flex-shrink:0;display:flex;gap:12px;align-items:center;padding:12px;border:0;border-radius:18px;background:#fff;text-align:left;box-shadow:0 2px 8px rgba(90,70,40,.12)}
 .terugkaart img{width:84px;height:84px;object-fit:cover;border-radius:10px;flex-shrink:0}
 .terugkaart span{display:flex;flex-direction:column;gap:3px;min-width:0}
-.terugkaart small{font-size:14px;font-weight:700;color:#8A2A25}
+.terugkaart small{font-size:14px;font-weight:700;color:var(--warm)}
 .terugkaart b{font-family:Lora,Georgia,serif;font-size:19px;line-height:25px;font-weight:600;color:var(--lei-donker)}
 .terugkaart i{font-style:normal;font-size:15px;line-height:21px;font-weight:600;color:var(--bruin)}
 .terugfotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex-shrink:0}
@@ -276,7 +283,7 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 .tussenblad{align-items:center;justify-content:center;gap:18px;text-align:center}
 .tussenblad img{width:74px;opacity:.9}
 .tussenblad h2{font-size:30px;font-weight:500;letter-spacing:.3px}
-.tussenblad i{width:64px;height:0;border-top:4px double rgba(138,42,37,.55)}
+.tussenblad i{width:64px;height:0;border-top:4px double rgba(122,74,62,.55)}
 .omslag{position:absolute;inset:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;color:#FBF1DC;background:radial-gradient(120% 80% at 30% 10%,rgba(255,255,255,.14),rgba(255,255,255,0) 60%),linear-gradient(90deg,rgba(60,15,12,.45),rgba(60,15,12,0) 26px),var(--kaft,#A8322C)}
 .omslag .kader{width:250px;padding:34px 20px 30px;border:2px solid rgba(251,241,220,.7);border-radius:14px;outline:1px solid rgba(251,241,220,.4);outline-offset:6px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .omslag img{width:120px;margin-bottom:8px}
@@ -288,7 +295,7 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 .bladzijde .plek{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:600;color:var(--bruin)}
 .bladzijde h2{margin:0;font-family:Lora,Georgia,serif;font-size:20px;line-height:1.3;font-weight:600;color:var(--lei-donker)}
 .bladzijde .verhaal{font-size:var(--tekst);line-height:1.45;font-weight:600;white-space:pre-line;user-select:text;-webkit-user-select:text}
-.vorm-verhaal .verhaal::first-letter{float:left;margin:5px 1px 0 0;font-family:Lora,Georgia,serif;font-size:3.1em;line-height:.82;font-weight:600;color:#8A2A25}
+.vorm-verhaal .verhaal::first-letter{float:left;margin:5px 1px 0 0;font-family:Lora,Georgia,serif;font-size:3.1em;line-height:.82;font-weight:600;color:var(--warm)}
 .vorm-verhaal h2,.vorm-speciaal h2{font-size:23px}
 .bladzijde.vorm-fotogroot .foto{max-height:300px;margin-top:4px;border:8px solid #fff;border-radius:6px;box-shadow:0 4px 12px rgba(70,55,30,.2),0 0 0 1px rgba(150,125,85,.14)}
 .vorm-fotogroot .foto+.bijschrift{align-self:center;font-family:Lora,Georgia,serif;font-weight:500;color:var(--lei-donker)}
@@ -296,10 +303,10 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 .plak::before{content:'';position:absolute;left:50%;top:-13px;width:92px;height:26px;margin-left:-46px;background:rgba(226,207,160,.72);box-shadow:0 1px 2px rgba(70,55,30,.15);rotate:3deg}
 .plak img{width:100%;max-height:240px;object-fit:cover;display:block}
 .plak span{font-family:Lora,Georgia,serif;font-size:17px;line-height:23px;font-weight:500;text-align:center;color:var(--lei-donker)}
-.vorm-brief .blok{background:#FFFEFA;border-radius:4px;box-shadow:0 3px 10px rgba(70,55,30,.16);rotate:.7deg;padding:16px 18px;border-top:3px solid rgba(138,42,37,.35)}
+.vorm-brief .blok{background:#FFFEFA;border-radius:4px;box-shadow:0 3px 10px rgba(70,55,30,.16);rotate:.7deg;padding:16px 18px;border-top:3px solid rgba(122,74,62,.35)}
 .vorm-brief .blok.briefje{rotate:-.8deg;margin:4px 0}
 .vorm-brief .blok .verhaal{font-family:Lora,Georgia,serif;font-weight:500;line-height:1.5}
-.knipsel{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:12px;padding:10px 0;border-top:4px double #8A2A25;border-bottom:1px solid rgba(138,42,37,.5);color:#8A2A25}
+.knipsel{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:12px;padding:10px 0;border-top:4px double var(--warm);border-bottom:1px solid rgba(122,74,62,.5);color:var(--warm)}
 .knipsel b{grid-row:span 2;font-family:Lora,Georgia,serif;font-size:58px;line-height:1;font-weight:600}
 .knipsel span{align-self:end;font-family:Lora,Georgia,serif;font-size:21px;line-height:24px;font-weight:600}
 .knipsel small{align-self:start;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
