@@ -506,9 +506,9 @@ window.VOORBEELD = {
     'Morgen is het gesprek. Ik wou dat het al voorbij was.'
   ],
   ver: [
-    [['small1', 'Mijn grootmoeder leerde me rijst wassen. Vandaag deed ik het voor het eerst alleen.', 'het Japans'], ['small2', 'De zee was vanochtend zo stil dat ik mijn eigen adem hoorde.', 'het Portugees'], ['long1', 'Mijn broer is vader geworden. Ik huil al de hele dag van geluk.', 'het Spaans']],
-    [['long1', 'Het regende op de markt en iedereen deelde zijn afdak met vreemden.', 'het Hindi'], ['small1', 'Ik heb vandaag mijn oude leraar bedankt. Hij wist nog wie ik was.', 'het Turks'], ['small2', 'Eerste sneeuw. Mijn hond begreep er niets van.', 'het Fins']],
-    [['small2', 'Ik mis de geur van het brood van mijn moeder.', 'het Arabisch'], ['long1', 'Vandaag voor het eerst alleen naar het café gegaan. Het was fijn.', 'het Koreaans'], ['small1', 'Mijn dochter vroeg of de maan ons volgt.', 'het Italiaans']]
+    [['small1', 'Mijn grootmoeder leerde me rijst wassen. Vandaag deed ik het voor het eerst alleen.', 'het Engels'], ['small2', 'De zee was vanochtend zo stil dat ik mijn eigen adem hoorde.', 'het Engels'], ['long1', 'Mijn broer is vader geworden. Ik huil al de hele dag van geluk.', 'het Engels']],
+    [['long1', 'Het regende op de markt en iedereen deelde zijn afdak met vreemden.', 'het Engels'], ['small1', 'Ik heb vandaag mijn oude leraar bedankt. Hij wist nog wie ik was.', 'het Engels'], ['small2', 'Eerste sneeuw. Mijn hond begreep er niets van.', 'het Engels']],
+    [['small2', 'Ik mis de geur van het brood van mijn moeder.', 'het Engels'], ['long1', 'Vandaag voor het eerst alleen naar het café gegaan. Het was fijn.', 'het Engels'], ['small1', 'Mijn dochter vroeg of de maan ons volgt.', 'het Engels']]
   ],
   sterren: [
     { id: 's1', left: 196, top: 238, tekst: 'Mijn zoon belde zomaar, alleen om te vragen hoe het ging.' },

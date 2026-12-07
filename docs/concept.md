@@ -131,7 +131,7 @@ Let op: de prijzen komen uit vergelijkingssites en blogs, niet van de prijspagin
 | --- | --- | --- |
 | Opslag in de EU (foto's, stem) | Ongeveer € 7 tot € 16 per 1.000 GB per maand (Hetzner, Scaleway) | Een gebruiker met 5 GB kost ongeveer € 0,40 tot € 1 per jaar |
 | Spraak naar tekst | Via een dienst ongeveer $ 0,003 tot $ 0,016 per minuut | Vervalt: de telefoon doet dit zelf (besluit hieronder), dus geen kosten |
-| Vertalen | Vertaaldienst: ongeveer $ 20 tot $ 25 per miljoen tekens (Google, DeepL). Via AI naar schatting een stuk goedkoper; die prijs is nog niet opgezocht | In het begin alleen Nederlands en Engels, elk wolkje één keer vertaald en bewaard: ruim onder een cent per wolkje |
+| Vertalen | Vertaaldienst: ongeveer $ 20 tot $ 25 per miljoen tekens (Google, DeepL). Via een klein AI-model ongeveer $ 0,10 tot $ 1 per miljoen woorddelen invoer en $ 0,50 tot $ 5 uitvoer; er is ook een Europese aanbieder in die prijsklasse | In het begin alleen Nederlands en Engels, elk wolkje één keer vertaald, beoordeeld en bewaard: ongeveer 0,01 tot 0,07 cent per wolkje (eigen berekening, uitgaande van ongeveer 300 woorddelen in en 80 uit) |
 | E-mail voor inlogcodes | Ongeveer $ 10 tot $ 15 per maand voor 10.000 mails | Ongeveer 0,1 cent per inlogcode |
 | Appwinkels | Ongeveer 15% voor kleine ontwikkelaars (Apple en Google) | Gaat van elke betaling in de app af; de regels in de EU zijn in 2026 in beweging |
 | Beveiligingstest | Internationaal ongeveer € 4.000 tot € 30.000 per platform; geen Nederlandse prijs gevonden | Eenmalig vóór de start; offertes opvragen |
@@ -167,6 +167,8 @@ Besloten (eigenaar, 7 december 2026), om kosten laag te houden:
 - Spraak naar tekst doet de telefoon zelf. Dat kost niets en de stem verlaat het toestel niet, wat ook past bij het versleutelen. Aandachtspunten: de kwaliteit verschilt per toestel en taal, en in een gewone browser gaat spraak soms toch naar de maker van de browser; in de echte app gebruiken we alleen herkenning op het toestel.
 - Vertalen van wolkjes gaat via AI, en in het begin alleen tussen Nederlands en Engels. Elk wolkje wordt één keer vertaald en bewaard. Dezelfde AI-stap kan een wolkje meteen een eerste keer beoordelen voor de moderatie, zodat een mens alleen de twijfelgevallen ziet. Alleen wolkjes gaan naar de AI; die zijn toch openbaar. Tekst uit het dagboek gaat er nooit heen.
 
+Idee van de eigenaar (7 december 2026): andere achtergronden in het winkeltje. Landschappen die dezelfde rust uitstralen, maar herkenbaar zijn. Een achtergrond is een setje van twee tegels (lucht en tuin); de nachtversie maken we zelf uit de dagversie. Voorstel voor de eerste vier: polder met sloot en knotwilgen, duinen bij zee, een open plek in het bos, en de heide. Later eventueel een bergweide en een boomgaard. Vaste eis: het bankje staat op precies dezelfde plek en is even groot, de zitting is leeg, en de onderste helft blijft rustig gras, zodat dagboek, schepje en planten blijven passen. De prompts staan bij "Afbeeldingsprompts voor Gemini". Prijs en keuze zijn nog open.
+
 Verdere ideeën voor het winkeltje (voorstel, nog niet besloten):
 
 - "Trakteer op een kopje thee": een vrijwillige bijdrage van bijvoorbeeld € 1, € 3 of € 5, zonder dat je er iets voor terugkrijgt. Past bij de theekopjes op het bankje.
@@ -174,7 +176,7 @@ Verdere ideeën voor het winkeltje (voorstel, nog niet besloten):
 - De pdf in hoge kwaliteit als losse aankoop, voor wie geen boek wil.
 - Een boek of een jaarabonnement cadeau doen aan iemand anders.
 
-Bronnen: [opslag](https://sliplane.io/blog/cheap-object-storage-providers-europe), [opslag, vergelijking](https://www.nodion.com/en/blog/2611-european-s3-object-storage/), [spraak naar tekst, Google](https://cloud.google.com/speech-to-text/pricing?authuser=1), [spraak naar tekst, vergelijking](https://convertaudiototext.com/blog/speech-to-text-api-pricing-2026), [vertalen](https://chatscontrol.com/blog/translation-api-pricing-2026-deepl-google-azure), [appwinkels](https://payments-playbook.com/guides/app-store-fees), [appwinkels in de EU](https://blog.funnelfox.com/apple-app-store-fees-2026-eu-dma/), [e-mail](https://automationatlas.io/answers/postmark-pricing-explained-2026/), [beveiligingstest](https://www.stingrai.io/blog/mobile-app-penetration-testing-cost-2026).
+Bronnen: [opslag](https://sliplane.io/blog/cheap-object-storage-providers-europe), [opslag, vergelijking](https://www.nodion.com/en/blog/2611-european-s3-object-storage/), [spraak naar tekst, Google](https://cloud.google.com/speech-to-text/pricing?authuser=1), [spraak naar tekst, vergelijking](https://convertaudiototext.com/blog/speech-to-text-api-pricing-2026), [vertalen](https://chatscontrol.com/blog/translation-api-pricing-2026-deepl-google-azure), [appwinkels](https://payments-playbook.com/guides/app-store-fees), [appwinkels in de EU](https://blog.funnelfox.com/apple-app-store-fees-2026-eu-dma/), [e-mail](https://automationatlas.io/answers/postmark-pricing-explained-2026/), [beveiligingstest](https://www.stingrai.io/blog/mobile-app-penetration-testing-cost-2026), [AI-modellen](https://techsy.io/en/blog/llm-api-pricing-comparison), [AI-modellen, tabel](https://aitokencost.pages.dev/pricing/).
 
 Afdrukken via een drukker met een koppeling, zonder afspraken met een winkelketen:
 
@@ -788,6 +790,54 @@ Tegel 2, de tuin met bankje:
 ```text
 A vertical 9:16 illustration in the same hand-painted watercolour and gouache style: soft visible brushstrokes, gentle paper texture, warm natural light, soft pastel colours. The image starts at the top in plain soft green (#BFE3B4), with no details in the top 15%; the grass gradually gains detail further down, with no hard line anywhere. In the upper half, close to the viewer and large, about two thirds of the image width, stands a weathered wooden garden bench in soft warm sunlight, in a meadow with clover, daisies and buttercups. The seat of the bench is empty: nothing lies on it. The lower half is calm, quiet grass in soft even tones with only a few small flowers, leaving room for plants to be added later, and a thin band of warm brown earth at the very bottom. Paint all the way to every edge, with no white paper showing. No book, no people, no animals, no text.
 ```
+
+### Achtergronden voor het winkeltje (7 december 2026)
+
+Geef Gemini bij elke variant de bestaande tegel mee als voorbeeld. Het bankje moet op dezelfde plek blijven en even groot zijn.
+
+Tegel 2, variant polder:
+
+```text
+The same illustration, with the bench in exactly the same place, size and angle and the seat empty. Change the setting to a Dutch polder meadow: behind the bench a narrow calm ditch with a few pollard willows, loosely painted, and a wooden field gate far away. Keep the top 15% plain soft green (#BFE3B4), the calm quiet grass in the lower half and the thin band of warm brown earth at the bottom exactly the same. No cows, no people, no text.
+```
+
+Tegel 2, variant duinen:
+
+```text
+The same illustration, with the bench in exactly the same place, size and angle and the seat empty. Change the setting to a sheltered dune valley: soft tufts of marram grass and a little pale sand around and behind the bench, a few small dune flowers. Keep the top 15% plain soft green (#BFE3B4), the calm quiet grass in the lower half and the thin band of warm earth at the bottom exactly the same. No sea, no people, no text.
+```
+
+Tegel 2, variant bos:
+
+```text
+The same illustration, with the bench in exactly the same place, size and angle and the seat empty. Change the setting to a quiet clearing in a light forest: two or three birch trunks and ferns behind and beside the bench, dappled sunlight on the grass. Keep the top 15% plain soft green (#BFE3B4), the calm quiet grass in the lower half and the thin band of warm brown earth at the bottom exactly the same. No animals, no people, no text.
+```
+
+Tegel 2, variant heide:
+
+```text
+The same illustration, with the bench in exactly the same place, size and angle and the seat empty. Change the setting to heathland in late summer: soft purple heather around and behind the bench and one small juniper bush. Keep the top 15% plain soft green (#BFE3B4), the calm quiet grass in the lower half and the thin band of warm brown earth at the bottom exactly the same. No sheep, no people, no text.
+```
+
+Tegel 1, variant polder:
+
+```text
+The same illustration, but replace the rolling hills with a flat Dutch polder: a low horizon, a small windmill and a row of pollard willows far away, a thin line of water. Keep the sky and the bottom edge exactly the same.
+```
+
+Tegel 1, variant bos:
+
+```text
+The same illustration, but replace the rolling hills with a soft, loosely painted treeline of a light forest in several pastel green layers. Keep the sky and the bottom edge exactly the same.
+```
+
+Tegel 1, variant heide:
+
+```text
+The same illustration, but replace the rolling hills with gently rolling heathland in soft purple and green, with one or two small pine trees far away. Keep the sky and the bottom edge exactly the same.
+```
+
+Voor de duinen bestaat de luchttegel al (variant met duinen en zee, hierboven).
 
 Tegel 2, variant met schommel:
 
