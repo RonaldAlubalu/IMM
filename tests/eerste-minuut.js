@@ -243,6 +243,7 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: 'Dagboek', exact: true }).click();
     await page.getByRole('button', { name: 'Inhoud' }).click();
     ok('inhoud: hoofdstukken als tussenkop, bladzijden goed genummerd', await tekst('Kindertijd').isVisible() && await page.getByText('undefined').count() === 0);
+    ok('inhoud: bij elke herinnering staat het jaar', (await page.locator('.inhoudregel small').allInnerTexts()).some((t) => t === '1997') && (await page.locator('.inhoudregel small').allInnerTexts()).every((t) => /\d{4}|jaar/.test(t)));
     ok('inhoud: lintje bij de bladzijde waar het leeslint ligt', await page.locator('.inhoudregel.hier .lintje').count() === 1);
     ok('inhoud: zes tegels, geen tellers', await page.locator('.tegelknop').count() === 6 && !/\d/.test((await page.locator('.tegels').innerText())));
     await foto('6-inhoud');

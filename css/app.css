@@ -365,7 +365,7 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 .tegelknop img{height:50px;max-width:96px;object-fit:contain}
 .tussenkop{margin-top:10px;font-size:14px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--warm)}
 .inhoudregel{min-height:48px;flex-shrink:0;padding:6px 4px;border:0;background:none;display:flex;justify-content:space-between;align-items:baseline;gap:14px;text-align:left;font-family:Lora,Georgia,serif;font-size:18px;font-weight:500;color:var(--lei-donker)}
-.inhoudregel small{font-family:Nunito,sans-serif;font-size:14px;font-weight:600;color:var(--bruin);opacity:.75}
+.inhoudregel small{flex-shrink:0;white-space:nowrap;font-family:Nunito,sans-serif;font-size:14px;font-weight:600;color:var(--bruin);opacity:.75}
 @keyframes groeiblad{0%{transform:translateY(10px) scale(.4) rotate(-30deg);opacity:0}30%{opacity:.95}100%{transform:translateY(-34px) scale(1) rotate(24deg);opacity:0}}
 .groeiblad{position:absolute;width:18px;pointer-events:none;opacity:0;animation:groeiblad 2.8s ease-out both}
 .inhoudregel .lintje{display:inline-block;width:11px;height:17px;margin-right:9px;vertical-align:-2px;background:var(--warm);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}

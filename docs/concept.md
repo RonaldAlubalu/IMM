@@ -516,6 +516,7 @@ Wolkjes worden automatisch vertaald naar de taal van de lezer, zodat gedachten u
 - Wolken verversen vanzelf door rustig weg te drijven: ze deinen eerst ongeveer twee minuten zacht heen en weer (alleen tijd dat je rustig naar de lucht kijkt telt), daarna drijven ze een voor een het beeld uit, en voor elk wolkje drijft meteen een nieuw binnen, zodat de lucht nooit leeg is. De windknop doet hetzelfde, maar snel, voor een muntje.
 - Bij het eerste bezoek van de dag hangen de wolken één minuut in plaats van twee, zodat je de wissel een keer meemaakt (besluit eigenaar, 7 december 2026).
 - Twee kopjes thee op het bankje: iemand heeft iets met je gedeeld en wacht op je antwoord. Tik erop en het dagboek opent op die bladzijde. Na Accepteren of Niet nu zijn de kopjes weg. Hetzelfde plaatje staat klein bij het label "Gedeeld door" (besluit eigenaar, 7 december 2026).
+- In de Inhoud staat bij elke herinnering het jaar (of "Rond 1973" als alleen een leeftijd bekend is), in plaats van het bladzijdenummer (besluit eigenaar, 7 december 2026).
 - Water geven: het plantje groeit pas nadat de gieter weg is, niet tijdens het gieten. De gieter blijft even groot (besluit 7 december 2026).
 - Seizoensrandje (5 december 2026): staat standaard uit en is een extra uit het winkeltje.
 - Foto's bij een herinnering (5 december 2026): hooguit drie, zodat je alleen de bijzondere bewaart, zoals in een fotoboek. Wie een gedeelde herinnering accepteert, mag er naast een eigen stuk tekst één foto aan toevoegen.

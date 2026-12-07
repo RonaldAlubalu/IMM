@@ -1138,7 +1138,7 @@
         tegel(T.vragen.tegel, 'tuin/sprietje', function () { S.sprong = 'vragen'; teken(true); }),
         tegel(T.terug.titel, 'weer/regenboog', function () { S.sprong = 'terugblik'; teken(true); })),
       h('span', { class: 'kopje', style: 'margin-top:12px' }, T.inhoud.alle),
-      veel ? inhoudVeel(lijst, i) : lijst.map(function (m, x) { return m.hoofdstuk ? h('span', { class: 'tussenkop' }, m.hoofdstuk) : h('button', { class: 'inhoudregel' + (m.id === P.lint ? ' hier' : ''), onclick: function () { slaOm(x, x >= i ? 'n' : 'p'); } }, h('span', null, m.id === P.lint ? h('span', { class: 'lintje', role: 'img', 'aria-label': T.lint.inhoud }) : null, m.kop), h('small', null, m.nr)); }),
+      veel ? inhoudVeel(lijst, i) : lijst.map(function (m, x) { return m.hoofdstuk ? h('span', { class: 'tussenkop' }, m.hoofdstuk) : h('button', { class: 'inhoudregel' + (m.id === P.lint ? ' hier' : ''), onclick: function () { slaOm(x, x >= i ? 'n' : 'p'); } }, h('span', null, m.id === P.lint ? h('span', { class: 'lintje', role: 'img', 'aria-label': T.lint.inhoud }) : null, m.kop), h('small', null, m.wanneer)); }),
       h('button', { class: 'groteknop warm', style: 'margin-top:14px;min-height:60px;display:flex;align-items:center;justify-content:center;gap:10px', onclick: function () { S.sprong = 'afdruk'; S.afdrukBericht = ''; teken(true); } }, ic('print', 24), T.inhoud.afdrukken));
   }
   /* Een vol dagboek: de hoofdstukken zijn ingeklapt (alleen dat van je leeslint of je bladzijde staat open), met een zoekveld erboven.
@@ -1189,7 +1189,7 @@
       var jaar = 0;
       g.rijen = g.stuk.map(function (r) {
         var m = r.m, y = Math.floor(m.y), kop = g.stuk.length > 8 && y > 1800 && y !== jaar ? h('span', { class: 'jaarkop' }, y) : null; if (y > 1800) jaar = y;
-        return [kop, zoekbaar(h('button', { class: 'inhoudregel' + (m.id === P.lint ? ' hier' : ''), onclick: function () { slaOm(r.x, r.x >= i ? 'n' : 'p'); } }, h('span', null, m.id === P.lint ? h('span', { class: 'lintje', role: 'img', 'aria-label': T.lint.inhoud }) : null, m.kop), h('small', null, m.nr)), zoekVan(m))];
+        return [kop, zoekbaar(h('button', { class: 'inhoudregel' + (m.id === P.lint ? ' hier' : ''), onclick: function () { slaOm(r.x, r.x >= i ? 'n' : 'p'); } }, h('span', null, m.id === P.lint ? h('span', { class: 'lintje', role: 'img', 'aria-label': T.lint.inhoud }) : null, m.kop), h('small', null, m.wanneer)), zoekVan(m))];
       });
     });
     return klapLijst(groepen, openHoofdstuk(lijst, i, 'inhoud', groepen), 'inhoud', T.inhoud.zoek);
