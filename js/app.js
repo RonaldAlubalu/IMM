@@ -211,8 +211,10 @@
     });
   }
   function binnen(i, duur, ver) {
-    var komt = S.traag ? 10 + i * 1.6 : 2 + i * 0.5; // vanzelf komen ze rustig aandrijven; na een windvlaag snel
-    return 'waai ' + komt + 's ' + (S.traag ? 'cubic-bezier(.2,.5,.3,1)' : 'ease-out') + ' both, ' + (ver ? 'drijfver ' : 'drijf ') + duur + 's ease-in-out ' + komt + 's infinite alternate';
+    // Vanzelf komen ze een voor een rustig aandrijven, elk zodra zijn voorganger weg is; na een windvlaag snel
+    if (S.traag) { var wacht = 9 + (i % 5) * 5; return 'waai 11s cubic-bezier(.2,.5,.3,1) ' + wacht + 's both, ' + (ver ? 'drijfver ' : 'drijf ') + duur + 's ease-in-out ' + (wacht + 11) + 's infinite alternate'; }
+    var komt = 2 + i * 0.5;
+    return 'waai ' + komt + 's ease-out both, ' + (ver ? 'drijfver ' : 'drijf ') + duur + 's ease-in-out ' + komt + 's infinite alternate';
   }
   function maakWolk(w, animatie) {
     var b = h('button', { class: 'kaal wolk' + (S.weg[w.id] || w.verborgen ? ' weg' : ''), style: 'left:' + w.left + 'px;width:' + w.w + 'px;height:' + w.h + 'px;animation:' + animatie, onclick: function () { openWolk(w); } },
@@ -230,8 +232,8 @@
     if (soort) t.src = A + TEKEN[soort] + '.png';
     t.style.opacity = soort ? 1 : 0;
   }
-  function bouwDek(metWind) {
-    var dek = el.dek; dek.textContent = '';
+  function bouwDek(metWind, behoud) {
+    var dek = el.dek; if (!behoud) dek.textContent = ''; // behoud: de oude wolkjes drijven nog weg terwijl de nieuwe komen
     var d = S.deck % 3, storm = S.weer === 'storm', vast = function (n) { return metWind && S.weer !== 'windstil' ? n : 'none'; };
     S.dek = dekLijst(); S.dekSinds = Date.now();
     // Wolkjes van ver weg: klein, vaag, met drie puntjes
@@ -271,6 +273,12 @@
       ab.dataset.y = 520; wolkEl[app.id] = ab; dek.appendChild(ab);
     }
     S.dek.forEach(function (w, i) { dek.appendChild(maakWolk(w, vast(binnen(i, 22)))); }); // allemaal even snel: zo schuiven ze niet over elkaar
+    // Elk wolkje onthoudt zijn beurt, zodat het later op hetzelfde moment wegdrijft als waarop zijn opvolger komt
+    var nv = 0, nw = 0;
+    Array.prototype.forEach.call(dek.children, function (b) {
+      if (b.dataset.beurt) return;
+      b.dataset.beurt = b.classList.contains('ver') ? (nv++ + 2) % 5 : b.classList.contains('eigenlucht') ? 3 : b.classList.contains('ster') ? 0 : nw++ % 5;
+    });
     zetY();
   }
   /* Vanzelf verversen: de wolken drijven rustig het beeld uit en er drijven nieuwe binnen. De windknop doet hetzelfde, maar snel. */
@@ -280,7 +288,7 @@
     var t = over.length && Math.random() < 0.7 ? over[Math.floor(Math.random() * over.length)] : null;
     S.terug = t ? { slot: Math.floor(Math.random() * 4), id: t.id, k: t.k, meta: t.meta, tekst: t.tekst } : null;
     S.deck++; S.vlaag = false; el.bries.textContent = '';
-    S.traag = !!traag; bouwDek(true); S.traag = false;
+    S.traag = !!traag; bouwDek(true, !!traag); S.traag = false;
   }
   function houPlek(b) { // begin waar het wolkje nu hangt, zodat het niet verspringt
     var c = getComputedStyle(b), m = c.transform.match(/matrix\(([^)]+)\)/), d = m ? m[1].split(',') : [];
@@ -288,12 +296,17 @@
   }
   function drijfUit() {
     if (S.vlaag) return;
-    S.vlaag = 'traag';
-    Array.prototype.forEach.call(el.dek.children, function (b, i) {
-      houPlek(b);
-      b.style.animation = 'zweefuit 14s cubic-bezier(.45,0,.8,.6) ' + (i % 5) * 1.3 + 's both';
+    // Een voor een: elk wolkje drijft op zijn eigen moment weg, en zijn opvolger drijft daarna binnen. De lucht is nooit leeg.
+    Array.prototype.slice.call(el.dek.children).forEach(function (b, i) {
+      setTimeout(function () {
+        if (!b.parentNode) return;
+        houPlek(b); b.style.animation = 'zweefuit 14s cubic-bezier(.45,0,.8,.6) both';
+        setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 14200);
+      }, (+b.dataset.beurt || 0) * 5000);
     });
-    klokken.drijf = setTimeout(function () { klokken.drijf = 0; nieuwDek(true); }, 19500);
+    nieuwDek(true);
+    S.vlaag = 'traag';
+    klokken.drijf = setTimeout(function () { klokken.drijf = 0; if (S.vlaag === 'traag') S.vlaag = false; }, 42000);
   }
   function vlaag(kost) {
     if (S.vlaag === true) return;
@@ -468,12 +481,12 @@
     var waar = planten().filter(function (q) { return q.id === p.id; })[0];
     if (waar) {
       var g = h('img', { class: 'giet', src: A + 'tuin/gieter-giet.png', alt: '', style: 'left:' + Math.min(250, waar.left + 52) + 'px;top:' + (waar.top - 96) + 'px' });
-      el.tuin.appendChild(g); setTimeout(function () { if (g.parentNode) g.parentNode.removeChild(g); }, 2000);
+      el.tuin.appendChild(g); setTimeout(function () { if (g.parentNode) g.parentNode.removeChild(g); }, 4400);
     }
     if (waar && nu !== was) [[-30, -8, 0], [34, -22, .12], [-12, -44, .24], [26, 6, .3], [4, -30, .4]].forEach(function (b) {
       // Een paar blaadjes dwarrelen op rond het plantje dat net gegroeid is
-      var e = h('img', { class: 'groeiblad', src: A + 'weer/blad.png', alt: '', style: 'left:' + (waar.left + 51 + b[0]) + 'px;top:' + (waar.top + 26 + b[1]) + 'px;animation-delay:' + (1 + b[2]) + 's' });
-      el.tuin.appendChild(e); setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); }, 3200);
+      var e = h('img', { class: 'groeiblad', src: A + 'weer/blad.png', alt: '', style: 'left:' + (waar.left + 51 + b[0]) + 'px;top:' + (waar.top + 26 + b[1]) + 'px;animation-delay:' + (2.4 + b[2] * 2) + 's' });
+      el.tuin.appendChild(e); setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); }, 6500);
     });
     bericht(nu !== was ? T.tuin.gegroeid[nu] : T.tuin.waterGegeven);
   }
@@ -1606,7 +1619,7 @@
     if (weggedreven) bericht(T.wolk.weggedreven); else if (nieuweDag) bericht(T.wolk.nieuweDag);
     window.addEventListener('resize', maat);
     setInterval(zetTijd, 60000);
-    setInterval(function () { if (rustig() && !S.vlaag && Date.now() - (S.dekSinds || 0) > 55000) drijfUit(); }, 5000);
+    setInterval(function () { if (rustig() && !S.vlaag && Date.now() - (S.dekSinds || 0) > 100000) drijfUit(); }, 5000);
   }
 
   document.addEventListener('DOMContentLoaded', start);

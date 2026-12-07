@@ -97,7 +97,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
 #vlinder img{width:44px;animation:klaprust 2.2s ease-in-out infinite alternate}
 #vlinder.vliegt img{animation:klap .22s ease-in-out infinite alternate}
 /* Water geven: de gieter komt even boven het plantje */
-.giet{position:absolute;width:104px;pointer-events:none;animation:giet 1.9s ease-in-out both}
+.giet{position:absolute;width:104px;pointer-events:none;transform-origin:70% 40%;animation:giet 4.2s ease-in-out both}
 /* Een zacht schaduwtje op het gras, onder het konijntje */
 .schaduw{position:absolute;left:8%;right:8%;bottom:0;height:13px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,62,48,.42),rgba(40,62,48,0))}
 .dier img,.hupper img{position:relative}
@@ -363,7 +363,7 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 .inhoudregel{min-height:48px;flex-shrink:0;padding:6px 4px;border:0;background:none;display:flex;justify-content:space-between;align-items:baseline;gap:14px;text-align:left;font-family:Lora,Georgia,serif;font-size:18px;font-weight:500;color:var(--lei-donker)}
 .inhoudregel small{font-family:Nunito,sans-serif;font-size:14px;font-weight:600;color:var(--bruin);opacity:.75}
 @keyframes groeiblad{0%{transform:translateY(10px) scale(.4) rotate(-30deg);opacity:0}30%{opacity:.95}100%{transform:translateY(-34px) scale(1) rotate(24deg);opacity:0}}
-.groeiblad{position:absolute;width:18px;pointer-events:none;opacity:0;animation:groeiblad 1.7s ease-out both}
+.groeiblad{position:absolute;width:18px;pointer-events:none;opacity:0;animation:groeiblad 2.8s ease-out both}
 .inhoudregel .lintje{display:inline-block;width:11px;height:17px;margin-right:9px;vertical-align:-2px;background:var(--warm);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
 /* Een vol dagboek: zoekveld en ingeklapte hoofdstukken */
 .inhoud input.zoekveld{height:50px;border:0;border-radius:24px 20px 26px 18px/20px 26px 18px 24px;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 2px rgba(170,204,230,.7);font-size:17px}
@@ -439,5 +439,5 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 @keyframes rondje{0%{transform:none}30%{transform:translate(26px,-58px)}60%{transform:translate(-22px,-74px)}85%{transform:translate(-8px,-20px)}100%{transform:none}}
 @keyframes klap{from{transform:scaleX(1)}to{transform:scaleX(.3)}}
 @keyframes klaprust{from{transform:scaleX(1)}to{transform:scaleX(.62)}}
-@keyframes giet{0%{transform:translate(30px,-16px) rotate(18deg);opacity:0}18%{transform:none;opacity:1}78%{transform:none;opacity:1}100%{transform:translate(20px,-10px) rotate(12deg);opacity:0}}
+@keyframes giet{0%{transform:translate(34px,-20px) rotate(20deg);opacity:0}24%{transform:none;opacity:1}50%{transform:rotate(-5deg)}76%{transform:none;opacity:1}100%{transform:translate(24px,-14px) rotate(14deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.omvel,.groeiblad{display:none}}
