@@ -140,6 +140,9 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: 'Water geven' }).click();
     ok('7 drie keer water: het spruitje is een bloem', await page.locator('.plant', { hasText: 'Zwaar moment' }).last().locator('img').getAttribute('src').then((s) => s.includes('bloem')));
     await foto('7-gegroeid');
+    for (let k = 0; k < 2; k++) { await page.locator('.plant', { hasText: 'Zwaar moment' }).last().click(); await page.getByRole('button', { name: 'Water geven' }).click(); }
+    ok('7 vijf keer water: de bloem is een struikje', await page.locator('.plant', { hasText: 'Zwaar moment' }).last().locator('img').getAttribute('src').then((s) => s.includes('struik')));
+    await foto('7-struikje');
 
     // Vegen met een vinger (of slepen met de muis): omlaag naar de lucht, omhoog naar de tuin
     const veeg = async (x1, y1, x2, y2) => {
@@ -289,6 +292,26 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: 'Tuin', exact: true }).click();
     await page.waitForTimeout(300);
     await foto('9-nacht-tuin');
+    // Proefstand: een vol dagboek, met ingeklapte hoofdstukken en een zoekveld
+    await page.getByRole('button', { name: 'Menu en account' }).click();
+    await page.getByRole('button', { name: /Proefstand/ }).click();
+    await page.getByRole('button', { name: 'Sluiten' }).click();
+    await page.getByRole('button', { name: 'Dagboek', exact: true }).click();
+    await page.getByRole('button', { name: 'Inhoud' }).click();
+    ok('vol dagboek: hoofdstukken ingeklapt, één open', await page.locator('.hfdgroep').count() >= 4 && await page.locator('.hfdgroep:not(.toe)').count() === 1);
+    ok('vol dagboek: dichte hoofdstukken tonen geen regels', await page.locator('.hfdgroep.toe .inhoudregel').first().isHidden());
+    await foto('9-vol-inhoud');
+    await page.locator('.hfdgroep.toe .hfdknop').first().click();
+    ok('vol dagboek: een hoofdstuk klapt open', await page.locator('.hfdgroep:not(.toe)').count() === 2);
+    await page.locator('.zoekveld').fill('schaatsen');
+    ok('vol dagboek: zoeken toont alleen wat past', await page.locator('.inhoudregel:visible').count() === 5 && await page.locator('.zoekveld').evaluate((e) => e === document.activeElement));
+    await foto('9-vol-zoeken');
+    await page.locator('.zoekveld').fill('xyzxyz');
+    ok('vol dagboek: niets gevonden wordt gezegd', await tekst('Niets gevonden').isVisible());
+    await page.locator('.zoekveld').fill('2001');
+    await page.locator('.inhoudregel:visible').first().click();
+    ok('vol dagboek: een zoekresultaat opent die bladzijde', await tekst('(2001)').first().isVisible());
+    await page.getByRole('button', { name: 'Sluiten' }).click();
     // De vlinder zit op een bloem
     await page.clock.setFixedTime(new Date('2026-06-15T14:00:00'));
     await page.reload();

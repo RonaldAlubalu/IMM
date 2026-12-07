@@ -421,7 +421,7 @@
 
   /* ---------- De tuin ---------- */
   var PLEK = [[6, 440], [76, 470], [146, 436], [196, 596], [72, 626]];
-  var PLANT = { zaadje: ['tuin/zaadje', 40], sprietje: ['tuin/sprietje', 54], bloem: ['tuin/bloem', 62], boom: ['tuin/boom', 108] };
+  var PLANT = { zaadje: ['tuin/zaadje', 40], sprietje: ['tuin/sprietje', 54], bloem: ['tuin/bloem', 62], struik: ['tuin/struik', 84], boom: ['tuin/boom', 108] };
   function planten() {
     var eigen = P.planten.map(function (p, i) {
       var xy = PLEK[i % PLEK.length], schuif = Math.floor(i / PLEK.length) * 14;
@@ -430,9 +430,9 @@
     return V.planten.filter(function (p) { return !P.plantWeg[p.id]; }).concat(eigen);
   }
   /* Wie een plekje water geeft, ziet het groeien: sprietje, bloem, boom. Aandacht laat het groeien. */
-  /* Fases: zaadje, spruit, bloem, boom. In de echte app telt water geven één keer per dag: na 1, 7 en 30 dagen.
+  /* Fases: zaadje, spruit, bloem, struikje, boom. In de echte app telt water geven één keer per dag: na 1, 7, 20 en 40 dagen.
      Dagen hoeven niet achter elkaar, en er verwelkt nooit iets. In de demo telt elke keer, met kortere stappen, zodat je het kunt laten zien. */
-  var GROEI = ['zaadje', 'sprietje', 'bloem', 'boom'], GROEI_DAGEN = [1, 7, 30], GROEI_DEMO = [1, 3, 6], DEMO_GROEI = true;
+  var GROEI = ['zaadje', 'sprietje', 'bloem', 'struik', 'boom'], GROEI_DAGEN = [1, 7, 20, 40], GROEI_DEMO = [1, 3, 5, 8], DEMO_GROEI = true;
   function gegroeid(p) {
     var stap = DEMO_GROEI ? GROEI_DEMO : GROEI_DAGEN, begin = GROEI.indexOf(p.soort), w = (P.water || {})[p.id];
     var n = (typeof w === 'number' ? w : w ? w.n : 0) + (begin > 0 ? stap[begin - 1] : 0);
@@ -538,9 +538,20 @@
   }
 
   /* ---------- Het dagboek: de momenten op volgorde van het leven ---------- */
+  /* Proefstand (alleen in de demo, wordt niet bewaard): honderd voorbeeld-herinneringen, om te zien hoe een vol dagboek werkt */
+  var proefLijst = null;
+  function proefMomenten() {
+    if (proefLijst) return proefLijst;
+    proefLijst = [];
+    for (var k = 0; k < 100; k++) {
+      var jaar = 1975 + Math.floor(k / 2), t = T.proef.titels[k % T.proef.titels.length];
+      proefLijst.push({ id: 'proef' + k, datum: jaar + '-' + ('0' + (1 + (k * 5) % 12)).slice(-2) + '-' + ('0' + (1 + (k * 7) % 27)).slice(-2), titel: t + ' (' + jaar + ')', tekst: T.proef.tekst });
+    }
+    return proefLijst;
+  }
   function momenten() {
     var jaar = parseInt(P.geboorte, 10), heeftJaar = jaar > 1880 && jaar < 2030;
-    return P.momenten.concat(V.momenten).filter(function (m) { return !P.begraven[m.id] && !P.weg[m.id]; }).map(function (m) {
+    return P.momenten.concat(V.momenten).concat(S.proef ? proefMomenten() : []).filter(function (m) { return !P.begraven[m.id] && !P.weg[m.id]; }).map(function (m) {
       var e = {}, k; for (k in m) e[k] = m[k]; for (k in P.wijzig[m.id] || {}) e[k] = P.wijzig[m.id][k];
       if (e.leeftijd) {
         var n = parseFloat((String(e.leeftijd).replace(',', '.').match(/[0-9.]+/) || [0])[0]) || 0;
@@ -1065,19 +1076,57 @@
       })));
   }
   function sprongInhoud(lijst, i, vers) {
+    var veel = lijst.filter(function (m) { return !m.hoofdstuk; }).length > 12;
     var tegel = function (naam, beeld, actie) { return h('button', { class: 'tegelknop', onclick: actie }, h('img', { src: A + beeld + '.png', alt: '' }), h('span', null, naam)); };
     return h('div', { class: 'laag blad sprong inhoud', 'data-rol': 'inhoud', style: 'gap:10px' },
       kop(T.dagboek.inhoud, T.vast.terug, function () { S.sprong = ''; teken(); }),
       h('div', { class: 'tegels' },
         tegel(T.inhoud.herinneringen, 'tuin/dagboek-open', function () { S.sprong = ''; teken(); }),
         tegel(T.inhoud.gedachten, 'wolken/wolk1', function () { S.sprong = 'gedachten'; teken(true); }),
-        tegel(T.inhoud.mensen, 'tuin/bankje', function () { S.sprong = 'mensen'; teken(true); }),
+        tegel(T.inhoud.mensen, 'tuin/vogels', function () { S.sprong = 'mensen'; teken(true); }),
         tegel(T.inhoud.tijdlijn, 'tuin/boom', function () { S.sprong = 'tijdlijn'; teken(true); }),
         tegel(T.vragen.tegel, 'tuin/sprietje', function () { S.sprong = 'vragen'; teken(true); }),
         tegel(T.terug.titel, 'weer/regenboog', function () { S.sprong = 'terugblik'; teken(true); })),
       h('span', { class: 'kopje', style: 'margin-top:12px' }, T.inhoud.alle),
-      lijst.map(function (m, x) { return m.hoofdstuk ? h('span', { class: 'tussenkop' }, m.hoofdstuk) : h('button', { class: 'inhoudregel' + (m.id === P.lint ? ' hier' : ''), onclick: function () { slaOm(x, x >= i ? 'n' : 'p'); } }, h('span', null, m.id === P.lint ? h('span', { class: 'lintje', role: 'img', 'aria-label': T.lint.inhoud }) : null, m.kop), h('small', null, m.nr)); }),
+      veel ? inhoudVeel(lijst, i) : lijst.map(function (m, x) { return m.hoofdstuk ? h('span', { class: 'tussenkop' }, m.hoofdstuk) : h('button', { class: 'inhoudregel' + (m.id === P.lint ? ' hier' : ''), onclick: function () { slaOm(x, x >= i ? 'n' : 'p'); } }, h('span', null, m.id === P.lint ? h('span', { class: 'lintje', role: 'img', 'aria-label': T.lint.inhoud }) : null, m.kop), h('small', null, m.nr)); }),
       h('button', { class: 'groteknop warm', style: 'margin-top:14px;min-height:60px;display:flex;align-items:center;justify-content:center;gap:10px', onclick: function () { S.sprong = 'afdruk'; S.afdrukBericht = ''; teken(true); } }, ic('print', 24), T.inhoud.afdrukken));
+  }
+  /* Een vol dagboek: de hoofdstukken zijn ingeklapt (alleen dat van je leeslint of je bladzijde staat open), met een zoekveld erboven.
+     Zoeken en open- en dichtklappen gaan zonder alles opnieuw te tekenen, zodat het zoekveld zijn plek houdt. */
+  function inhoudVeel(lijst, i) {
+    var groepen = [], huidig = null, hier = lijst[i] && !lijst[i].hoofdstuk ? lijst[i] : null;
+    lijst.forEach(function (m, x) {
+      if (m.hoofdstuk) return;
+      var hfd = hoofdstukVan(m);
+      if (!huidig || huidig.naam !== hfd) groepen.push(huidig = { naam: hfd, rijen: [] });
+      huidig.rijen.push({ m: m, x: x });
+    });
+    var open = S.openHfd || (function () { var doel = null; lijst.forEach(function (m) { if (m.id === P.lint) doel = m; }); doel = doel || hier; return doel ? hoofdstukVan(doel) : groepen[0].naam; })();
+    var niets = h('span', { class: 'uitleg', style: 'display:none', role: 'status' }, T.inhoud.zoekNiets);
+    var doos = h('div', { class: 'hfdlijst' }, groepen.map(function (g) {
+      var jaar = 0, groep = h('div', { class: 'hfdgroep' + (g.naam === open ? '' : ' toe') },
+        h('button', { class: 'hfdknop', 'aria-expanded': g.naam === open ? 'true' : 'false', onclick: function (e) {
+          var dicht = groep.classList.toggle('toe'); e.currentTarget.setAttribute('aria-expanded', dicht ? 'false' : 'true'); S.openHfd = dicht ? ' ' : g.naam; G.fx('tik');
+        } }, h('span', null, g.naam), ic('rechts', 20, 2.2)),
+        h('div', { class: 'rijen' }, g.rijen.map(function (r) {
+          var m = r.m, y = Math.floor(m.y), kop = g.rijen.length > 8 && y > 1800 && y !== jaar ? h('span', { class: 'jaarkop' }, y) : null; if (y > 1800) jaar = y;
+          var rij = h('button', { class: 'inhoudregel' + (m.id === P.lint ? ' hier' : ''), onclick: function () { slaOm(r.x, r.x >= i ? 'n' : 'p'); } }, h('span', null, m.id === P.lint ? h('span', { class: 'lintje', role: 'img', 'aria-label': T.lint.inhoud }) : null, m.kop), h('small', null, m.nr));
+          rij.dataset.zoek = ((m.kop || '') + ' ' + (m.tekst || '') + ' ' + (m.plek || '') + ' ' + (y > 1800 ? y : '')).toLowerCase();
+          return [kop, rij];
+        })));
+      return groep;
+    }));
+    var zoek = h('input', { type: 'text', class: 'zoekveld', placeholder: T.inhoud.zoek, 'aria-label': T.inhoud.zoek, oninput: function (e) {
+      var q = e.target.value.trim().toLowerCase(), raak = 0;
+      doos.classList.toggle('zoekt', !!q);
+      Array.prototype.forEach.call(doos.querySelectorAll('.hfdgroep'), function (g) {
+        var n = 0;
+        Array.prototype.forEach.call(g.querySelectorAll('.inhoudregel'), function (r) { var past = !q || r.dataset.zoek.indexOf(q) >= 0; r.style.display = past ? '' : 'none'; if (past) n++; });
+        g.style.display = n ? '' : 'none'; raak += n;
+      });
+      niets.style.display = raak ? 'none' : '';
+    } });
+    return [zoek, niets, doos];
   }
   /* Vragen die iets oproepen: kies er een, en je begint meteen te vertellen */
   function sprongVragen() {
@@ -1293,6 +1342,7 @@
       rij(T.menu.gegevens, '', T.menu.privacy, function () { S.info = 'privacy'; teken(true); }),
       h('span', { class: 'kopje' }, T.menu.demo),
       rij(T.menu.nacht, T.menu.nachtUitleg, T.menu.nachtKeuzes[S.nacht], function () { S.nacht = nachten[(nachten.indexOf(S.nacht) + 1) % 3]; zetTijd(); teken(); }),
+      rij(T.menu.proef, T.menu.proefUitleg, S.proef ? T.menu.proefAan : T.menu.proefUit, function () { S.proef = !S.proef; S.openHfd = ''; teken(); }),
       rij(T.menu.jaar, T.menu.jaarUitleg, T.menu.jaarKeuzes[S.jaar || 'kalender'], function () { S.jaar = jaren[(jaren.indexOf(S.jaar || 'kalender') + 1) % 4]; zetJaargetij(); teken(); }),
       rij(T.menu.diertje, T.menu.diertjeUitleg, T.tuin[S.gast], function () { S.gast = gasten[(gasten.indexOf(S.gast) + 1) % 3]; zetDieren(); teken(); }),
       S.opnieuw ? h('div', { class: 'kaart', style: 'gap:10px' },

@@ -81,6 +81,10 @@ window.TEKST = {
       ] }
     ]
   },
+  proef: {
+    tekst: 'Een voorbeeld-herinnering uit de proefstand, om te zien hoe een vol dagboek eruitziet.',
+    titels: ['Zomer aan zee', 'De eerste schooldag', 'Verhuizen', 'Op de fiets naar oma', 'Kerst thuis', 'Een nieuw baantje', 'De schoolreis', 'Schaatsen op de sloot', 'Het buurtfeest', 'Kamperen in de regen', 'Mijn verjaardag', 'De bruiloft', 'Een dag in de stad', 'De oude auto', 'Appels plukken', 'Het concert', 'Sneeuw in april', 'De lange wandeling', 'Koninginnedag', 'Samen koken']
+  },
   hoofdstuk: { kind: 'Kindertijd', jeugd: 'Jeugd', later: 'Later', jaren: 'De jaren {tien}' },
   lint: { inhoud: 'Hier ligt je leeslint', leg: 'Leg het leeslint hier', hier: 'Het leeslint ligt hier. Tik om het weg te halen.', gelegd: 'Het leeslint ligt hier. Hier gaat je dagboek de volgende keer open.', weg: 'Het leeslint is weggehaald' },
   omslag: { open: 'Dagboek openen', van: 'van {naam}', zonderNaam: 'van mij', tik: 'Tik om te openen', naamVeld: 'Je naam, voor op je dagboek' },
@@ -296,7 +300,7 @@ window.TEKST = {
     water: 'Water geven',
     waterUitleg: 'Met aandacht groeit het',
     waterGegeven: 'Je gaf het water',
-    gegroeid: { sprietje: 'Er komt een spruitje op', bloem: 'Het is gegroeid tot een bloem', boom: 'Het is gegroeid tot een boom' },
+    gegroeid: { sprietje: 'Er komt een spruitje op', bloem: 'Het is gegroeid tot een bloem', struik: 'Het is gegroeid tot een struikje', boom: 'Het is gegroeid tot een boom' },
     loslaten: 'Loslaten als wolk',
     loslatenUitleg: 'Anoniem, en het lost vanzelf op',
     loslatenZeker: 'Weet je het zeker? Als wolk lost het vanzelf op, en daarna is het echt weg. Het plantje verdwijnt uit je tuin.',
@@ -348,6 +352,8 @@ window.TEKST = {
     mensen: 'Mensen',
     tijdlijn: 'Tijdlijn',
     alle: 'Alle herinneringen',
+    zoek: 'Zoek op een woord, naam of jaar',
+    zoekNiets: 'Niets gevonden. Probeer een ander woord.',
     afdrukken: 'Afdrukken of boek maken',
     tijdlijnUitleg: 'Jouw leven, van vroeger naar nu.',
     gedachtenUitleg: 'Je eigen gedachten die je wilde bewaren. Alleen voor jou.',
@@ -405,6 +411,10 @@ window.TEKST = {
     nacht: 'Dag of nacht bekijken',
     nachtUitleg: 'In de app volgt dit de klok',
     nachtKeuzes: { klok: 'Volgt de klok', dag: 'Dag', nacht: 'Nacht' },
+    proef: 'Proefstand: vol dagboek',
+    proefUitleg: 'Honderd voorbeeld-herinneringen, om te testen. Wordt niet bewaard.',
+    proefAan: 'Aan',
+    proefUit: 'Uit',
     jaar: 'Jaargetij bekijken',
     jaarUitleg: 'In de app volgt dit de kalender',
     jaarKeuzes: { kalender: 'Volgt de kalender', zomer: 'Zomer', herfst: 'Herfst', winter: 'Winter' },

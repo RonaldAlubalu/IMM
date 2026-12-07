@@ -365,7 +365,20 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 @keyframes groeiblad{0%{transform:translateY(10px) scale(.4) rotate(-30deg);opacity:0}30%{opacity:.95}100%{transform:translateY(-34px) scale(1) rotate(24deg);opacity:0}}
 .groeiblad{position:absolute;width:18px;pointer-events:none;opacity:0;animation:groeiblad 1.7s ease-out both}
 .inhoudregel .lintje{display:inline-block;width:11px;height:17px;margin-right:9px;vertical-align:-2px;background:var(--warm);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
-#gegraven .plantje.zaad{height:38px;margin:26px 0 8px}
+/* Een vol dagboek: zoekveld en ingeklapte hoofdstukken */
+.inhoud input.zoekveld{height:50px;border:0;border-radius:24px 20px 26px 18px/20px 26px 18px 24px;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 2px rgba(170,204,230,.7);font-size:17px}
+.hfdlijst{display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+.hfdgroep{display:flex;flex-direction:column}
+.hfdknop{min-height:52px;padding:6px 14px;border:0;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;font-family:Lora,Georgia,serif;font-size:19px;font-weight:600;color:var(--lei-donker);border-radius:22px 18px 24px 16px/18px 24px 16px 22px;background:radial-gradient(130% 160% at 20% 10%,rgba(240,228,206,.9),rgba(240,228,206,.4))}
+.hfdknop svg{flex-shrink:0;transform:rotate(90deg);transition:transform .25s ease;opacity:.7}
+.hfdgroep.toe .hfdknop svg{transform:none}
+.hfdgroep .rijen{display:flex;flex-direction:column;padding:2px 6px 6px 10px}
+.hfdgroep.toe .rijen{display:none}
+.zoekt .hfdgroep.toe .rijen{display:flex}
+.zoekt .hfdknop{pointer-events:none;min-height:36px;background:none;padding-left:4px;font-family:Nunito,sans-serif;font-size:14px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--warm)}
+.zoekt .hfdknop svg,.zoekt .jaarkop{display:none}
+.jaarkop{margin-top:8px;font-size:13px;font-weight:700;color:var(--bruin);opacity:.8}
+#gegraven .plantje.zaad{height:44px;margin:22px 0 6px}
 .hoofdstuk small{font-family:Nunito,sans-serif;font-size:16px;font-weight:700;color:var(--bruin);white-space:nowrap}
 .lijn{display:flex;flex-direction:column;border-left:3px solid #D9CDB2;margin-left:10px}
 .lijn button{position:relative;min-height:76px;padding:10px 8px 10px 24px;border:0;background:none;display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:left;color:var(--lei-donker)}
