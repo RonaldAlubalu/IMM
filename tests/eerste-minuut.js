@@ -296,14 +296,19 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: 'Sluiten' }).click();
     // Testversie: een reactie schrijven; er wordt niets vanzelf verstuurd
     await page.getByRole('button', { name: 'Menu en account' }).click();
-    // Profielfoto kiezen bij je account: staat daarna ook op de menuknop, en blijft na herladen
+    // Profiel: eerst "Kies een profielfoto", daarna "Wijzig profiel"; een eigen foto of een plaatje, ook uit de setjes
+    await page.getByRole('button', { name: 'Kies een profielfoto' }).click();
     await page.locator('#gprofiel').setInputFiles(path.join(__dirname, '..', 'assets', 'tuin', 'bloem.png'));
-    await page.locator('.profielrond img').waitFor();
-    ok('profielfoto: bij je account en op de menuknop', await page.locator('#menuknop img.profiel').count() === 1 && await page.getByRole('button', { name: 'Weghalen' }).count() === 1);
-    await foto('9-profielfoto');
+    await page.locator('[data-rol=profiel] .profielrond img').waitFor();
+    ok('profiel: eigen foto, ook op de menuknop', await page.locator('#menuknop img.profiel').count() === 1 && await page.getByRole('button', { name: 'Weghalen' }).count() === 1);
+    ok('profiel: plaatjes uit de tuin en uit de setjes van het winkeltje', await page.locator('[data-rol=profiel] .setkop').count() === 6 && await page.locator('.kiesdier').count() === 38);
+    await foto('9-profiel');
+    await page.getByRole('button', { name: 'lammetje', exact: true }).click();
     await page.getByRole('button', { name: 'uil', exact: true }).click();
-    ok('profielfoto: een diertje kiezen in plaats van een foto', await page.locator('#menuknop img.profiel.diertje').getAttribute('src').then((u) => u.endsWith('uil.png')) && await page.locator('.kiesdier.gekozen').count() === 1);
-    await foto('9-profieldier');
+    ok('profiel: een plaatje in plaats van een foto', await page.locator('#menuknop img.profiel.diertje').getAttribute('src').then((u) => u.endsWith('uil.png')) && await page.locator('.kiesdier.gekozen').count() === 1);
+    await page.locator('[data-rol=profiel]').getByRole('button', { name: 'Sluiten' }).click();
+    ok('profiel: bij je account staat nu alleen "Wijzig profiel"', await page.getByRole('button', { name: 'Wijzig profiel' }).count() === 1 && await page.locator('[data-rol=menu] .kiesdier').count() === 0);
+    await foto('9-profiel-menu');
     await page.getByRole('button', { name: /^Vertel wat je ervan vindt/ }).click();
     await page.getByRole('button', { name: 'Versturen' }).click();
     ok('reactie: leeg versturen kan niet', await page.locator('[data-rol=mening]').count() === 1);

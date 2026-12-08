@@ -480,7 +480,9 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 #menuknop img.profiel{width:42px;height:42px;border-radius:50%;object-fit:cover}
 #menuknop img.profiel.diertje{width:38px;height:38px;border-radius:0;object-fit:contain}
 .profielrond img.diertje{width:78%;height:78%;object-fit:contain}
-.profieldieren{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.kiesdier{min-height:60px;padding:6px;border:0;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center}
+.profieldieren{flex-shrink:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kiesdier{min-height:60px;padding:6px;border:0;border-radius:16px;background:var(--zand);display:flex;align-items:center;justify-content:center}
 .kiesdier img{width:44px;height:44px;object-fit:contain}
 .kiesdier.gekozen{box-shadow:inset 0 0 0 3px var(--lei)}
+.profielknop{background:#fff;border-radius:16px;font-family:Nunito,sans-serif;font-size:16px;font-weight:700;margin-top:4px}
+.vanwie{width:30px;height:30px;margin:-5px 0;padding:3px;box-sizing:border-box;border-radius:50%;background:#fff;object-fit:contain;box-shadow:0 0 0 1.5px rgba(138,123,92,.5)}

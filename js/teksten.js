@@ -415,7 +415,8 @@ window.TEKST = {
     titel: 'Menu',
     account: 'Jouw account',
     accountUitleg: 'Inloggen gaat met je e-mailadres en een code, zonder wachtwoord. Je blijft 30 dagen ingelogd. In deze demo hoeft dat niet.',
-    profielKies: 'Kies een foto', profielAnder: 'Andere foto', profielWeg: 'Weghalen', profielDier: 'Of kies een plaatje uit de tuin',
+    profielKies: 'Kies een profielfoto', profielWijzig: 'Wijzig profiel', profielTitel: 'Je profiel',
+    profielFoto: 'Kies een foto', profielAnder: 'Andere foto', profielWeg: 'Weghalen', profielDier: 'Of kies een plaatje',
     profielUitleg: 'Je profielfoto zie alleen jij, en de mensen met wie je zelf iets deelt.',
     geboortejaar: 'Geboortejaar',
     geboortejaarUitleg: 'Zo weet het dagboek waar een herinnering op je levenslijn hoort.',
@@ -565,7 +566,7 @@ window.VOORBEELD = {
   ],
   momenten: [
     { id: 'e1', leeftijd: '2 of 3 jaar', plek: 'Moezeldreef, Utrecht', titel: 'Mijn allereerste herinnering', tekst: 'Ik keek uit het raam van het appartement in Utrecht en zag beneden voor het eerst een fanfare over straat lopen.' },
-    { id: 'e4', datum: '1989-08-05', etiket: 'Zomer 1989 · gedeeld door Anna', inkomend: 'Anna', titel: 'De tent in de regen', tekst: 'We zetten met zijn allen de tent op in de stromende regen. Papa bleef maar zeggen dat het zo droog werd.' },
+    { id: 'e4', datum: '1989-08-05', etiket: 'Zomer 1989 · gedeeld door Anna', inkomend: 'Anna', profiel: 'vlinder', titel: 'De tent in de regen', tekst: 'We zetten met zijn allen de tent op in de stromende regen. Papa bleef maar zeggen dat het zo droog werd.' },
     { id: 'e2', datum: '1997-01-04', toen: true, slot: true, titel: 'De Elfstedentocht', tekst: 'Met het hele gezin onder een deken voor de televisie, vanaf vijf uur in de ochtend.', wie: ['p1'] },
     { id: 'e3', datum: '2010-07-11', toen: true, titel: 'De WK-finale tegen Spanje', tekst: '', steun: 'Nederland tegen Spanje in Johannesburg: 0–1, na verlenging. Heel Nederland kleurde die dag oranje.' }
   ],
