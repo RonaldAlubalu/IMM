@@ -62,7 +62,7 @@
 
   /* ---------- Wat bewaard blijft (in de browser) ---------- */
   var SLEUTEL = 'imm-demo-1';
-  var P = { daden: [], stijl: { lijst: 'wit', letter: 'rond', papier: 'creme', omslag: 'rood', randje: 'uit' }, stickers: {}, naam: '', lint: '', munten: 12, welkom: true, groot: false, geluid: false, links: false, openOp: 'lucht', geboorte: '', profiel: '', momenten: [], wijzig: {}, weg: {}, laatstWeg: '', begraven: {}, planten: [], plantWeg: {}, gedachten: null, mensen: null, wolken: [], dag: '', volg: 1, pin: '1234', delen: {}, inkomend: { staat: 'vraag', mijn: '' }, versie: 2 };
+  var P = { daden: [], stijl: { lijst: 'wit', letter: 'rond', papier: 'creme', omslag: 'rood', randje: 'uit' }, stickers: {}, naam: '', lint: '', munten: 12, welkom: true, groot: false, geluid: false, links: false, openOp: 'lucht', geboorte: '', profiel: '', wind: 'wereld', wolkVan: 'land', momenten: [], wijzig: {}, weg: {}, laatstWeg: '', begraven: {}, planten: [], plantWeg: {}, gedachten: null, mensen: null, wolken: [], dag: '', volg: 1, pin: '1234', delen: {}, inkomend: { staat: 'vraag', mijn: '' }, versie: 2 };
   try { var oud = JSON.parse(localStorage.getItem(SLEUTEL) || '{}'); for (var k in oud) P[k] = oud[k]; } catch (e) {}
   if (!P.gedachten) P.gedachten = V.gedachten.slice();
   if (!P.mensen) P.mensen = V.mensen.slice();
@@ -250,7 +250,8 @@
     if (P.wolken.length) bezet.push([56, 350, 290, 190]);
     var plekken = [[150, 78], [4, 222], [286, 318], [8, 96], [282, 204], [6, 330], [270, 420], [10, 440], [150, 250], [286, 470], [140, 400], [20, 500]];
     var raakt = function (x, y, br, ho) { return bezet.reduce(function (som, r) { var ox = Math.min(x + br + 14, r[0] + r[2]) - Math.max(x, r[0]), oy = Math.min(y + ho, r[1] + r[3]) - Math.max(y, r[1]); return som + (ox > 0 && oy > 0 ? ox * oy : 0); }, 0); };
-    [[150, 78, 88, 1, 34], [4, 222, 108, -1, 46], [286, 318, 96, 1, 40]].forEach(function (p, i) {
+    // Waar de wind vandaan komt: uit eigen land geen wolkjes van ver weg, uit Europa minder dan uit de hele wereld
+    [[150, 78, 88, 1, 34], [4, 222, 108, -1, 46], [286, 318, 96, 1, 40]].slice(0, P.wind === 'land' ? 0 : P.wind === 'europa' ? 2 : 3).forEach(function (p, i) {
       var hoog = Math.max(48, Math.round(p[2] * VORM[V.ver[d][i][0]][1])), beste = null;
       plekken.forEach(function (q) { var x = Math.min(q[0], 386 - p[2]), r = raakt(x, q[1], p[2], hoog); if (!beste || r < beste[2]) beste = [x, q[1], r]; });
       p[0] = beste[0]; p[1] = beste[1]; bezet.push([p[0], p[1], p[2] + 14, hoog]);
@@ -1171,6 +1172,7 @@
     var tegel = function (naam, beeld, actie) { return h('button', { class: 'tegelknop', onclick: actie }, h('img', { src: A + beeld + '.png', alt: '' }), h('span', null, naam)); };
     return h('div', { class: 'laag blad sprong inhoud', 'data-rol': 'inhoud', style: 'gap:10px' },
       kop(T.dagboek.inhoud, T.vast.terug, function () { S.sprong = ''; teken(); }),
+      (P.naam || P.profiel) && h('div', { class: 'vanwierij' }, h('span', { class: 'profielrond klein', 'aria-hidden': 'true' }, profielBeeld(22)), h('span', null, P.naam ? vul(T.dagboek.dagboekVan, { naam: P.naam }) : T.dagboek.dagboekVanMij)),
       h('div', { class: 'tegels' },
         tegel(T.inhoud.herinneringen, 'tuin/dagboek-open', function () { S.sprong = ''; teken(); }),
         tegel(T.inhoud.gedachten, 'wolken/wolk1', function () { S.sprong = 'gedachten'; teken(true); }),
@@ -1478,6 +1480,8 @@
       rij(T.menu.groot, '', P.groot ? T.vast.aan : T.vast.uit, function () { P.groot = !P.groot; bewaar(); teken(); }),
       rij(T.menu.geluid, T.menu.geluidUitleg, P.geluid ? T.vast.aan : T.vast.uit, function () { P.geluid = !P.geluid; if (P.geluid) P.geluid = G.aan(); else G.uit(); bewaar(); teken(); }),
       rij(T.menu.knopje, '', P.links ? T.menu.links : T.menu.rechts, function () { P.links = !P.links; bewaar(); teken(); }),
+      rij(T.menu.wind, T.menu.windUitleg, T.menu.windKeuzes[P.wind || 'wereld'], function () { var k = ['land', 'europa', 'wereld']; P.wind = k[(k.indexOf(P.wind || 'wereld') + 1) % 3]; bewaar(); bouwDek(false); teken(); }),
+      rij(T.menu.wolkVan, P.wolkVan === 'niet' ? T.menu.wolkVanNietUitleg : T.menu.wolkVanUitleg, T.menu.wolkVanKeuzes[P.wolkVan || 'land'], function () { P.wolkVan = P.wolkVan === 'niet' ? 'land' : 'niet'; bewaar(); teken(); }),
       rij(T.menu.openOp, '', P.openOp === 'tuin' ? T.vast.tuin : T.vast.lucht, function () { P.openOp = P.openOp === 'tuin' ? 'lucht' : 'tuin'; bewaar(); teken(); }),
       h('span', { class: 'kopje' }, T.menu.over),
       rij(T.menu.hulp, '', T.menu.hulplijnen, function () { S.info = 'hulp'; teken(true); }),
@@ -1629,7 +1633,7 @@
   }
   /* Profiel wijzigen: een eigen foto, of een plaatje uit de tuin of uit een setje van het winkeltje */
   function laagProfiel(vers) {
-    var dicht = function () { S.profielOpen = false; zetMenuknop(); teken(); };
+    var dicht = function () { S.profielOpen = false; S.profielSet = ''; zetMenuknop(); teken(); };
     return h('div', { class: 'laag blad' + (vers ? ' nieuw' : ''), 'data-rol': 'profiel', style: 'gap:10px', role: 'dialog', 'aria-modal': 'true' },
       kop(T.menu.profielTitel, T.vast.sluiten, dicht),
       h('div', { class: 'profielrij' },
@@ -1645,6 +1649,8 @@
       h('span', { class: 'klein' }, T.menu.geboortejaarUitleg),
       h('span', { class: 'kopje', style: 'margin-top:8px' }, T.menu.profielDier),
       STICKERSETS.map(function (set) {
+        var open = set[0] === 'basis' || set[0] === S.profielSet || P.profiel === 'sticker:' + set[1].filter(function (k) { return P.profiel === 'sticker:' + k; })[0];
+        if (!open) return h('button', { class: 'hfdknop setknop', 'aria-expanded': 'false', onclick: function () { G.fx('tik'); S.profielSet = set[0]; teken(); } }, h('span', null, T.winkel.setNaam[set[0]]), ic('rechts', 20, 2.2));
         return [h('span', { class: 'setkop' }, T.winkel.setNaam[set[0]], h('small', null, set[0] === 'basis' ? T.winkel.gratis : T.winkel.extra)),
           h('div', { class: 'profieldieren' }, (set[0] === 'basis' ? PROFIELDIER : set[1]).map(function (k) {
             var aan = P.profiel === 'sticker:' + k;

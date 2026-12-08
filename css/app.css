@@ -489,3 +489,5 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 .profielwie{display:flex;flex-direction:column;min-width:0;flex:1 1 90px}
 .profielwie b{font-size:18px;font-weight:700;overflow:hidden;text-overflow:ellipsis}
 .profielwie small{font-size:15px;font-weight:600;opacity:.8}
+.vanwierij{display:flex;align-items:center;gap:10px;flex-shrink:0;font-family:Lora,Georgia,serif;font-size:20px;font-weight:600;color:var(--lei-donker)}
+.profielrond.klein{width:44px;height:44px}

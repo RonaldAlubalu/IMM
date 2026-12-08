@@ -301,7 +301,8 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.locator('#gprofiel').setInputFiles(path.join(__dirname, '..', 'assets', 'tuin', 'bloem.png'));
     await page.locator('[data-rol=profiel] .profielrond img').waitFor();
     ok('profiel: eigen foto, ook op de menuknop', await page.locator('#menuknop img.profiel').count() === 1 && await page.getByRole('button', { name: 'Weghalen' }).count() === 1);
-    ok('profiel: plaatjes uit de tuin en uit de setjes van het winkeltje', await page.locator('[data-rol=profiel] .setkop').count() === 6 && await page.locator('.kiesdier').count() === 38);
+    ok('profiel: plaatjes uit de tuin open, de setjes van het winkeltje ingeklapt', await page.locator('.kiesdier').count() === 8 && await page.locator('[data-rol=profiel] .setknop').count() === 5);
+    await page.locator('[data-rol=profiel]').getByRole('button', { name: 'Lente' }).click();
     await foto('9-profiel');
     await page.getByRole('button', { name: 'lammetje', exact: true }).click();
     await page.getByRole('button', { name: 'uil', exact: true }).click();
@@ -310,6 +311,17 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.locator('[data-rol=profiel]').getByRole('button', { name: 'Sluiten' }).click();
     ok('profiel: bij je account staan je plaatje, je naam en "Wijzig profiel"', await page.getByRole('button', { name: 'Wijzig profiel' }).count() === 1 && await page.locator('[data-rol=menu] .kiesdier, [data-rol=menu] #gnaam').count() === 0 && (await page.locator('.profielwie').innerText()).includes('Ronald'));
     await foto('9-profiel-menu');
+    // De wind: van wie je wolkjes ziet, en of je eigen land meetelt (nooit een plaats)
+    await page.getByRole('button', { name: /^Waar de wind vandaan komt/ }).click();
+    ok('wind: uit eigen land geen wolkjes van ver weg', await page.locator('.wolk.ver').count() === 0 && (await page.getByRole('button', { name: /^Waar de wind vandaan komt/ }).innerText()).includes('Mijn land'));
+    await page.getByRole('button', { name: /^Waar de wind vandaan komt/ }).click();
+    await page.getByRole('button', { name: /^Waar de wind vandaan komt/ }).click();
+    ok('wind: uit de hele wereld weer wolkjes van ver weg', await page.locator('.wolk.ver').count() === 3);
+    await page.getByRole('button', { name: /^Waar mijn wolkjes vandaan komen/ }).click();
+    ok('wind: je land niet delen kan', (await page.getByRole('button', { name: /^Waar mijn wolkjes vandaan komen/ }).innerText()).includes('Niet delen'));
+    await page.locator('[data-rol=menu]').getByRole('button', { name: /^Waar mijn wolkjes vandaan komen/ }).scrollIntoViewIfNeeded();
+    await foto('9-wind');
+    await page.getByRole('button', { name: /^Waar mijn wolkjes vandaan komen/ }).click();
     await page.getByRole('button', { name: /^Vertel wat je ervan vindt/ }).click();
     await page.getByRole('button', { name: 'Versturen' }).click();
     ok('reactie: leeg versturen kan niet', await page.locator('[data-rol=mening]').count() === 1);
