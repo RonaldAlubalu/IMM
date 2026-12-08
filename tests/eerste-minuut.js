@@ -303,6 +303,10 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     ok('winkeltje: het dagboek op het bankje krijgt de gekozen omslag', (await page.locator('#boek img').getAttribute('src')).endsWith('dagboek-groen.png'));
     // Een ander landschap: lucht en tuin wisselen, ook 's nachts
     await page.getByRole('button', { name: /^Polder/ }).click();
+    ok('winkeltje: landschap eerst bekijken, nog niet gekozen', await page.locator('[data-rol=landproef] .landproef img').count() === 2 && await page.locator('#wereld').evaluate((w) => ![...w.querySelectorAll('img.tegel')].some((i) => (i.getAttribute('src') || '').includes('polder'))));
+    await foto('9-landschap-voorbeeld');
+    await page.getByRole('button', { name: 'Dit landschap kiezen' }).click();
+    ok('winkeltje: landschapknoppen even groot', await page.locator('.keuze.land').evaluateAll((l) => l.length === 5 && l.every((b) => Math.abs(b.offsetWidth - l[0].offsetWidth) < 2 && Math.abs(b.offsetHeight - l[0].offsetHeight) < 2)));
     ok('winkeltje: polder als landschap', await page.locator('#wereld').evaluate((w) => { const u = [...w.querySelectorAll('img.tegel')].map((i) => i.getAttribute('src')).join(' '); return ['lucht-polder.jpg', 'lucht-polder-nacht.jpg', 'tuin-polder.jpg', 'tuin-polder-nacht.jpg'].every((n) => u.includes(n)); }));
     ok('winkeltje: stickersetjes per jaargetij', await page.locator('[data-rol=winkel] .setkop').count() === 6 && await page.locator('[data-rol=winkel] .stickervel img').count() === 42);
     await page.locator('[data-rol=winkel]').evaluate((e) => { e.scrollTop = 0; });
@@ -316,6 +320,7 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: 'Menu en account' }).click();
     await page.getByRole('button', { name: /^Winkeltje/ }).click();
     await page.getByRole('button', { name: /^Tuin/ }).click();
+    await page.getByRole('button', { name: 'Dit landschap kiezen' }).click();
     ok('winkeltje: terug naar de eigen tuin', await page.locator('#wereld').evaluate((w) => [...w.querySelectorAll('img.tegel')].some((i) => i.getAttribute('src').endsWith('tuin-dag.jpg'))));
     await page.getByRole('button', { name: 'Sluiten' }).click();
     await page.getByRole('button', { name: 'Lucht', exact: true }).click();

@@ -723,7 +723,7 @@
     tekenVast();
     zet(el.onder, [S.open && laagWolk(vers), S.opgegraven && laagOpgegraven(vers)], vers);
     tekenDagboek(vers);
-    zet(el.boven, [S.stap === 'kies' && laagKies(vers), S.stap === 'bewaar' && laagBewaar(vers), S.stap === 'bordje' && laagBordje(vers), S.bewerk && laagBewerk(vers), S.menu && laagMenu(vers), S.winkel && laagWinkel(vers), S.sticker && laagSticker(vers), S.adem && laagAdem(vers), S.pad && laagPad(vers), S.info === 'hulp' && laagHulp(vers), S.info === 'privacy' && laagPrivacy(vers), P.welkom && !S.info && laagWelkom()], vers);
+    zet(el.boven, [S.stap === 'kies' && laagKies(vers), S.stap === 'bewaar' && laagBewaar(vers), S.stap === 'bordje' && laagBordje(vers), S.bewerk && laagBewerk(vers), S.menu && laagMenu(vers), S.winkel && laagWinkel(vers), S.sticker && laagSticker(vers), S.landProef && laagLandProef(vers), S.adem && laagAdem(vers), S.pad && laagPad(vers), S.info === 'hulp' && laagHulp(vers), S.info === 'privacy' && laagPrivacy(vers), P.welkom && !S.info && laagWelkom()], vers);
   }
   function tekenVast() {
     el.muntTal.textContent = P.munten;
@@ -1500,14 +1500,30 @@
     for (k in extra || {}) a[k] = extra[k];
     return a;
   }
+  function landTegel(soort, k) { return A + 'achtergronden/' + soort + '-' + (k === 'eigen' ? 'dag' : k) + '.jpg'; }
+  /* Eerst kijken, dan kiezen: een voorbeeld van de lucht en de tuin van een landschap */
+  function laagLandProef(vers) {
+    var k = S.landProef, naam = T.winkel.achtergrond.keuzes.filter(function (x) { return x[0] === k; })[0][1], dicht = function () { S.landProef = ''; teken(); };
+    return h('div', { class: 'laag schuif' + (vers ? ' nieuw' : ''), role: 'dialog', 'aria-modal': 'true' },
+      h('div', { class: 'vel', 'data-rol': 'landproef' },
+        h('span', { class: 'titel', style: 'font-size:24px' }, naam),
+        h('span', { class: 'uitleg' }, T.winkel.proefLand),
+        h('div', { class: 'landproef' },
+          h('figure', null, h('img', { src: landTegel('lucht', k), alt: '' }), h('figcaption', null, T.winkel.proefLucht)),
+          h('figure', null, h('img', { src: landTegel('tuin', k), alt: '' }), h('figcaption', null, T.winkel.proefTuin))),
+        h('button', { class: 'groteknop groen', style: 'min-height:52px;font-size:17px', onclick: function () { G.fx('tik'); P.stijl.achtergrond = k; bewaar(); zetJaargetij(); dicht(); } }, T.winkel.kiesLand),
+        h('button', { class: 'tekstknop', onclick: dicht }, T.vast.terug)));
+  }
   function laagWinkel(vers) {
     var groep = function (sleutel) {
       var g = T.winkel[sleutel];
       return [h('span', { class: 'kopje', style: 'margin-top:8px' }, g.naam),
-        h('div', { class: 'wrap' }, g.keuzes.map(function (k) {
+        h('div', { class: sleutel === 'achtergrond' ? 'landen' : 'wrap' }, g.keuzes.map(function (k) {
           var aan = (P.stijl[sleutel] || g.keuzes[0][0]) === k[0];
-          return h('button', { class: 'keuze staal' + (aan ? ' gekozen' : ''), 'aria-pressed': aan ? 'true' : 'false', onclick: function () { G.fx('tik'); P.stijl[sleutel] = k[0]; bewaar(); if (sleutel === 'achtergrond') zetJaargetij(); if (sleutel === 'omslag') bouwTuin(); teken(); } },
-            sleutel === 'achtergrond' ? h('i', { class: 'plaatje', style: 'background-image:url(' + A + 'achtergronden/lucht-' + (k[0] === 'eigen' ? 'dag' : k[0]) + '.jpg)' }) : sleutel === 'omslag' ? h('img', { class: 'boekje', src: boekPlaatje(k[0]), alt: '' }) : k[2] && h('i', { style: 'background:' + k[2] }), k[1], h('small', null, k[3] ? T.winkel.gratis : T.winkel.extra));
+          if (sleutel === 'achtergrond') return h('button', { class: 'keuze land' + (aan ? ' gekozen' : ''), 'aria-pressed': aan ? 'true' : 'false', onclick: function () { G.fx('tik'); S.landProef = k[0]; teken(true); } },
+            h('i', { class: 'plaatje', style: 'background-image:url(' + landTegel('lucht', k[0]) + ')' }), h('b', null, k[1]), h('small', null, k[3] ? T.winkel.gratis : T.winkel.extra));
+          return h('button', { class: 'keuze staal' + (aan ? ' gekozen' : ''), 'aria-pressed': aan ? 'true' : 'false', onclick: function () { G.fx('tik'); P.stijl[sleutel] = k[0]; bewaar(); if (sleutel === 'omslag') bouwTuin(); teken(); } },
+            sleutel === 'omslag' ? h('img', { class: 'boekje', src: boekPlaatje(k[0]), alt: '' }) : k[2] && h('i', { style: 'background:' + k[2] }), k[1], h('small', null, k[3] ? T.winkel.gratis : T.winkel.extra));
         }))];
     };
     return h('div', { class: 'laag blad' + (vers ? ' nieuw' : ''), 'data-rol': 'winkel', style: 'gap:10px', role: 'dialog', 'aria-modal': 'true' },

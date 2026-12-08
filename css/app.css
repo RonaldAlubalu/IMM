@@ -300,7 +300,16 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 .stickervel>*{aspect-ratio:1;min-width:0}
 [data-rol=sticker] .stickervel{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .keuze.staal img.boekje{width:52px;height:50px;object-fit:contain;flex-shrink:0}
-.keuze.staal i.plaatje{width:48px;height:48px;border-radius:12px;background-size:210%;background-position:28% 72%}
+.landen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.keuze.land{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px 10px;min-height:0}
+.keuze.land i.plaatje{display:block;width:100%;aspect-ratio:4/3;border-radius:10px;background-size:210%;background-position:28% 72%}
+.keuze.land b{font-weight:700;font-size:16px}
+.keuze.land small{font-size:13px;font-weight:700;opacity:.75}
+.landproef{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.landproef figure{margin:0;display:flex;flex-direction:column;gap:4px;align-items:center}
+.landproef img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 75%;border-radius:14px}
+.landproef figure+figure img{object-position:50% 12%}
+.landproef figcaption{font-size:14px;font-weight:700;color:#4A5565}
 .setknop{margin-top:4px}
 .setkop{display:flex;align-items:baseline;gap:10px;margin-top:6px;font-size:15px;font-weight:700;color:var(--bruin)}
 .setkop small{font-size:13px;font-weight:700;opacity:.75}

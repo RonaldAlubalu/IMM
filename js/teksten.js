@@ -30,6 +30,7 @@ window.TEKST = {
     kort: 'Landschap, papier, omslag en stickers',
     uitleg: 'Hier kies je hoe je dagboek eruitziet. Het verandert niets aan wat de app kan. In deze demo kun je alles gratis proberen.',
     gratis: 'gratis', extra: 'extra',
+    proefLand: 'Zo zien je lucht en je tuin eruit met dit landschap. Kijk rustig; je kiest pas als je wilt.', proefLucht: 'De lucht', proefTuin: 'De tuin', kiesLand: 'Dit landschap kiezen',
     proefDatum: 'Zomer 1974', proefTitel: 'Een voorbeeld', proefTekst: 'Zo ziet een bladzijde in je dagboek eruit.',
     // [sleutel, naam, kleur van het staaltje, gratis?]
     papier: { naam: 'Kleur van het papier', keuzes: [['creme', 'Crème', '#FFFCF3', true], ['roze', 'Roze', '#FBE9E6'], ['blauw', 'Blauw', '#E6EEF8'], ['groen', 'Groen', '#E8F1E2']] },
