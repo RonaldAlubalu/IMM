@@ -312,10 +312,10 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     ok('profiel: bij je account staan je plaatje, je naam en "Wijzig profiel"', await page.getByRole('button', { name: 'Wijzig profiel' }).count() === 1 && await page.locator('[data-rol=menu] .kiesdier, [data-rol=menu] #gnaam').count() === 0 && (await page.locator('.profielwie').innerText()).includes('Ronald'));
     await foto('9-profiel-menu');
     // De wind: van wie je wolkjes ziet, en of je eigen land meetelt (nooit een plaats)
-    await page.getByRole('button', { name: /^Wind uit/ }).click();
-    ok('wind: uit eigen land geen wolkjes van ver weg', await page.locator('.wolk.ver').count() === 0 && (await page.getByRole('button', { name: /^Wind uit/ }).innerText()).includes('Mijn land'));
-    await page.getByRole('button', { name: /^Wind uit/ }).click();
-    await page.getByRole('button', { name: /^Wind uit/ }).click();
+    await page.getByRole('button', { name: /^De wind komt uit/ }).click();
+    ok('wind: uit eigen land geen wolkjes van ver weg', await page.locator('.wolk.ver').count() === 0 && (await page.getByRole('button', { name: /^De wind komt uit/ }).innerText()).includes('Mijn land'));
+    await page.getByRole('button', { name: /^De wind komt uit/ }).click();
+    await page.getByRole('button', { name: /^De wind komt uit/ }).click();
     ok('wind: uit de hele wereld weer wolkjes van ver weg', await page.locator('.wolk.ver').count() === 3);
     await page.getByRole('button', { name: /^Mijn wolkjes komen uit/ }).click();
     ok('wind: je land niet delen kan', (await page.getByRole('button', { name: /^Mijn wolkjes komen uit/ }).innerText()).includes('Niet delen'));
