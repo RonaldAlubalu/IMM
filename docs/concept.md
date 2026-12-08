@@ -532,7 +532,7 @@ Besluit eigenaar, 8 december 2026: foto's hoeven niet op volledig formaat. Verkl
 
 ### Nog te beslissen
 
-- Welke aanbieder in de EU voor servers, database en bestandsopslag.
+- Aanbieder: de eigenaar heeft al een VPS bij TransIP (Nederland), genoemd op 8 december 2026. Voorstel: daar klein beginnen, of op een tweede VPS bij TransIP alleen voor deze app. Nog te beslissen: dezelfde server als andere projecten of een eigen server, en waar foto's en stemopnames komen te staan als de schijf van de VPS te klein wordt.
 - Echte app voor de telefoon, of eerst een web-app die je op je beginscherm zet.
 - Of er een grotere fotoversie voor het boek bewaard wordt, en voor wie.
 - Hoe lang een stemopname maximaal mag duren.
