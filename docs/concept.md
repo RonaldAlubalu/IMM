@@ -190,6 +190,22 @@ Afdrukken via een drukker met een koppeling, zonder afspraken met een winkelkete
 - HEMA en Kruidvat zijn consumentenwinkels; bij Kruidvat komen de boeken van CEWE. Afhalen in de winkel zou een aparte samenwerking vragen.
 - Nog te doen: een proefboek bestellen, een verwerkersovereenkomst sluiten, en laten nakijken hoe digitale aankopen in de app-winkels afgerekend moeten worden.
 
+Prijs van het luxe boek en korting voor abonnees (opgezocht op 8 december 2026; richtprijzen, de bronnen spreken elkaar deels tegen):
+
+| Wat | Gevonden |
+| --- | --- |
+| Winkelprijs fotoboek 21 × 21 cm, harde kaft, 24 tot 26 bladzijden | CEWE vanaf € 18,95 tot € 34,95; Albelli vanaf € 31,99 tot € 41,99 (plus € 4,99 verzending); Cheerz vanaf £ 27,90 |
+| Winkelprijs bij 100 bladzijden | ongeveer € 96 (CEWE) tot € 101 (Albelli) |
+| Drukprijs via een koppeling | Peecho: harde kaft "vanaf € 5,20", platliggend vanaf € 12,95; Lulu: ongeveer $ 32,50 voor 100 bladzijden kleur op premium papier met harde kaft |
+
+- Een exacte drukprijs voor ons formaat (21 × 21 cm, harde kaft, mooi papier, 40 tot 60 bladzijden) is niet gevonden; die staat alleen in de rekenhulp van de drukker. Inschatting, niet bevestigd: € 15 tot € 25 drukken plus ongeveer € 5 verzenden.
+- Voorstel voor de verkoopprijs: ongeveer € 39 tot € 45 voor een boek tot 40 bladzijden, daarboven een bedrag per extra bladzijde. Dat ligt in lijn met de fotoboekwinkels.
+- Voorstel voor de korting: 15% voor abonnees (ongeveer € 6 op een boek van € 40), of gratis verzending. Bij een jaarabonnement van ongeveer € 12 verdient een abonnee daarmee al de helft van het abonnement terug op één boek. 20% of meer kan, maar dan blijft er bij een duur drukexemplaar weinig marge over.
+- Eerst doen: bij Peecho en Lulu de echte prijs voor ons formaat opvragen en een proefboek bestellen. Pas daarna prijs en korting vastleggen. Ook de btw op het boek laten nakijken.
+
+Bronnen: [CEWE](https://www.cewe.nl/cewe-fotoboeken/medium.html), [Albelli](https://www.albelli.nl/fotoboek-maken/square-l-hardcover), [vergelijking fotoboeken](https://fotofoto.app/en/compare), [Cheerz](https://www.cheerz.com/en/products/photo-album-hardcover), [Peecho, producten](https://www.peecho.com/products), [Peecho, harde kaft](https://www.peecho.com/products/books/hardcover), [drukkosten 2026](https://printmybooknow.com/blogs/rexpress-blog/how-much-does-it-cost-to-print-a-book)
+
+
 * Herinneringen inspreken of typen op het moment dat ze spontaan opkomen: in de auto, onder de douche.
 * Koppelen aan een foto of een ander moment.
 * Geordend als levenslijn: op wanneer het gebeurde, niet op wanneer het is opgenomen.
@@ -748,7 +764,7 @@ Wolkjes worden automatisch vertaald naar de taal van de lezer, zodat gedachten u
   - De standaardversie zonder opmaak: gratis te downloaden en zelf te printen. Netjes, maar zonder kleuren en eigen opmaak.
   - Het luxe gedrukte boek, met alle opmaak die in de digitale versie is gemaakt (stickers, bijzondere bladzijden, kleuren, lijstjes): iedereen kan het bestellen. Zonder abonnement tegen de gewone prijs, met abonnement met korting.
   - Zelf afdrukken in de eigen opmaak (als pdf) hoort bij het jaarabonnement, net als de grote foto's.
-  - Nog te beslissen: hoe hoog de korting is.
+  - Nog te beslissen: hoe hoog de korting is. Voorstel: 15% of gratis verzending; zie de richtprijzen bij de drukkers.
 - Idee van de eigenaar (8 december 2026, nog te bevestigen): afgeschermde herinneringen mee kunnen printen als optie bij het abonnement. Aandachtspunt: nu staat er dat een afgeschermd moment in een afdruk kan als je het eerst zelf opent en aanvinkt, voor iedereen, en de demo heeft daarvoor het vinkje "Ook wat een slotje heeft". Wordt dit alleen voor abonnees, dan kan iemand zonder abonnement een deel van de eigen herinneringen niet op papier krijgen. Het volledige dagboek blijft wel altijd gratis te exporteren als versleuteld bestand.
 - Eerst zien, dan kiezen (8 december 2026, besluit eigenaar): op het moment dat iemand kiest hoe er afgedrukt wordt, laat de app beide versies naast elkaar zien: de sobere gratis afdruk en de afdruk in eigen opmaak (bij het abonnement). Zo gebouwd in de demo, in het scherm Afdrukken. De voorbeelden staan ook als pdf in `docs/voorbeeld-boek/` (`voorbeeld-gratis-afdruk.pdf` en `voorbeeld-boek.pdf`).
 - Besloten op 4 december 2026: bijzondere dagen herhalen standaard niet; 30 dagen om een verwijderd moment terug te halen is akkoord.
