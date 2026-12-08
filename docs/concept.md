@@ -212,6 +212,12 @@ Omvang van het boek: hoeveel bladzijden, meerkosten en delen (voorstel van 8 dec
 - De prijs is nooit een verrassing: vóór het bestellen toont de app het aantal bladzijden en de prijs, en die tellen mee terwijl je onderdelen aan- of uitvinkt.
 - Zuinig met bladzijden, zonder dat het rommelig wordt: twee korte herinneringen samen op één bladzijde, en een keuze tussen "ruim" (elke herinnering een eigen bladzijde) en "compact".
 - De gratis standaardversie om zelf te printen heeft geen grens.
+- Eis van de eigenaar (8 december 2026): het boek moet door de brievenbus passen, want dat is goedkoper verzenden. Een brievenbuspakje van PostNL mag hooguit 38 × 26,5 × 3,2 cm en 2 kg zijn; zakelijk kost dat binnen Nederland ongeveer € 3,74 tot € 4,55 per stuk bij kleine aantallen.
+  - Een boek van 21 × 21 cm past ruim in lengte en breedte. De dikte bepaalt het: met verpakking blijft er ongeveer 2,5 cm over voor het boek.
+  - Inschatting, niet gemeten: een harde kaft is samen ongeveer 0,5 cm, en stevig fotopapier ongeveer 1 cm per 100 bladzijden. Een boek van 160 bladzijden is dan ongeveer 2,1 cm dik en weegt minder dan 1 kg: dat past. Boven ongeveer 180 bladzijden wordt het krap.
+  - Dit is dus de eigenlijke reden voor het maximum van ongeveer 160 bladzijden per boek. Meer dan dat wordt een tweede deel, dat ook door de brievenbus past.
+  - Na te vragen bij de drukker: de echte dikte per papiersoort, hoe zij verpakken, en of zij als brievenbuspakje versturen. Een drukker in het buitenland verstuurt mogelijk anders.
+  - Bron: [PostNL, brievenbuspakje](https://www.postnl.nl/zakelijk/post-versturen/verzendopties/brievenbuspakje/?pst=ql-z-bbpakje), [PostNL, tarieven](https://www.postnl.nl/zakelijk/tarieven/).
 
 - Eerst doen: bij Peecho en Lulu de echte prijs voor ons formaat opvragen en een proefboek bestellen. Pas daarna prijs en korting vastleggen. Ook de btw op het boek laten nakijken.
 
