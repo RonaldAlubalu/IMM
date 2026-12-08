@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><title>In My Memory – voorbeeld van het gedrukte boek</title>
+<style>
+@font-face{font-family:Nunito;src:url(../../assets/lettertypes/nunito-latin-wght-normal.woff2) format('woff2');font-weight:200 1000}
+@font-face{font-family:Lora;src:url(../../assets/lettertypes/lora-latin-wght-normal.woff2) format('woff2');font-weight:400 700}
+@page{size:210mm 210mm;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#8a8a8a;font-family:Nunito,sans-serif;color:#3D4B5C;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p{position:relative;width:210mm;height:210mm;overflow:hidden;background:#FBF6EA;page-break-after:always;break-after:page;padding:20mm 20mm 18mm}
+.p:last-child{page-break-after:auto}
+@media screen{.p{margin:8mm auto;box-shadow:0 2mm 8mm rgba(0,0,0,.35)}}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;color:#33414F;margin:0}
+.etiket{font-size:10.5pt;font-weight:700;letter-spacing:.6pt;text-transform:uppercase;color:#7A4A3E}
+h2{font-size:22pt;line-height:1.15;margin:2mm 0 6mm}
+.tekst{font-family:Lora,Georgia,serif;font-size:14pt;line-height:1.6;color:#33414F}
+.tekst p{margin:0 0 4mm}
+.nr{position:absolute;bottom:9mm;left:0;right:0;text-align:center;font-size:9pt;font-weight:600;color:#8A7B5C}
+.foto{display:block;width:100%;object-fit:cover;border:2.2mm solid #fff;box-shadow:0 .6mm 2.4mm rgba(60,50,30,.28)}
+.onder{font-size:11pt;font-weight:600;color:#6B6252;margin-top:2.5mm}
+.plak{position:absolute}
+/* omslag */
+.omslag{background:#3F6B4F;padding:0;display:flex;align-items:center;justify-content:center}
+.omslag .rand{position:absolute;inset:10mm;border:.7mm solid rgba(232,205,138,.85);border-radius:3mm}
+.omslag .rand:after{content:'';position:absolute;inset:2.2mm;border:.25mm solid rgba(232,205,138,.6);border-radius:2mm}
+.omslag .midden{text-align:center;color:#F4E6C2}
+.omslag h1{color:#F4E6C2;font-size:40pt;line-height:1.1}
+.omslag .van{font-family:Lora,Georgia,serif;font-size:17pt;font-weight:500;margin-top:5mm}
+.omslag img{width:46mm;margin-bottom:7mm}
+.omslag .jaar{font-size:10.5pt;font-weight:700;letter-spacing:1.4pt;margin-top:16mm;opacity:.9}
+.achter{background:#3F6B4F;display:flex;align-items:flex-end;justify-content:center;color:#F4E6C2;text-align:center;font-size:9.5pt;font-weight:600}
+/* titelblad, hoofdstuk */
+.midden{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.titelblad h1{font-size:34pt}
+.titelblad .sub{font-family:Lora,Georgia,serif;font-size:14pt;margin-top:5mm}
+.hoofdstuk{background:#EEF3EA}
+.hoofdstuk h1{font-size:38pt}
+.hoofdstuk .lijn{width:38mm;height:.5mm;background:#8A7B5C;opacity:.6;margin:7mm 0}
+.hoofdstuk .sub{font-size:13pt;font-weight:600;color:#5A5142}
+.vol{padding:0}
+.vol img{width:100%;height:100%;object-fit:cover}
+.vol .band{position:absolute;left:0;right:0;bottom:0;padding:9mm 20mm 14mm;background:linear-gradient(rgba(251,246,234,0),rgba(251,246,234,.94) 45%);font-family:Lora,Georgia,serif;font-size:13pt;font-weight:600;color:#33414F}
+.vraag{background:#F3EEF6}
+.vraag .v{font-family:Lora,Georgia,serif;font-size:19pt;font-weight:600;line-height:1.3;color:#33414F;margin:3mm 0 8mm}
+.kaartje{background:#fff;border-radius:4mm;padding:6mm 7mm;box-shadow:0 .5mm 2mm rgba(60,50,30,.15)}
+.mensen{display:grid;grid-template-columns:1fr 1fr;gap:10mm 8mm;margin-top:4mm}
+.mens{display:flex;gap:5mm;align-items:flex-start}
+.mens img{width:24mm;height:24mm;border-radius:50%;object-fit:cover;border:1.4mm solid #fff;box-shadow:0 .5mm 2mm rgba(60,50,30,.25);flex-shrink:0}
+.mens b{font-family:Lora,Georgia,serif;font-size:15pt;font-weight:600;display:block}
+.mens small{font-size:10.5pt;font-weight:700;color:#7A4A3E;display:block;margin:.6mm 0 1.6mm}
+.mens span{font-size:12pt;line-height:1.45}
+.wolk{position:relative;width:132mm;margin:0 auto 5mm}
+.wolk img{width:100%;display:block}
+.wolk span{position:absolute;inset:23% 15% 20%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:Lora,Georgia,serif;font-size:14pt;line-height:1.4;color:#33414F}
+.tuin{padding:0}
+.tuin>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.tuin .blad{position:absolute;left:16mm;right:16mm;bottom:15mm;background:rgba(251,246,234,.93);border-radius:5mm;padding:8mm 9mm}
+.plant{display:flex;gap:5mm;align-items:center;margin-top:4mm}
+.plant img{width:15mm;height:17mm;object-fit:contain;flex-shrink:0}
+.plant b{font-size:10pt;font-weight:700;color:#7A4A3E;display:block}
+.plant span{font-family:Lora,Georgia,serif;font-size:13pt;line-height:1.4}
+.colofon{font-size:12pt;line-height:1.6;color:#5A5142}
+.proef{position:absolute;top:7mm;right:9mm;font-size:8pt;font-weight:700;letter-spacing:.8pt;text-transform:uppercase;color:rgba(90,81,66,.55)}
+.omslag .proef,.achter .proef{color:rgba(244,230,194,.6)}
+</style></head><body>
+
+<section class="p omslag"><span class="proef">Voorbeeld · voorkant</span><div class="rand"></div>
+  <div class="midden"><img src="../../assets/dieren/robin.png" alt=""><h1>Dagboek</h1><div class="van">van Ronald</div><div class="jaar">HERINNERINGEN · 1971 – 2026</div></div></section>
+
+<section class="p titelblad midden"><span class="proef">Voorbeeld</span>
+  <img src="../../assets/tuin/dagboek-open.png" alt="" style="width:52mm;margin-bottom:10mm">
+  <h1>Mijn herinneringen</h1><div class="sub">Opgeschreven door Ronald, voor wie na mij komt</div>
+  <div class="etiket" style="margin-top:16mm">Gemaakt met In My Memory · december 2026</div></section>
+
+<section class="p hoofdstuk midden"><img src="../../assets/tuin/sprietje.png" alt="" style="width:26mm;margin-bottom:8mm">
+  <span class="etiket">Hoofdstuk 1</span><h1 style="margin-top:3mm">Kindertijd</h1><div class="lijn"></div><div class="sub">1971 – 1983</div></section>
+
+<section class="p"><span class="etiket">Ongeveer 2 of 3 jaar · Moezeldreef, Utrecht</span><h2>Mijn allereerste herinnering</h2>
+  <div class="tekst"><p>Ik keek uit het raam van het appartement in Utrecht en zag beneden voor het eerst een fanfare over straat lopen.</p>
+  <p>Ik weet nog hoe het glas tegen mijn neus voelde, en dat mijn moeder achter me stond met haar handen op mijn schouders. De trommel hoorde ik eerder dan ik hem zag. Ik dacht dat het onweer was, tot de eerste rij de hoek om kwam, met al dat koper in de zon.</p>
+  <p>Later heb ik vaak gedacht dat het een droom moest zijn. Maar mijn moeder wist het ook nog: het was Koninginnedag, en ik had mijn pyjama nog aan.</p></div>
+  <img class="plak" src="../../assets/dieren/vlinder.png" alt="" style="width:20mm;right:22mm;bottom:28mm;transform:rotate(-8deg)">
+  <div class="nr">7</div></section>
+
+<section class="p"><span class="etiket">Zomer 1979 · bij opa en oma</span><h2>De moestuin achter het huis</h2>
+  <img class="foto" src="../../assets/achtergronden/lucht-polder.jpg" alt="" style="height:88mm;object-position:50% 78%">
+  <div class="onder">De polder achter het huis van opa en oma</div>
+  <div class="tekst" style="margin-top:6mm"><p>Opa liet me de aardbeien plukken, als ik beloofde er niet meer dan drie zelf op te eten. Ik at er altijd vier.</p></div>
+  <img class="plak" src="../../assets/stickers/aardbei.png" alt="" style="width:19mm;right:20mm;bottom:24mm;transform:rotate(7deg)">
+  <div class="nr">8</div></section>
+
+<section class="p hoofdstuk midden" style="background:#F6EFE0"><img src="../../assets/tuin/bloem.png" alt="" style="width:24mm;margin-bottom:8mm">
+  <span class="etiket">Hoofdstuk 2</span><h1 style="margin-top:3mm">Jeugd</h1><div class="lijn"></div><div class="sub">1984 – 1990</div></section>
+
+<section class="p vol"><img src="../../assets/achtergronden/lucht-duinen.jpg" alt="" style="object-position:50% 80%">
+  <div class="band">De duinen bij Schoorl, zomer 1989</div></section>
+
+<section class="p"><span class="etiket">Zomer 1989 · gedeeld door Anna</span><h2>De tent in de regen</h2>
+  <div class="tekst"><p>We zetten met zijn allen de tent op in de stromende regen. Papa bleef maar zeggen dat het zo droog werd.</p>
+  <p>Het werd niet droog. We hebben die avond brood gegeten in de auto, met de ramen beslagen, en gelachen tot mama er tranen van in haar ogen had.</p></div>
+  <div class="kaartje" style="margin-top:7mm"><span class="etiket">Van Anna</span>
+    <div class="tekst" style="font-size:13pt;margin-top:2mm">Ik weet vooral nog dat jij je slaapzak niet wilde delen, en dat je hem om drie uur 's nachts toch over mij heen legde.</div></div>
+  <img class="plak" src="../../assets/weer/paraplu.png" alt="" style="width:21mm;right:22mm;bottom:26mm;transform:rotate(9deg)">
+  <div class="nr">19</div></section>
+
+<section class="p vraag"><span class="etiket">Een vraag · ergens vroeger</span>
+  <div class="v">Welke geur brengt je terug naar vroeger?</div>
+  <div class="tekst"><p>Natte jassen op de verwarming. Dan ben ik weer acht en kom ik thuis uit school, en staat de thee al klaar.</p>
+  <p>En boenwas. Bij oma rook de hele gang ernaar. Ik ruik het nog maar zelden, maar als het gebeurt blijf ik even staan.</p></div>
+  <img class="plak" src="../../assets/stickers/theepot.png" alt="" style="width:26mm;right:24mm;bottom:30mm;transform:rotate(-6deg)">
+  <div class="nr">24</div></section>
+
+<section class="p"><span class="etiket">Mensen</span><h2>Wie er in dit boek voorkomen</h2>
+  <div class="mensen">
+    <div class="mens"><img src="../../assets/dieren/uil.png" alt="" style="background:#EFE7D4;object-fit:contain;padding:2mm"><div><b>Opa Henk</b><small>Mijn opa · 1912 – 1994</small><span>Kon overal een verhaal bij vertellen, en vertelde het elke keer anders.</span></div></div>
+    <div class="mens"><img src="../../assets/dieren/vlinder.png" alt="" style="background:#EFE7D4;object-fit:contain;padding:2mm"><div><b>Anna</b><small>Mijn zus</small><span>Onthoudt alles wat ik liever vergeet. Gelukkig maar.</span></div></div>
+    <div class="mens"><img src="../../assets/dieren/robin.png" alt="" style="background:#EFE7D4;object-fit:contain;padding:2mm"><div><b>Mama</b><small>Mijn moeder</small><span>Stond altijd achter me bij het raam.</span></div></div>
+    <div class="mens"><img src="../../assets/dieren/konijn.png" alt="" style="background:#EFE7D4;object-fit:contain;padding:2mm"><div><b>Joost</b><small>Vriend sinds de lagere school</small><span>We bellen te weinig. Als we bellen is het alsof er geen dag voorbij is.</span></div></div>
+  </div>
+  <div class="onder" style="margin-top:10mm">Zonder eigen foto staat er een plaatje uit de tuin.</div>
+  <div class="nr">31</div></section>
+
+<section class="p" style="background:#EAF1F7"><span class="etiket">Gedachten</span><h2>Wat ik heb losgelaten, en toch wil bewaren</h2>
+  <div class="wolk"><img src="../../assets/wolken/wolk1.png" alt=""><span>Ik wil vaker gewoon even naar buiten kijken.</span></div>
+  <div class="wolk" style="width:120mm;margin-left:4mm"><img src="../../assets/wolken/wolk2.png" alt=""><span>Vandaag zou mama jarig zijn.</span></div>
+  <div class="nr">36</div></section>
+
+<section class="p tuin"><img src="../../assets/achtergronden/tuin-dag.jpg" alt="">
+  <div class="blad"><span class="etiket">De tuin</span><h3 style="font-size:17pt;margin-top:1mm">Wat ik een plek heb gegeven</h3>
+    <div class="plant"><img src="../../assets/tuin/boom.png" alt=""><div><b>Verdrietig moment</b><span>Het afscheid van ons oude huis.</span></div></div>
+    <div class="plant"><img src="../../assets/tuin/bloem.png" alt=""><div><b>Dankbaar moment</b><span>Het jaar dat alles tegenzat, en wat het me toch gebracht heeft.</span></div></div>
+  </div><div class="nr" style="color:#fff">40</div></section>
+
+<section class="p midden"><img src="../../assets/weer/regenboog.png" alt="" style="width:50mm;margin-bottom:9mm">
+  <h2 style="margin-bottom:5mm">Tot hier, voor nu</h2>
+  <div class="colofon">Afgeschermde bladzijden zijn niet meegedrukt.<br>Wat met jou gedeeld is, staat erin met de naam van wie het deelde.<br><br>Gemaakt met In My Memory · gedrukt in december 2026</div></section>
+
+<section class="p achter"><span class="proef">Voorbeeld · achterkant</span><div><img src="../../assets/tuin/dagboek-groen.png" alt="" style="width:44mm;display:block;margin:0 auto 58mm">In My Memory<br><span style="opacity:.75">een rustige plek voor je herinneringen</span></div></section>
+</body></html>
