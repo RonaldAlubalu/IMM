@@ -490,7 +490,8 @@ Voorstel van 8 december 2026, nog geen besluit. De demo heeft geen server en sch
 
 - Het toestel doet het meeste werk: het dagboek, zoeken, versleutelen en spraak naar tekst gebeuren op de telefoon. De server ziet daarvan alleen onleesbare, versleutelde inhoud.
 - De server doet alleen wat niet op het toestel kan: inloggen, de versleutelde back-up, de wolkjes in de lucht, delen tussen mensen, moderatie en vertalen.
-- Alles staat in de EU.
+- Alles staat in de EU, bij TransIP (Nederland).
+- Een eigen server voor deze app (besluit eigenaar, 8 december 2026): elke dienst heeft altijd een aparte server, dus deze app deelt niets met andere projecten. Genoemde maat: 1 processor, 1 GB geheugen, 100 GB opslag.
 - Wat tijdelijk is, wordt echt weggegooid: een opgelost wolkje verdwijnt uit de database, zodat die niet eindeloos groeit.
 
 ### Opzet in onderdelen
@@ -532,7 +533,8 @@ Besluit eigenaar, 8 december 2026: foto's hoeven niet op volledig formaat. Verkl
 
 ### Nog te beslissen
 
-- Aanbieder: de eigenaar heeft al een VPS bij TransIP (Nederland), genoemd op 8 december 2026. Die heeft 1 processor, 1 GB geheugen en 100 GB opslag. Inschatting (niet gemeten): genoeg voor een test en de eerste honderden gebruikers; het geheugen is het eerste dat te klein wordt, de opslag pas veel later (een verkleinde foto is ongeveer 0,1 tot 0,2 MB). Voorstel: daar klein beginnen, of op een tweede VPS bij TransIP alleen voor deze app. Nog te beslissen: dezelfde server als andere projecten of een eigen server, en waar foto's en stemopnames komen te staan als de schijf van de VPS te klein wordt.
+- Waar foto's en stemopnames komen te staan als de schijf van de VPS te klein wordt.
+- Wanneer het geheugen van de VPS omhoog moet (inschatting, niet gemeten: 1 GB is genoeg voor een test en de eerste honderden gebruikers; het geheugen wordt eerder te klein dan de opslag).
 - Echte app voor de telefoon, of eerst een web-app die je op je beginscherm zet.
 - Of er een grotere fotoversie voor het boek bewaard wordt, en voor wie.
 - Hoe lang een stemopname maximaal mag duren.
@@ -692,6 +694,7 @@ Wolkjes worden automatisch vertaald naar de taal van de lezer, zodat gedachten u
 - Naam en geboortejaar staan ook onder "Wijzig profiel"; bij je account zie je alleen je plaatje, je naam en je geboortejaar. In "Je profiel" zijn de setjes van het winkeltje ingeklapt. Bovenaan de Inhoud van het dagboek staat je profielplaatje met "Dagboek van …" (8 december 2026).
 - De wind en je land (8 december 2026): geen locatie via de telefoon, nooit gps. Twee instellingen in het menu: "Waar de wind vandaan komt" (mijn land, Europa of de hele wereld; bepaalt van wie je wolkjes ziet) en "Waar mijn wolkjes vandaan komen" (mijn land of niet delen; bij niet delen telt je wolkje voor iedereen als van ver weg). Alleen het land telt, nooit een plaats, en niemand ziet het.
 - Techniek en groei (8 december 2026): er is een hoofdstuk "Techniek van de echte app" als voorstel. Besluit eigenaar: foto's worden op het toestel verkleind en gecomprimeerd, niet op volledig formaat bewaard.
+- Server (8 december 2026, besluit eigenaar): deze app krijgt een eigen VPS bij TransIP. Alle diensten staan altijd op een aparte server.
 - Idee van de eigenaar (8 december 2026, nog niet besloten): met een abonnement is alles in het winkeltje open. Aandachtspunten: wat je los hebt gekocht blijft altijd van jou; stopt het abonnement, dan blijft je dagboek zoals het is, maar kun je geen nieuwe extra's meer kiezen; setjes die al gekozen of geplakt zijn verdwijnen nooit van een bladzijde.
 - Bladzijden in het dagboek (5 december 2026): vijf sjablonen (Verhaal, Foto groot, Plakboek, Brief, Speciale dag). Het dagboek kiest zelf wat past; bij Wijzigen kun je het omzetten. De bladzijde heeft een zachte papierstructuur.
 - Ademmoment (5 december 2026): zit nu al in de demo. Een wolkje ademt met zachte golven; het start via de zon of de maan en via het menu, waar ook de hint staat. Eén regel uitleg vervaagt na een paar tellen; verder zonder tekst of stem.
