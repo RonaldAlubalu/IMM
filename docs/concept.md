@@ -482,6 +482,61 @@ Open vragen voor de eigenaar:
 - Een tweede toestel toevoegen: via de herstelcode, of door het te bevestigen op het eerste toestel?
 - Overlijden: kan iemand de herstelcode aan een naaste nalaten?
 
+## Techniek van de echte app
+
+Voorstel van 8 december 2026, nog geen besluit. De demo heeft geen server en schaalt daardoor vanzelf; de code van de demo wordt voor de echte app opnieuw opgezet. Dit hoofdstuk beschrijft waar we bij het bouwen rekening mee houden, zodat de app van honderd naar honderdduizend gebruikers kan groeien zonder opnieuw te beginnen.
+
+### Uitgangspunten
+
+- Het toestel doet het meeste werk: het dagboek, zoeken, versleutelen en spraak naar tekst gebeuren op de telefoon. De server ziet daarvan alleen onleesbare, versleutelde inhoud.
+- De server doet alleen wat niet op het toestel kan: inloggen, de versleutelde back-up, de wolkjes in de lucht, delen tussen mensen, moderatie en vertalen.
+- Alles staat in de EU.
+- Wat tijdelijk is, wordt echt weggegooid: een opgelost wolkje verdwijnt uit de database, zodat die niet eindeloos groeit.
+
+### Opzet in onderdelen
+
+| Onderdeel | Wat het doet | Hoe het meegroeit |
+|---|---|---|
+| App-bestanden | De app zelf: schermen, afbeeldingen, geluid | Via een netwerk van uitleverpunten (CDN); meer gebruikers kost hier bijna niets extra |
+| Inloggen | E-mailadres en code, 30 dagen ingelogd | Kleine, losse dienst; kan in meerdere kopieën draaien |
+| Back-up van het dagboek | Versleutelde tekst per gebruiker | Database; elke gebruiker raakt alleen eigen rijen, dus goed te verdelen |
+| Foto's en stemopnames | Versleutelde bestanden | Bestandsopslag (los van de database); betaal per gebruikte ruimte |
+| De lucht | Wolkjes plaatsen, ophalen, laten oplossen | Per land en taal ophalen, willekeurig gekozen; korte tijd bewaren in een tussengeheugen |
+| Moderatie en vertalen | Elk wolkje controleren en zo nodig vertalen | Via een wachtrij: bij drukte wacht een wolkje even, maar de app blijft snel |
+| Beheerconsole | Meldingen en beslissingen van moderatoren | Los van de app, alleen voor het team |
+
+### Foto's en stemopnames klein houden
+
+Besluit eigenaar, 8 december 2026: foto's hoeven niet op volledig formaat. Verkleinen en comprimeren is gebruikelijk en gebeurt op het toestel, vóór het versleutelen en versturen.
+
+- Een foto wordt verkleind (de demo doet dit al: langste zijde 900 beeldpunten) en als gecomprimeerd bestand bewaard. Dat scheelt ongeveer een factor tien tot twintig ten opzichte van de foto uit de camera.
+- Voor het gedrukte boek is meer scherpte nodig. Voorstel: een grotere versie alleen bewaren voor wie een boek wil kunnen bestellen, of die pas vragen bij het bestellen. Nog te beslissen.
+- Stemopnames worden in een zuinig spraakformaat bewaard, niet als muziekkwaliteit.
+- De profielfoto is een klein vierkant plaatje.
+- Per bladzijde blijft het aantal foto's beperkt (nu drie), zoals in een fotoboek.
+
+### Waar groei het meest kost
+
+1. Moderatie. Elk wolkje wordt gecontroleerd; een automatische controle doet het eerste werk, meldingen vragen mensen. Dit groeit mee met het aantal wolkjes en is de grootste kostenpost.
+2. Vertalen. Een wolkje wordt per taal één keer vertaald en die vertaling wordt bewaard zolang het wolkje bestaat, nooit opnieuw per lezer.
+3. Opslag van foto's en stem. Groeit met elke gebruiker en kost elk jaar opnieuw. Daarom zit deze back-up in het betaalde deel en houden we de bestanden klein.
+4. Een lege of volle lucht. Bij weinig gebruikers kijkt de app verder weg; bij veel gebruikers blijft de keuze willekeurig binnen de regio, zonder populariteit.
+
+### Afspraken bij het bouwen
+
+- Geen ontwerp dat alle gebruikers tegelijk moet doorzoeken: elke vraag aan de server gaat over één gebruiker, of over één land en taal.
+- Grenzen per gebruiker (aantal wolkjes per dag, grootte van een bestand), zodat één gebruiker de dienst niet kan overbelasten.
+- Meten zonder inhoud: alleen technische cijfers zoals drukte en fouten, nooit wat mensen schrijven.
+- Eerst klein beginnen met één server en een database, maar zo opgezet dat onderdelen later los van elkaar meer capaciteit kunnen krijgen.
+- Vóór een grote toename (bijvoorbeeld na aandacht in de media): een proef met nagebootste drukte.
+
+### Nog te beslissen
+
+- Welke aanbieder in de EU voor servers, database en bestandsopslag.
+- Echte app voor de telefoon, of eerst een web-app die je op je beginscherm zet.
+- Of er een grotere fotoversie voor het boek bewaard wordt, en voor wie.
+- Hoe lang een stemopname maximaal mag duren.
+
 ## Geen vervanging van hulp
 
 Bij de eerste keer openen zegt de app duidelijk dat ze geen vervanging is van professionele hulp, en dat je bij problemen altijd hulp moet zoeken.
@@ -636,6 +691,7 @@ Wolkjes worden automatisch vertaald naar de taal van de lezer, zodat gedachten u
 - Profiel wijzigen (8 december 2026): bij je account staat alleen je plaatje en de knop "Wijzig profiel" (of "Kies een profielfoto"). Daarachter kies je een eigen foto of een plaatje, ook uit de setjes van het winkeltje. Bij "Gedeeld door" staat het profielplaatje van de ander.
 - Naam en geboortejaar staan ook onder "Wijzig profiel"; bij je account zie je alleen je plaatje, je naam en je geboortejaar. In "Je profiel" zijn de setjes van het winkeltje ingeklapt. Bovenaan de Inhoud van het dagboek staat je profielplaatje met "Dagboek van …" (8 december 2026).
 - De wind en je land (8 december 2026): geen locatie via de telefoon, nooit gps. Twee instellingen in het menu: "Waar de wind vandaan komt" (mijn land, Europa of de hele wereld; bepaalt van wie je wolkjes ziet) en "Waar mijn wolkjes vandaan komen" (mijn land of niet delen; bij niet delen telt je wolkje voor iedereen als van ver weg). Alleen het land telt, nooit een plaats, en niemand ziet het.
+- Techniek en groei (8 december 2026): er is een hoofdstuk "Techniek van de echte app" als voorstel. Besluit eigenaar: foto's worden op het toestel verkleind en gecomprimeerd, niet op volledig formaat bewaard.
 - Idee van de eigenaar (8 december 2026, nog niet besloten): met een abonnement is alles in het winkeltje open. Aandachtspunten: wat je los hebt gekocht blijft altijd van jou; stopt het abonnement, dan blijft je dagboek zoals het is, maar kun je geen nieuwe extra's meer kiezen; setjes die al gekozen of geplakt zijn verdwijnen nooit van een bladzijde.
 - Bladzijden in het dagboek (5 december 2026): vijf sjablonen (Verhaal, Foto groot, Plakboek, Brief, Speciale dag). Het dagboek kiest zelf wat past; bij Wijzigen kun je het omzetten. De bladzijde heeft een zachte papierstructuur.
 - Ademmoment (5 december 2026): zit nu al in de demo. Een wolkje ademt met zachte golven; het start via de zon of de maan en via het menu, waar ook de hint staat. Eén regel uitleg vervaagt na een paar tellen; verder zonder tekst of stem.
