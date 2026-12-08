@@ -497,6 +497,17 @@ window.TEKST = {
     onderwerp: 'In My Memory: mijn reactie op de testversie', mail: '',
     leeg: 'Schrijf eerst iets op.'
   },
+  // Eenmalige uitleg bij de eerste foto
+  foto: {
+    titel: 'Voordat je een foto toevoegt',
+    punten: [
+      'Je foto wordt kleiner gemaakt, zodat hij weinig ruimte inneemt. Het origineel blijft gewoon op je toestel staan.',
+      'Je foto wordt op je toestel versleuteld. Niemand kan hem bekijken, ook wij niet.',
+      'Alleen mensen met wie je zelf een bladzijde deelt, zien de foto.',
+      'In deze demo blijft de foto alleen op dit toestel.'
+    ],
+    verder: 'Ik begrijp het, kies een foto'
+  },
   welkom: {
     titel: 'Welkom',
     een: 'Een rustige plek voor je herinneringen en gedachten.',

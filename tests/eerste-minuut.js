@@ -310,6 +310,19 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: 'Menu en account' }).click();
     // Profiel: eerst "Kies een profielfoto", daarna "Wijzig profiel"; een eigen foto of een plaatje, ook uit de setjes
     await page.getByRole('button', { name: 'Wijzig profiel' }).click();
+    // De eerste keer een foto kiezen: eerst de uitleg, daarna pas het kiezen; een tweede keer geen uitleg meer
+    await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('imm-demo-1')); window.__hadUitleg = !!s.fotoUitleg; });
+    await page.locator('[data-rol=profiel] label.fotoknop').click();
+    ok('foto: de eerste keer uitleg over verkleinen en versleutelen', await page.locator('[data-rol=fotouitleg]').getByText('versleuteld').isVisible());
+    await foto('9-foto-uitleg');
+    const kiezer = page.waitForEvent('filechooser');
+    await page.getByRole('button', { name: 'Ik begrijp het, kies een foto' }).click();
+    await (await kiezer).setFiles(path.join(__dirname, '..', 'assets', 'tuin', 'bloem.png'));
+    await page.locator('[data-rol=profiel] .profielrond img').waitFor();
+    const kiezer2 = page.waitForEvent('filechooser');
+    await page.locator('[data-rol=profiel] label.fotoknop').click();
+    await kiezer2;
+    ok('foto: de tweede keer geen uitleg meer', await page.locator('[data-rol=fotouitleg]').count() === 0);
     await page.locator('#gprofiel').setInputFiles(path.join(__dirname, '..', 'assets', 'tuin', 'bloem.png'));
     await page.locator('[data-rol=profiel] .profielrond img').waitFor();
     ok('profiel: eigen foto, ook op de menuknop', await page.locator('#menuknop img.profiel').count() === 1 && await page.getByRole('button', { name: 'Weghalen' }).count() === 1);

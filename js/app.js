@@ -745,7 +745,7 @@
     tekenVast();
     zet(el.onder, [S.open && laagWolk(vers), S.opgegraven && laagOpgegraven(vers)], vers);
     tekenDagboek(vers);
-    zet(el.boven, [S.stap === 'kies' && laagKies(vers), S.stap === 'bewaar' && laagBewaar(vers), S.stap === 'bordje' && laagBordje(vers), S.bewerk && laagBewerk(vers), S.menu && laagMenu(vers), S.winkel && laagWinkel(vers), S.mening && laagMening(vers), S.profielOpen && laagProfiel(vers), S.sticker && laagSticker(vers), S.landProef && laagLandProef(vers), S.adem && laagAdem(vers), S.pad && laagPad(vers), S.info === 'hulp' && laagHulp(vers), S.info === 'privacy' && laagPrivacy(vers), P.welkom && !S.info && laagWelkom()], vers);
+    zet(el.boven, [S.stap === 'kies' && laagKies(vers), S.stap === 'bewaar' && laagBewaar(vers), S.stap === 'bordje' && laagBordje(vers), S.bewerk && laagBewerk(vers), S.menu && laagMenu(vers), S.winkel && laagWinkel(vers), S.mening && laagMening(vers), S.fotoUitleg && laagFotoUitleg(vers), S.profielOpen && laagProfiel(vers), S.sticker && laagSticker(vers), S.landProef && laagLandProef(vers), S.adem && laagAdem(vers), S.pad && laagPad(vers), S.info === 'hulp' && laagHulp(vers), S.info === 'privacy' && laagPrivacy(vers), P.welkom && !S.info && laagWelkom()], vers);
   }
   function tekenVast() {
     el.muntTal.textContent = P.munten;
@@ -1667,6 +1667,19 @@
       }),
       h('div', { style: 'height:10px;flex-shrink:0' }));
   }
+  /* Eenmalige uitleg bij de eerste foto: kleiner gemaakt, versleuteld, niemand kijkt mee */
+  function laagFotoUitleg(vers) {
+    var dicht = function () { S.fotoUitleg = null; teken(); };
+    return h('div', { class: 'laag schuif' + (vers ? ' nieuw' : ''), style: 'z-index:60', role: 'dialog', 'aria-modal': 'true' },
+      h('div', { class: 'vel', 'data-rol': 'fotouitleg' },
+        h('span', { class: 'titel', style: 'font-size:24px' }, T.foto.titel),
+        h('ul', { class: 'testvragen', style: 'gap:8px' }, T.foto.punten.map(function (x) { return h('li', null, x); })),
+        h('button', { class: 'groteknop groen', style: 'min-height:52px;font-size:17px', onclick: function () {
+          var nr = S.fotoUitleg.nr; G.fx('tik'); P.fotoUitleg = true; bewaar(); S.fotoUitleg = null; teken();
+          var inv = document.querySelectorAll('input[type=file]')[nr]; if (inv) inv.click();
+        } }, T.foto.verder),
+        h('button', { class: 'tekstknop', onclick: dicht }, T.vast.annuleren)));
+  }
   function laagWelkom() {
     return h('div', { id: 'welkom', class: 'laag', role: 'dialog', 'aria-modal': 'true' },
       h('div', { class: 'vel' },
@@ -1734,6 +1747,13 @@
 
     // Slepen met de muis mag geen plaatje oppakken: dan komt het vegen niet aan
     document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    // De eerste keer dat iemand een foto kiest: eerst uitleg wat er met de foto gebeurt
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || t.tagName !== 'INPUT' || t.type !== 'file' || P.fotoUitleg) return;
+      e.preventDefault();
+      S.fotoUitleg = { nr: Array.prototype.indexOf.call(document.querySelectorAll('input[type=file]'), t) }; teken(true);
+    }, true);
 
     // Toets Escape sluit de bovenste laag
     document.addEventListener('keydown', function (e) {

@@ -767,6 +767,7 @@ Wolkjes worden automatisch vertaald naar de taal van de lezer, zodat gedachten u
   - Nog te beslissen: hoe hoog de korting is. Voorstel: 15% of gratis verzending; zie de richtprijzen bij de drukkers.
 - Besluit eigenaar (8 december 2026): afgeschermde herinneringen meeprinten blijft gratis voor iedereen, in elke vorm van afdrukken. Het werkt zoals het al stond: alleen wat je zelf opent en aanvinkt komt in de afdruk. Niemands eigen woorden zitten achter een betaling.
 - Eerst zien, dan kiezen (8 december 2026, besluit eigenaar): op het moment dat iemand kiest hoe er afgedrukt wordt, laat de app beide versies naast elkaar zien: de sobere gratis afdruk en de afdruk in eigen opmaak (bij het abonnement). Zo gebouwd in de demo, in het scherm Afdrukken. De voorbeelden staan ook als pdf in `docs/voorbeeld-boek/` (`voorbeeld-gratis-afdruk.pdf` en `voorbeeld-boek.pdf`).
+- Uitleg bij de eerste foto (8 december 2026, besluit eigenaar): de eerste keer dat iemand een foto toevoegt, legt de app eenmalig uit wat er gebeurt: de foto wordt kleiner gemaakt, op het toestel versleuteld, niemand kan hem bekijken (ook wij niet), en alleen mensen met wie je zelf deelt zien hem. Zo gebouwd in de demo. In de echte app komt erbij wat voor grote foto's en het abonnement geldt.
 - Besloten op 4 december 2026: bijzondere dagen herhalen standaard niet; 30 dagen om een verwijderd moment terug te halen is akkoord.
 
 ## Demo
