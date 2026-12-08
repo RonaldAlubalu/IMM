@@ -1506,7 +1506,7 @@
         h('div', { class: 'wrap' }, g.keuzes.map(function (k) {
           var aan = (P.stijl[sleutel] || g.keuzes[0][0]) === k[0];
           return h('button', { class: 'keuze staal' + (aan ? ' gekozen' : ''), 'aria-pressed': aan ? 'true' : 'false', onclick: function () { G.fx('tik'); P.stijl[sleutel] = k[0]; bewaar(); if (sleutel === 'achtergrond') zetJaargetij(); teken(); } },
-            k[2] && h('i', { style: 'background:' + k[2] }), k[1], h('small', null, k[3] ? T.winkel.gratis : T.winkel.extra));
+            sleutel === 'achtergrond' ? h('i', { class: 'plaatje', style: 'background-image:url(' + A + 'achtergronden/lucht-' + (k[0] === 'eigen' ? 'dag' : k[0]) + '.jpg)' }) : k[2] && h('i', { style: 'background:' + k[2] }), k[1], h('small', null, k[3] ? T.winkel.gratis : T.winkel.extra));
         }))];
     };
     return h('div', { class: 'laag blad' + (vers ? ' nieuw' : ''), 'data-rol': 'winkel', style: 'gap:10px', role: 'dialog', 'aria-modal': 'true' },
@@ -1529,13 +1529,21 @@
       h('p', { class: 'klein' }, T.winkel.stickersUitleg),
       h('p', { class: 'klein' }, T.winkel.voet));
   }
+  /* Stickers plakken: het setje van dit jaargetij staat bovenaan, dan de stickers van de tuin; de rest is ingeklapt */
+  function seizoenNu() { var m = new Date().getMonth(); return m >= 2 && m <= 4 ? 'lente' : m >= 5 && m <= 7 ? 'zomer' : m >= 8 && m <= 10 ? 'herfst' : 'winter'; }
+  function stickerVolgorde() {
+    var nu = S.stickerSet || seizoenNu();
+    return STICKERSETS.slice().sort(function (a, b) { var r = function (s) { return s[0] === nu ? 0 : s[0] === 'basis' ? 1 : 2; }; return r(a) - r(b); });
+  }
   function laagSticker(vers) {
-    var id = S.sticker, dicht = function () { S.sticker = ''; teken(); };
+    var id = S.sticker, dicht = function () { S.sticker = ''; S.stickerSet = ''; teken(); };
     return h('div', { class: 'laag schuif' + (vers ? ' nieuw' : ''), role: 'dialog', 'aria-modal': 'true' },
       h('div', { class: 'vel', 'data-rol': 'sticker' },
         h('span', { class: 'titel', style: 'font-size:24px' }, T.winkel.kiesSticker),
         h('span', { class: 'uitleg' }, T.winkel.stickerUitleg),
-        STICKERSETS.map(function (set) {
+        stickerVolgorde().map(function (set) {
+          var open = set[0] === 'basis' || set[0] === (S.stickerSet || seizoenNu());
+          if (!open) return h('button', { class: 'hfdknop setknop', 'aria-expanded': 'false', onclick: function () { G.fx('tik'); S.stickerSet = set[0]; teken(); } }, h('span', null, T.winkel.setNaam[set[0]]), ic('rechts', 20, 2.2));
           return [h('span', { class: 'setkop' }, T.winkel.setNaam[set[0]]), h('div', { class: 'stickervel' }, set[1].map(function (k) {
             return h('button', { class: 'plakker', 'aria-label': T.winkel.stickerNaam[k], onclick: function () {
               G.fx('tik'); var l = P.stickers[id] || []; if (l.length < 6) l.push(k); P.stickers[id] = l; bewaar(); dicht();

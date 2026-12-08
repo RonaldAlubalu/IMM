@@ -322,6 +322,10 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     ok('winkeltje: papier en omslag zijn toegepast', await page.locator('#dagboek').evaluate((e) => e.dataset.papier === 'blauw' && e.dataset.omslag === 'groen' && e.dataset.lijst === 'hout'));
     await page.getByRole('button', { name: 'Meer…' }).click();
     await page.getByRole('button', { name: 'Sticker plakken' }).click();
+    ok('stickers: setje van dit jaargetij (zomer) staat bovenaan, de rest is ingeklapt', (await page.locator('[data-rol=sticker] .setkop').first().innerText()) === 'Zomer' && await page.locator('[data-rol=sticker] .setknop').count() === 4 && await page.getByRole('button', { name: 'aardbei', exact: true }).isVisible());
+    await page.locator('[data-rol=sticker] .setknop', { hasText: 'Winter' }).click();
+    ok('stickers: een ander setje openklappen', await page.getByRole('button', { name: 'sneeuwpop', exact: true }).isVisible());
+    await foto('9-stickers-kiezen');
     await page.getByRole('dialog').getByRole('button', { name: 'roodborstje', exact: true }).click();
     ok('sticker staat op de bladzijde', await page.getByRole('button', { name: 'Sticker weghalen: roodborstje' }).isVisible());
     await page.locator('.leesvlak').evaluate((e) => { e.scrollTop = 9999; });
