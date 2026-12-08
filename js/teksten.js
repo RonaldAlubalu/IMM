@@ -420,8 +420,8 @@ window.TEKST = {
     profielGeenNaam: 'Nog geen naam', profielGeboren: 'Geboren in {jaar}',
     profielFoto: 'Kies een foto', profielAnder: 'Andere foto', profielWeg: 'Weghalen', profielDier: 'Of kies een plaatje',
     profielUitleg: 'Je profielfoto zie alleen jij, en de mensen met wie je zelf iets deelt.',
-    wind: 'Waar de wind vandaan komt', windUitleg: 'Van wie je wolkjes ziet in de lucht', windKeuzes: { land: 'Mijn land', europa: 'Europa', wereld: 'Hele wereld' },
-    wolkVan: 'Waar mijn wolkjes vandaan komen', wolkVanUitleg: 'Alleen je land telt mee, nooit een plaats. Niemand ziet het.', wolkVanNietUitleg: 'Je wolkjes tellen voor iedereen als "van ver weg".', wolkVanKeuzes: { land: 'Mijn land', niet: 'Niet delen' },
+    lucht: 'De lucht', wind: 'Wind uit', windUitleg: 'Van wie je wolkjes ziet in de lucht', windKeuzes: { land: 'Mijn land', europa: 'Europa', wereld: 'Hele wereld' },
+    wolkVan: 'Mijn wolkjes komen uit', wolkVanUitleg: 'Alleen je land telt mee, nooit een plaats. Niemand ziet het.', wolkVanNietUitleg: 'Je wolkjes tellen voor iedereen als "van ver weg".', wolkVanKeuzes: { land: 'Mijn land', niet: 'Niet delen' },
     geboortejaar: 'Geboortejaar',
     geboortejaarUitleg: 'Zo weet het dagboek waar een herinnering op je levenslijn hoort.',
     instellingen: 'Instellingen',
@@ -473,6 +473,7 @@ window.TEKST = {
     blokken: [
       ['Je dagboek en je tuin zijn van jou', 'Niemand leest mee, tenzij je zelf iemand uitnodigt. Wat een slotje heeft, blijft ook dan dicht.'],
       ['Wolkjes zijn anoniem en tijdelijk', 'Er staat geen naam bij. Als een wolkje oplost, is het ook bij ons weg.'],
+      ['Geen locatie', 'De app vraagt nooit om je locatie. Voor de wolkjes telt hooguit je land, nooit een plaats, en dat kun je uitzetten.'],
       ['Geen reclame, geen verkoop', 'We verkopen je gegevens niet en tonen geen advertenties. Inloggen gaat alleen met je e-mailadres.'],
       ['Jij houdt de regie', 'Je kunt alles inzien, downloaden en voorgoed verwijderen.']
     ]
