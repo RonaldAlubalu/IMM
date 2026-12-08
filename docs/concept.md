@@ -532,7 +532,7 @@ Besluit eigenaar, 8 december 2026: foto's hoeven niet op volledig formaat. Verkl
 
 ### Nog te beslissen
 
-- Aanbieder: de eigenaar heeft al een VPS bij TransIP (Nederland), genoemd op 8 december 2026. Voorstel: daar klein beginnen, of op een tweede VPS bij TransIP alleen voor deze app. Nog te beslissen: dezelfde server als andere projecten of een eigen server, en waar foto's en stemopnames komen te staan als de schijf van de VPS te klein wordt.
+- Aanbieder: de eigenaar heeft al een VPS bij TransIP (Nederland), genoemd op 8 december 2026. Die heeft 1 processor, 1 GB geheugen en 100 GB opslag. Inschatting (niet gemeten): genoeg voor een test en de eerste honderden gebruikers; het geheugen is het eerste dat te klein wordt, de opslag pas veel later (een verkleinde foto is ongeveer 0,1 tot 0,2 MB). Voorstel: daar klein beginnen, of op een tweede VPS bij TransIP alleen voor deze app. Nog te beslissen: dezelfde server als andere projecten of een eigen server, en waar foto's en stemopnames komen te staan als de schijf van de VPS te klein wordt.
 - Echte app voor de telefoon, of eerst een web-app die je op je beginscherm zet.
 - Of er een grotere fotoversie voor het boek bewaard wordt, en voor wie.
 - Hoe lang een stemopname maximaal mag duren.
