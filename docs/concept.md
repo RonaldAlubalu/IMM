@@ -201,6 +201,18 @@ Prijs van het luxe boek en korting voor abonnees (opgezocht op 8 december 2026; 
 - Een exacte drukprijs voor ons formaat (21 × 21 cm, harde kaft, mooi papier, 40 tot 60 bladzijden) is niet gevonden; die staat alleen in de rekenhulp van de drukker. Inschatting, niet bevestigd: € 15 tot € 25 drukken plus ongeveer € 5 verzenden.
 - Voorstel voor de verkoopprijs: ongeveer € 39 tot € 45 voor een boek tot 40 bladzijden, daarboven een bedrag per extra bladzijde. Dat ligt in lijn met de fotoboekwinkels.
 - Voorstel voor de korting: 15% voor abonnees (ongeveer € 6 op een boek van € 40), of gratis verzending. Bij een jaarabonnement van ongeveer € 12 verdient een abonnee daarmee al de helft van het abonnement terug op één boek. 20% of meer kan, maar dan blijft er bij een duur drukexemplaar weinig marge over.
+Omvang van het boek: hoeveel bladzijden, meerkosten en delen (voorstel van 8 december 2026, nog geen besluit; bedragen zijn rekenvoorbeelden):
+
+- Vraag van de eigenaar: de een heeft 50 bladzijden, de ander 100 of 200. Hoe kaderen we dat?
+- Een vaste basis plus een prijs per extra bladzijde, zoals fotoboekwinkels doen. Voorbeeld: € 42 voor een boek tot 40 bladzijden, daarna ongeveer € 0,70 per bladzijde. Bij CEWE komt het verschil tussen 26 en 100 bladzijden neer op ongeveer € 0,80 per bladzijde.
+- Rekenvoorbeeld met die bedragen: 50 bladzijden ongeveer € 49, 100 bladzijden ongeveer € 84, 200 bladzijden ongeveer € 154.
+- Grenzen per boek: minimaal 24 bladzijden (minder kan een drukker niet binden), maximaal ongeveer 160. Drukkers kunnen meer (Peecho tot 504, CEWE tot 202, Albelli tot 160), maar een dikker boek wordt zwaar en duur. Met 160 past het bij alle drie.
+- Meer dan het maximum: de app stelt zelf voor om het in delen te splitsen, op de grens van een hoofdstuk ("Deel 1: Kindertijd en jeugd", "Deel 2: …"). Elk deel is een eigen boek met dezelfde omslag en een deelnummer op de rug. Voorstel: korting op het tweede en volgende deel in dezelfde bestelling.
+- Zelf kiezen blijft altijd kunnen: per hoofdstuk, per periode of per onderdeel (herinneringen, mensen, gedachten, tuin). Iemand kan ook één hoofdstuk als klein boek bestellen, bijvoorbeeld als cadeau.
+- De prijs is nooit een verrassing: vóór het bestellen toont de app het aantal bladzijden en de prijs, en die tellen mee terwijl je onderdelen aan- of uitvinkt.
+- Zuinig met bladzijden, zonder dat het rommelig wordt: twee korte herinneringen samen op één bladzijde, en een keuze tussen "ruim" (elke herinnering een eigen bladzijde) en "compact".
+- De gratis standaardversie om zelf te printen heeft geen grens.
+
 - Eerst doen: bij Peecho en Lulu de echte prijs voor ons formaat opvragen en een proefboek bestellen. Pas daarna prijs en korting vastleggen. Ook de btw op het boek laten nakijken.
 
 Bronnen: [CEWE](https://www.cewe.nl/cewe-fotoboeken/medium.html), [Albelli](https://www.albelli.nl/fotoboek-maken/square-l-hardcover), [vergelijking fotoboeken](https://fotofoto.app/en/compare), [Cheerz](https://www.cheerz.com/en/products/photo-album-hardcover), [Peecho, producten](https://www.peecho.com/products), [Peecho, harde kaft](https://www.peecho.com/products/books/hardcover), [drukkosten 2026](https://printmybooknow.com/blogs/rexpress-blog/how-much-does-it-cost-to-print-a-book)
