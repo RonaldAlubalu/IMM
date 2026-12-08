@@ -501,7 +501,7 @@ Voorstel van 8 december 2026, nog geen besluit. De demo heeft geen server en sch
 | App-bestanden | De app zelf: schermen, afbeeldingen, geluid | Via een netwerk van uitleverpunten (CDN); meer gebruikers kost hier bijna niets extra |
 | Inloggen | E-mailadres en code, 30 dagen ingelogd | Kleine, losse dienst; kan in meerdere kopieën draaien |
 | Back-up van het dagboek | Versleutelde tekst per gebruiker | Database; elke gebruiker raakt alleen eigen rijen, dus goed te verdelen |
-| Foto's en stemopnames | Versleutelde bestanden | Bestandsopslag (los van de database); betaal per gebruikte ruimte |
+| Foto's en stemopnames | Versleutelde bestanden: kleine versie bij de app-server, grote drukversie in losse S3-opslag | Betaal per gebruikte ruimte; de VPS hoeft niet mee te groeien |
 | De lucht | Wolkjes plaatsen, ophalen, laten oplossen | Per land en taal ophalen, willekeurig gekozen; korte tijd bewaren in een tussengeheugen |
 | Moderatie en vertalen | Elk wolkje controleren en zo nodig vertalen | Via een wachtrij: bij drukte wacht een wolkje even, maar de app blijft snel |
 | Beheerconsole | Meldingen en beslissingen van moderatoren | Los van de app, alleen voor het team |
@@ -518,6 +518,11 @@ Besluit eigenaar, 8 december 2026: foto's hoeven niet op volledig formaat. Verkl
   - Een grotere foto wordt op het toestel teruggebracht tot die grens; het origineel uit de camera gaat nooit naar de server.
   - Controle bij het boek: is een foto te klein voor de gekozen plek, dan staat er een rustige melding bij ("deze foto wordt in druk niet scherp") en kun je hem kleiner plaatsen of toch zo laten.
   - De drukversie telt mee in de opslag van de back-up van foto's (het betaalde deel).
+- Idee van de eigenaar (8 december 2026), overgenomen in het voorstel: de kleine versie staat bij de app-server en wordt in de app getoond; de grote drukversie staat apart in bestandsopslag met de S3-standaard, bij een andere dienst. Gevolgen:
+  - De app blijft snel en de schijf van de VPS raakt niet vol; de grote bestanden worden alleen opgehaald voor een boek of een export.
+  - Beide versies zijn op het toestel versleuteld, dus ook de opslagdienst kan de foto's niet bekijken.
+  - De S3-standaard wordt door veel partijen aangeboden, dus ook dit deel is te verhuizen. De opslag moet in de EU staan.
+  - De opslagdienst is een tweede partij die in de privacyverklaring genoemd moet worden.
 - Stemopnames worden in een zuinig spraakformaat bewaard, niet als muziekkwaliteit.
 - De profielfoto is een klein vierkant plaatje.
 - Per bladzijde blijft het aantal foto's beperkt (nu drie), zoals in een fotoboek.
@@ -554,7 +559,7 @@ Eis van de eigenaar (8 december 2026): de app moet zonder problemen weg kunnen b
 
 ### Nog te beslissen
 
-- Waar foto's en stemopnames komen te staan als de schijf van de VPS te klein wordt.
+- Welke S3-opslag in de EU voor de grote foto's (en later stemopnames), en wat die kost.
 - Wanneer het geheugen van de VPS omhoog moet (inschatting, niet gemeten: 1 GB is genoeg voor een test en de eerste honderden gebruikers; het geheugen wordt eerder te klein dan de opslag).
 - Echte app voor de telefoon, of eerst een web-app die je op je beginscherm zet.
 - De precieze grenzen voor de drukversie van een foto (voorstel: 2400 beeldpunten, 1,5 MB) en of iedereen die krijgt of alleen wie de foto-back-up heeft.
