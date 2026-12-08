@@ -155,12 +155,11 @@ Rekenvoorbeeld bij een jaarabonnement van € 12 (een voorbeeldprijs, geen beslu
 
 Bij € 5.000 vaste kosten per jaar (een aanname) zijn dat ongeveer 650 abonnees.
 
-Wat er in het jaarabonnement kan zitten (voorstel, nog niet besloten): back-up van foto's en stem, samen een dagboek met partner of familie, stemmen bewaren, het dagboek nalaten aan een naaste, alle extra's uit het winkeltje, en korting op het gedrukte boek. Niet in het abonnement: muntjes, meer wolkjes en alles rond toegankelijkheid.
+Wat er in het jaarabonnement kan zitten (voorstel, nog niet besloten): back-up van foto's en stem, samen een dagboek met partner of familie, stemmen bewaren, het dagboek nalaten aan een naaste, alle extra's uit het winkeltje, en korting op het gedrukte boek. Niet in het abonnement: muntjes, meer wolkjes en alles rond toegankelijkheid. Besloten op 8 december 2026: foto's in hogere kwaliteit voor afdrukken horen erbij, zonder losse verkoop.
 
 Besloten (eigenaar, 7 december 2026), voor het winkeltje:
 
 - Losse extra's voor een klein bedrag (ongeveer € 0,99 tot € 2,99): een omslag, een soort papier, een setje stickers, een randje.
-- Foto's in hogere kwaliteit voor een groot boek of dubbele bladzijden, als betaalde optie (eigenaar, 8 december 2026; prijs en vorm nog te bepalen).
 - Stickersetjes per jaargetij of feestdag.
 
 Besloten (eigenaar, 7 december 2026), om kosten laag te houden:
@@ -519,7 +518,11 @@ Besluit eigenaar, 8 december 2026: foto's hoeven niet op volledig formaat. Verkl
   - Een grotere foto wordt op het toestel teruggebracht tot die grens; het origineel uit de camera gaat nooit naar de server.
   - Controle bij het boek: is een foto te klein voor de gekozen plek, dan staat er een rustige melding bij ("deze foto wordt in druk niet scherp") en kun je hem kleiner plaatsen of toch zo laten.
   - De drukversie telt mee in de opslag van de back-up van foto's (het betaalde deel).
-- Besluit eigenaar (8 december 2026): de app verkleint en comprimeert zelf, op het toestel; de gebruiker hoeft niets te doen. De gewone drukversie is hooguit 2400 beeldpunten en ongeveer 1,5 MB. Een hogere kwaliteit, voor dubbele bladzijden of een groot boekformaat, mag een betaalde optie zijn voor wie dat wil. Nog uit te werken: hoe hoog die grens ligt (voorstel: 4000 beeldpunten, ongeveer 4 MB, niet gemeten), wat het kost, en dat de keuze alleen geldt voor foto's die daarna worden toegevoegd, omdat het origineel niet bewaard wordt.
+- Besluit eigenaar (8 december 2026): de app verkleint en comprimeert zelf, op het toestel; de gebruiker hoeft niets te doen. De gewone drukversie is hooguit 2400 beeldpunten en ongeveer 1,5 MB.
+- Besluit eigenaar (8 december 2026): foto's in hogere kwaliteit, voor dubbele bladzijden of een groot boekformaat, horen bij het jaarabonnement. Er komt geen losse, eenmalige betaling voor: dan zou iemand betalen en toch de kleine foto's hebben, want het origineel wordt niet bewaard. Dat is niet eerlijk.
+  - De app meldt dit duidelijk, bij het afsluiten van het abonnement en bij het maken van een boek: "Grote foto's voor afdrukken zijn er alleen voor foto's die je toevoegt nadat je het abonnement hebt afgesloten."
+  - Eerdere foto's blijven op de gewone grootte, tenzij iemand ze opnieuw kiest.
+  - Nog uit te werken: hoe hoog de grens ligt (voorstel: 4000 beeldpunten, ongeveer 4 MB, niet gemeten) en wat er met de grote versies gebeurt als het abonnement stopt.
 - Idee van de eigenaar (8 december 2026), overgenomen in het voorstel: de kleine versie staat bij de app-server en wordt in de app getoond; de grote drukversie staat apart in bestandsopslag met de S3-standaard, bij een andere dienst. Gevolgen:
   - De app blijft snel en de schijf van de VPS raakt niet vol; de grote bestanden worden alleen opgehaald voor een boek of een export.
   - Beide versies zijn op het toestel versleuteld, dus ook de opslagdienst kan de foto's niet bekijken.
@@ -564,7 +567,8 @@ Eis van de eigenaar (8 december 2026): de app moet zonder problemen weg kunnen b
 - Welke S3-opslag in de EU voor de grote foto's (en later stemopnames), en wat die kost.
 - Wanneer het geheugen van de VPS omhoog moet (inschatting, niet gemeten: 1 GB is genoeg voor een test en de eerste honderden gebruikers; het geheugen wordt eerder te klein dan de opslag).
 - Echte app voor de telefoon, of eerst een web-app die je op je beginscherm zet.
-- Of iedereen de gewone drukversie krijgt of alleen wie de foto-back-up heeft, en de grens en prijs van de betaalde hogere kwaliteit.
+- Of iedereen de gewone drukversie krijgt of alleen wie de foto-back-up heeft.
+- Wat er met de grote foto's gebeurt als het jaarabonnement stopt.
 - Hoe lang een stemopname maximaal mag duren.
 
 ## Geen vervanging van hulp
