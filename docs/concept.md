@@ -205,9 +205,9 @@ Omvang van het boek: hoeveel bladzijden, meerkosten en delen (voorstel van 8 dec
 
 - Vraag van de eigenaar: de een heeft 50 bladzijden, de ander 100 of 200. Hoe kaderen we dat?
 - Een vaste basis plus een prijs per extra bladzijde, zoals fotoboekwinkels doen. Voorbeeld: € 42 voor een boek tot 40 bladzijden, daarna ongeveer € 0,70 per bladzijde. Bij CEWE komt het verschil tussen 26 en 100 bladzijden neer op ongeveer € 0,80 per bladzijde.
-- Rekenvoorbeeld met die bedragen: 50 bladzijden ongeveer € 49, 100 bladzijden ongeveer € 84, 200 bladzijden ongeveer € 154.
-- Grenzen per boek: minimaal 24 bladzijden (minder kan een drukker niet binden), maximaal ongeveer 160. Drukkers kunnen meer (Peecho tot 504, CEWE tot 202, Albelli tot 160), maar een dikker boek wordt zwaar en duur. Met 160 past het bij alle drie.
-- Meer dan het maximum: de app stelt zelf voor om het in delen te splitsen, op de grens van een hoofdstuk ("Deel 1: Kindertijd en jeugd", "Deel 2: …"). Elk deel is een eigen boek met dezelfde omslag en een deelnummer op de rug. Voorstel: korting op het tweede en volgende deel in dezelfde bestelling.
+- Rekenvoorbeeld met die bedragen: 50 bladzijden ongeveer € 49, 100 bladzijden ongeveer € 84. Wie 200 bladzijden heeft, krijgt twee delen van 100: samen ongeveer € 168, of minder met korting op het tweede deel.
+- Grenzen per boek: minimaal 24 bladzijden (minder kan een drukker niet binden) en maximaal 100 bladzijden. Dat maximum is een besluit van de eigenaar (8 december 2026). Drukkers kunnen meer, maar 100 past met ruime marge door de brievenbus (naar schatting ongeveer 1,5 cm dik) en houdt de prijs van één boek overzichtelijk.
+- Meer dan 100 bladzijden: de app stelt zelf voor om het in delen te splitsen, op de grens van een hoofdstuk ("Deel 1: Kindertijd en jeugd", "Deel 2: …"). Elk deel is een eigen boek met dezelfde omslag en een deelnummer op de rug. Voorstel: korting op het tweede en volgende deel in dezelfde bestelling.
 - Zelf kiezen blijft altijd kunnen: per hoofdstuk, per periode of per onderdeel (herinneringen, mensen, gedachten, tuin). Iemand kan ook één hoofdstuk als klein boek bestellen, bijvoorbeeld als cadeau.
 - De prijs is nooit een verrassing: vóór het bestellen toont de app het aantal bladzijden en de prijs, en die tellen mee terwijl je onderdelen aan- of uitvinkt.
 - Zuinig met bladzijden, zonder dat het rommelig wordt: twee korte herinneringen samen op één bladzijde, en een keuze tussen "ruim" (elke herinnering een eigen bladzijde) en "compact".
@@ -215,7 +215,7 @@ Omvang van het boek: hoeveel bladzijden, meerkosten en delen (voorstel van 8 dec
 - Eis van de eigenaar (8 december 2026): het boek moet door de brievenbus passen, want dat is goedkoper verzenden. Een brievenbuspakje van PostNL mag hooguit 38 × 26,5 × 3,2 cm en 2 kg zijn; zakelijk kost dat binnen Nederland ongeveer € 3,74 tot € 4,55 per stuk bij kleine aantallen.
   - Een boek van 21 × 21 cm past ruim in lengte en breedte. De dikte bepaalt het: met verpakking blijft er ongeveer 2,5 cm over voor het boek.
   - Inschatting, niet gemeten: een harde kaft is samen ongeveer 0,5 cm, en stevig fotopapier ongeveer 1 cm per 100 bladzijden. Een boek van 160 bladzijden is dan ongeveer 2,1 cm dik en weegt minder dan 1 kg: dat past. Boven ongeveer 180 bladzijden wordt het krap.
-  - Dit is dus de eigenlijke reden voor het maximum van ongeveer 160 bladzijden per boek. Meer dan dat wordt een tweede deel, dat ook door de brievenbus past.
+  - Met het gekozen maximum van 100 bladzijden zit elk boek ruim onder die grens. Elk deel past zelf door de brievenbus.
   - Na te vragen bij de drukker: de echte dikte per papiersoort, hoe zij verpakken, en of zij als brievenbuspakje versturen. Een drukker in het buitenland verstuurt mogelijk anders.
   - Bron: [PostNL, brievenbuspakje](https://www.postnl.nl/zakelijk/post-versturen/verzendopties/brievenbuspakje/?pst=ql-z-bbpakje), [PostNL, tarieven](https://www.postnl.nl/zakelijk/tarieven/).
 
