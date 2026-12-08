@@ -70,7 +70,7 @@ Afdrukken staat onderaan de inhoudspagina, als knop "Afdrukken of boek maken".
 - Je kiest wat erin komt: herinneringen met foto's, mensen, gedachten.
 - Wat een slotje heeft, blijft er standaard buiten. Je kunt het bewust aanvinken.
 - Twee uitgangen: zelf afdrukken als pdf, of een gedrukt boek bestellen. Het gedrukte boek is waar de app aan verdient.
-- Nog te kiezen: is de pdf gratis of betaald?
+- De pdf: gratis in een sobere versie (netjes, zonder kleuren en eigen opmaak); de versie met stickers, kleuren en eigen opmaak hoort bij het jaarabonnement (besluit 8 december 2026).
 
 ### Delen in gradaties en gedeelde herinneringen
 
@@ -155,7 +155,7 @@ Rekenvoorbeeld bij een jaarabonnement van € 12 (een voorbeeldprijs, geen beslu
 
 Bij € 5.000 vaste kosten per jaar (een aanname) zijn dat ongeveer 650 abonnees.
 
-Wat er in het jaarabonnement kan zitten (voorstel, nog niet besloten): back-up van foto's en stem, samen een dagboek met partner of familie, stemmen bewaren, het dagboek nalaten aan een naaste, alle extra's uit het winkeltje, en korting op het gedrukte boek. Niet in het abonnement: muntjes, meer wolkjes en alles rond toegankelijkheid. Besloten op 8 december 2026: foto's in hogere kwaliteit voor afdrukken horen erbij, zonder losse verkoop.
+Wat er in het jaarabonnement kan zitten (voorstel, nog niet besloten): back-up van foto's en stem, samen een dagboek met partner of familie, stemmen bewaren, het dagboek nalaten aan een naaste, alle extra's uit het winkeltje, en korting op het gedrukte boek. Niet in het abonnement: muntjes, meer wolkjes en alles rond toegankelijkheid. Besloten op 8 december 2026: foto's in hogere kwaliteit voor afdrukken horen erbij, zonder losse verkoop. Ook afdrukken in de eigen opmaak (stickers, kleuren, bijzondere bladzijden) hoort erbij.
 
 Besloten (eigenaar, 7 december 2026), voor het winkeltje:
 
@@ -173,7 +173,7 @@ Verdere ideeën voor het winkeltje (voorstel, nog niet besloten):
 
 - "Trakteer op een kopje thee": een vrijwillige bijdrage van bijvoorbeeld € 1, € 3 of € 5, zonder dat je er iets voor terugkrijgt. Past bij de theekopjes op het bankje.
 - Eén herinnering als gedrukte kaart of klein prentje, goedkoper dan een heel boek.
-- De pdf in hoge kwaliteit als losse aankoop, voor wie geen boek wil.
+- De pdf in hoge kwaliteit en in de eigen opmaak: vervallen als losse aankoop, hoort sinds 8 december 2026 bij het jaarabonnement.
 - Een boek of een jaarabonnement cadeau doen aan iemand anders.
 
 Bronnen: [opslag](https://sliplane.io/blog/cheap-object-storage-providers-europe), [opslag, vergelijking](https://www.nodion.com/en/blog/2611-european-s3-object-storage/), [spraak naar tekst, Google](https://cloud.google.com/speech-to-text/pricing?authuser=1), [spraak naar tekst, vergelijking](https://convertaudiototext.com/blog/speech-to-text-api-pricing-2026), [vertalen](https://chatscontrol.com/blog/translation-api-pricing-2026-deepl-google-azure), [appwinkels](https://payments-playbook.com/guides/app-store-fees), [appwinkels in de EU](https://blog.funnelfox.com/apple-app-store-fees-2026-eu-dma/), [e-mail](https://automationatlas.io/answers/postmark-pricing-explained-2026/), [beveiligingstest](https://www.stingrai.io/blog/mobile-app-penetration-testing-cost-2026), [AI-modellen](https://techsy.io/en/blog/llm-api-pricing-comparison), [AI-modellen, tabel](https://aitokencost.pages.dev/pricing/).
@@ -744,6 +744,7 @@ Wolkjes worden automatisch vertaald naar de taal van de lezer, zodat gedachten u
 - Besloten op 4 december 2026: "Loslaten als wolk" vanuit de tuin vraagt eerst om bevestiging.
 - Besloten op 4 december 2026: de instelling "De wind komt van" vervalt. Diepte is afstand; dat is genoeg.
 - Besloten op 4 december 2026: zelf afdrukken als pdf is gratis, in lagere resolutie en met het standaard lettertype en de standaard lijstjes. Het gedrukte boek is betaald, in hoge kwaliteit en in de eigen stijl.
+- Afdrukken en het abonnement (8 december 2026, besluit eigenaar): de gratis afdrukbare versie is netjes maar sober, zonder kleuren en zonder eigen opmaak. Afdrukken zoals het in de app staat, met stickers, bijzondere bladzijden, kleuren en eigen opmaak, valt onder het jaarabonnement. Nog te beslissen: geldt dat ook voor een besteld gedrukt boek (nu staat er dat dat per bestelling betaald is en in de eigen stijl), of is een los besteld boek altijd in de eigen stijl?
 - Besloten op 4 december 2026: bijzondere dagen herhalen standaard niet; 30 dagen om een verwijderd moment terug te halen is akkoord.
 
 ## Demo
