@@ -422,6 +422,7 @@ window.TEKST = {
     profielUitleg: 'Je profielfoto zie alleen jij, en de mensen met wie je zelf iets deelt.',
     lucht: 'De lucht', wind: 'De wind komt uit', windUitleg: 'Van wie je wolkjes ziet in de lucht', windKeuzes: { land: 'Mijn land', europa: 'Europa', wereld: 'Hele wereld' },
     wolkVan: 'Mijn wolkjes komen uit', wolkVanUitleg: 'Alleen je land telt mee, nooit een plaats. Niemand ziet het.', wolkVanNietUitleg: 'Je wolkjes tellen voor iedereen als "van ver weg".', wolkVanKeuzes: { land: 'Mijn land', niet: 'Niet delen' },
+    knopjeUitleg: 'De knop voor nieuwe wolkjes, links of rechts',
     geboortejaar: 'Geboortejaar',
     geboortejaarUitleg: 'Zo weet het dagboek waar een herinnering op je levenslijn hoort.',
     instellingen: 'Instellingen',
