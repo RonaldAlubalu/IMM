@@ -320,7 +320,7 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: /^Mijn wolkjes komen uit/ }).click();
     ok('wind: je land niet delen kan', (await page.getByRole('button', { name: /^Mijn wolkjes komen uit/ }).innerText()).includes('Niet delen'));
     await page.locator('[data-rol=menu]').getByRole('button', { name: /^Mijn wolkjes komen uit/ }).scrollIntoViewIfNeeded();
-    ok('wind: eigen kopje De lucht', await page.locator('[data-rol=menu] .kopje', { hasText: 'De lucht' }).count() === 1);
+    ok('menu: eigen kopje Lucht en geluid', await page.locator('[data-rol=menu] .kopje', { hasText: 'Lucht en geluid' }).count() === 1);
     await foto('9-wind');
     await page.getByRole('button', { name: /^Mijn wolkjes komen uit/ }).click();
     await page.getByRole('button', { name: /^Vertel wat je ervan vindt/ }).click();
