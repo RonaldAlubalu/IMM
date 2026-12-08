@@ -211,7 +211,8 @@ Omvang van het boek: hoeveel bladzijden, meerkosten en delen (voorstel van 8 dec
   - De app legt de herinneringen op volgorde van de levenslijn en vult een deel tot hooguit 100 bladzijden. De grens valt bij voorkeur tussen twee hoofdstukken (Kindertijd, Jeugd, daarna per tien jaar); past een hoofdstuk niet, dan tussen twee jaren. Nooit midden in een herinnering.
   - Elk deel krijgt de jaren en leeftijden op de omslag en de rug, bijvoorbeeld "Deel 1 · 1971 – 1991 · tot mijn twintigste".
   - De gebruiker ziet het voorstel vóór het bestellen (welke jaren in welk deel, bladzijden en prijs per deel) en kan de grens een hoofdstuk of jaar opschuiven.
-  - Wat geen jaar heeft: "Ergens vroeger" komt achterin het deel waar het volgens de gebruiker het best bij past, standaard het eerste. Mensen, gedachten en de tuin komen in het laatste deel, tenzij de gebruiker anders kiest.
+  - Wat geen jaar heeft: "Ergens vroeger" komt achterin het deel waar het volgens de gebruiker het best bij past, standaard het eerste.
+  - Mensen, gedachten en de tuin horen niet vanzelf in het laatste deel: ze kunnen op zichzelf staan (besluit eigenaar, 8 december 2026). De gebruiker kiest per onderdeel: in een deel naar keuze, of als eigen boekje. Een eigen boekje moet wel minstens 24 bladzijden hebben; is het korter, dan stelt de app voor het bij een deel te voegen of onderdelen samen te nemen.
   - Elk deel is een eigen boek met dezelfde omslag. Delen kunnen los of samen besteld worden. Voorstel: het tweede en volgende deel in dezelfde bestelling zonder basisprijs.
 - Zelf kiezen blijft altijd kunnen: per hoofdstuk, per periode of per onderdeel (herinneringen, mensen, gedachten, tuin). Iemand kan ook één hoofdstuk als klein boek bestellen, bijvoorbeeld als cadeau.
 - De prijs is nooit een verrassing: vóór het bestellen toont de app het aantal bladzijden en de prijs, en die tellen mee terwijl je onderdelen aan- of uitvinkt.
