@@ -486,3 +486,6 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 .kiesdier.gekozen{box-shadow:inset 0 0 0 3px var(--lei)}
 .profielknop{background:#fff;border-radius:16px;font-family:Nunito,sans-serif;font-size:16px;font-weight:700;margin-top:4px}
 .vanwie{width:30px;height:30px;margin:-5px 0;padding:3px;box-sizing:border-box;border-radius:50%;background:#fff;object-fit:contain;box-shadow:0 0 0 1.5px rgba(138,123,92,.5)}
+.profielwie{display:flex;flex-direction:column;min-width:0;flex:1 1 90px}
+.profielwie b{font-size:18px;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.profielwie small{font-size:15px;font-weight:600;opacity:.8}

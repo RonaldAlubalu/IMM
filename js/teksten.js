@@ -416,6 +416,7 @@ window.TEKST = {
     account: 'Jouw account',
     accountUitleg: 'Inloggen gaat met je e-mailadres en een code, zonder wachtwoord. Je blijft 30 dagen ingelogd. In deze demo hoeft dat niet.',
     profielKies: 'Kies een profielfoto', profielWijzig: 'Wijzig profiel', profielTitel: 'Je profiel',
+    profielGeenNaam: 'Nog geen naam', profielGeboren: 'Geboren in {jaar}',
     profielFoto: 'Kies een foto', profielAnder: 'Andere foto', profielWeg: 'Weghalen', profielDier: 'Of kies een plaatje',
     profielUitleg: 'Je profielfoto zie alleen jij, en de mensen met wie je zelf iets deelt.',
     geboortejaar: 'Geboortejaar',

@@ -297,7 +297,7 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     // Testversie: een reactie schrijven; er wordt niets vanzelf verstuurd
     await page.getByRole('button', { name: 'Menu en account' }).click();
     // Profiel: eerst "Kies een profielfoto", daarna "Wijzig profiel"; een eigen foto of een plaatje, ook uit de setjes
-    await page.getByRole('button', { name: 'Kies een profielfoto' }).click();
+    await page.getByRole('button', { name: 'Wijzig profiel' }).click();
     await page.locator('#gprofiel').setInputFiles(path.join(__dirname, '..', 'assets', 'tuin', 'bloem.png'));
     await page.locator('[data-rol=profiel] .profielrond img').waitFor();
     ok('profiel: eigen foto, ook op de menuknop', await page.locator('#menuknop img.profiel').count() === 1 && await page.getByRole('button', { name: 'Weghalen' }).count() === 1);
@@ -306,8 +306,9 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: 'lammetje', exact: true }).click();
     await page.getByRole('button', { name: 'uil', exact: true }).click();
     ok('profiel: een plaatje in plaats van een foto', await page.locator('#menuknop img.profiel.diertje').getAttribute('src').then((u) => u.endsWith('uil.png')) && await page.locator('.kiesdier.gekozen').count() === 1);
+    await page.locator('#gnaam').fill('Ronald');
     await page.locator('[data-rol=profiel]').getByRole('button', { name: 'Sluiten' }).click();
-    ok('profiel: bij je account staat nu alleen "Wijzig profiel"', await page.getByRole('button', { name: 'Wijzig profiel' }).count() === 1 && await page.locator('[data-rol=menu] .kiesdier').count() === 0);
+    ok('profiel: bij je account staan je plaatje, je naam en "Wijzig profiel"', await page.getByRole('button', { name: 'Wijzig profiel' }).count() === 1 && await page.locator('[data-rol=menu] .kiesdier, [data-rol=menu] #gnaam').count() === 0 && (await page.locator('.profielwie').innerText()).includes('Ronald'));
     await foto('9-profiel-menu');
     await page.getByRole('button', { name: /^Vertel wat je ervan vindt/ }).click();
     await page.getByRole('button', { name: 'Versturen' }).click();
