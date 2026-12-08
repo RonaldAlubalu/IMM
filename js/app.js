@@ -1413,7 +1413,14 @@
       kop(T.afdruk.titel, T.vast.terug, function () { S.sprong = 'inhoud'; teken(true); }),
       h('span', { class: 'lopend', style: 'color:var(--bruin)' }, T.afdruk.uitleg),
       rij(T.afdruk.herinneringen, 'h'), rij(T.afdruk.mensen, 'm'), rij(T.afdruk.gedachten, 'g'), rij(T.afdruk.slot, 's'),
-      h('button', { class: 'groteknop warm', style: 'margin-top:8px', onclick: function () { S.afdrukBericht = T.afdruk.pdfDemo; teken(); } }, T.afdruk.pdf, h('small', null, T.afdruk.pdfUitleg)),
+      h('span', { class: 'kopje', style: 'margin-top:8px' }, T.afdruk.kies),
+      h('div', { class: 'afdrukkeuze' }, ['sober', 'opmaak'].map(function (k) {
+        var aan = (S.afdrukSoort || 'sober') === k;
+        return h('button', { class: 'keuze drukproef' + (aan ? ' gekozen' : ''), 'aria-pressed': aan ? 'true' : 'false', onclick: function () { G.fx('tik'); S.afdrukSoort = k; S.afdrukBericht = ''; teken(); } },
+          h('span', { class: 'vel' }, h('img', { src: A + 'boek/voorbeeld-' + k + '.jpg', alt: T.afdruk[k + 'Alt'] })), h('b', null, T.afdruk[k]), h('small', null, T.afdruk[k + 'Prijs']));
+      })),
+      h('p', { class: 'klein' }, T.afdruk[(S.afdrukSoort || 'sober') + 'Uitleg']),
+      h('button', { class: 'groteknop warm', onclick: function () { S.afdrukBericht = S.afdrukSoort === 'opmaak' ? T.afdruk.opmaakDemo : T.afdruk.pdfDemo; teken(); } }, S.afdrukSoort === 'opmaak' ? T.afdruk.opmaakKnop : T.afdruk.pdf),
       h('button', { class: 'groteknop', style: 'border:2px solid var(--warm);background:#fff;color:var(--warm)', onclick: function () { S.afdrukBericht = T.afdruk.boekDemo; teken(); } }, T.afdruk.boek, h('small', null, T.afdruk.boekUitleg)),
       h('span', { class: 'uitleg', role: 'status', style: 'min-height:24px;font-weight:700;color:var(--lei-donker)' }, S.afdrukBericht));
   }

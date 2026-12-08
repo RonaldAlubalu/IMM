@@ -745,6 +745,7 @@ Wolkjes worden automatisch vertaald naar de taal van de lezer, zodat gedachten u
 - Besloten op 4 december 2026: de instelling "De wind komt van" vervalt. Diepte is afstand; dat is genoeg.
 - Besloten op 4 december 2026: zelf afdrukken als pdf is gratis, in lagere resolutie en met het standaard lettertype en de standaard lijstjes. Het gedrukte boek is betaald, in hoge kwaliteit en in de eigen stijl.
 - Afdrukken en het abonnement (8 december 2026, besluit eigenaar): de gratis afdrukbare versie is netjes maar sober, zonder kleuren en zonder eigen opmaak. Afdrukken zoals het in de app staat, met stickers, bijzondere bladzijden, kleuren en eigen opmaak, valt onder het jaarabonnement. Nog te beslissen: geldt dat ook voor een besteld gedrukt boek (nu staat er dat dat per bestelling betaald is en in de eigen stijl), of is een los besteld boek altijd in de eigen stijl?
+- Eerst zien, dan kiezen (8 december 2026, besluit eigenaar): op het moment dat iemand kiest hoe er afgedrukt wordt, laat de app beide versies naast elkaar zien: de sobere gratis afdruk en de afdruk in eigen opmaak (bij het abonnement). Zo gebouwd in de demo, in het scherm Afdrukken. De voorbeelden staan ook als pdf in `docs/voorbeeld-boek/` (`voorbeeld-gratis-afdruk.pdf` en `voorbeeld-boek.pdf`).
 - Besloten op 4 december 2026: bijzondere dagen herhalen standaard niet; 30 dagen om een verwijderd moment terug te halen is akkoord.
 
 ## Demo

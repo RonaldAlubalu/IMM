@@ -294,6 +294,18 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     ok('vraag: nog iets vertellen opent het schrijfvel met de vraag', await page.locator('[data-rol=kies], .vel').getByText('Wat was je eerste fiets?').first().isVisible());
     await page.getByRole('button', { name: 'Annuleren' }).click();
     await page.getByRole('button', { name: 'Sluiten' }).click();
+    // Afdrukken: eerst zien wat je krijgt, sober (gratis) naast je eigen opmaak (bij het abonnement)
+    await page.getByRole('button', { name: 'Dagboek', exact: true }).click();
+    await page.getByRole('button', { name: 'Inhoud' }).click();
+    await page.getByRole('button', { name: /Afdrukken of boek maken/ }).click();
+    await page.waitForFunction(() => [...document.querySelectorAll('.drukproef img')].every((i) => i.complete));
+    ok('afdrukken: twee voorbeelden naast elkaar, sober staat gekozen', await page.locator('.drukproef img').evaluateAll((l) => l.length === 2 && l.every((i) => i.naturalWidth > 0)) && (await page.locator('.drukproef.gekozen').innerText()).includes('gratis'));
+    await page.getByRole('button', { name: /Zoals in de app/ }).click();
+    ok('afdrukken: eigen opmaak hoort bij het abonnement, met de melding over grote foto\'s', await tekst('nadat je het abonnement hebt afgesloten').isVisible() && await page.getByRole('button', { name: 'Afdrukken in mijn eigen opmaak' }).count() === 1);
+    await foto('9-afdrukken');
+    await page.locator('[data-rol=afdruk]').getByRole('button', { name: 'Terug' }).click();
+    await page.locator('[data-rol=inhoud]').getByRole('button', { name: 'Terug', exact: true }).first().click();
+    await page.getByRole('button', { name: 'Sluiten' }).click();
     // Testversie: een reactie schrijven; er wordt niets vanzelf verstuurd
     await page.getByRole('button', { name: 'Menu en account' }).click();
     // Profiel: eerst "Kies een profielfoto", daarna "Wijzig profiel"; een eigen foto of een plaatje, ook uit de setjes

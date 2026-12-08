@@ -491,3 +491,11 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 .profielwie small{font-size:15px;font-weight:600;opacity:.8}
 .vanwierij{display:flex;align-items:center;gap:10px;flex-shrink:0;font-family:Lora,Georgia,serif;font-size:20px;font-weight:600;color:var(--lei-donker)}
 .profielrond.klein{width:44px;height:44px}
+
+/* Afdrukken: eerst zien wat je krijgt, sober (gratis) naast je eigen opmaak (abonnement) */
+.afdrukkeuze{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex-shrink:0}
+.keuze.drukproef{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px 12px;min-height:0}
+.drukproef .vel{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1/1.42;padding:0;background:none;box-shadow:none;border-radius:0}
+.drukproef .vel img{max-width:100%;max-height:100%;box-shadow:0 2px 8px rgba(60,50,30,.3);border-radius:3px}
+.drukproef b{font-size:16px;font-weight:700}
+.drukproef small{font-size:13px;font-weight:700;opacity:.75}
