@@ -1450,10 +1450,6 @@
         h('label', { class: 'veld', for: 'gjaar', style: 'margin-top:6px' }, T.menu.geboortejaar),
         veld(P, 'geboorte', { id: 'gjaar', inputMode: 'numeric', maxLength: 4, placeholder: T.bewaar.geborenPlek, style: 'height:52px', na: function (e) { P.geboorte = e.target.value = e.target.value.replace(/[^0-9]/g, ''); bewaar(); } }),
         h('span', { class: 'klein' }, T.menu.geboortejaarUitleg)),
-      h('span', { class: 'kopje' }, T.weer.kop),
-      h('div', { class: 'twee' }, T.weer.keuzes.map(function (w) {
-        return h('button', { class: 'weerknop' + (S.weer === w.soort ? ' gekozen' : ''), 'aria-pressed': S.weer === w.soort ? 'true' : 'false', onclick: function () { beginWeer(w.soort); } }, w.naam, h('small', null, w.uitleg));
-      })),
       rij(T.test.knop, T.test.knopUitleg, '›', function () { G.fx('tik'); S.menu = false; S.mening = { tekst: '' }; teken(true); }),
       rij(T.adem.knop, T.adem.hint, '›', beginAdem),
       rij(T.winkel.titel, T.winkel.kort, '›', function () { G.fx('tik'); S.menu = false; S.winkel = true; teken(true); }),
@@ -1471,6 +1467,10 @@
       rij(T.menu.proef, T.menu.proefUitleg, S.proef ? T.menu.proefAan : T.menu.proefUit, function () { S.proef = !S.proef; S.klap = {}; teken(); }),
       rij(T.menu.jaar, T.menu.jaarUitleg, T.menu.jaarKeuzes[S.jaar || 'kalender'], function () { S.jaar = jaren[(jaren.indexOf(S.jaar || 'kalender') + 1) % 4]; zetJaargetij(); teken(); }),
       rij(T.menu.diertje, T.menu.diertjeUitleg, T.tuin[S.gast], function () { S.gast = gasten[(gasten.indexOf(S.gast) + 1) % 3]; zetDieren(); teken(); }),
+      h('span', { class: 'kopje' }, T.weer.kop),
+      h('div', { class: 'twee' }, T.weer.keuzes.map(function (w) {
+        return h('button', { class: 'weerknop' + (S.weer === w.soort ? ' gekozen' : ''), 'aria-pressed': S.weer === w.soort ? 'true' : 'false', onclick: function () { beginWeer(w.soort); } }, w.naam, h('small', null, w.uitleg));
+      })),
       S.opnieuw ? h('div', { class: 'kaart', style: 'gap:10px' },
         h('span', { class: 'lopend' }, T.menu.opnieuwVraag),
         h('button', { class: 'groteknop', style: 'background:#8A2A25;color:#fff', onclick: function () { try { localStorage.removeItem(SLEUTEL); } catch (e) {} location.reload(); } }, T.menu.opnieuwJa),
