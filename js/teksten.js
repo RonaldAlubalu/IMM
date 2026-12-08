@@ -413,7 +413,7 @@ window.TEKST = {
     pdf: 'Sober afdrukken als pdf', opmaakKnop: 'Afdrukken in mijn eigen opmaak',
     opmaakDemo: 'In de echte app hoort dit bij het jaarabonnement. In deze demo gebeurt er nog niets.',
     boek: 'Bestel een gedrukt boek',
-    boekUitleg: 'Hoge kwaliteit, in je eigen stijl',
+    boekUitleg: 'In je eigen opmaak · met abonnement met korting',
     pdfDemo: 'In de echte app krijg je nu een pdf om zelf af te drukken. In deze demo gebeurt er nog niets.',
     boekDemo: 'In de echte app kies je nu een omslag en bestel je het boek. In deze demo gebeurt er nog niets.'
   },

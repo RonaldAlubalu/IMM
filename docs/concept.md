@@ -155,7 +155,7 @@ Rekenvoorbeeld bij een jaarabonnement van € 12 (een voorbeeldprijs, geen beslu
 
 Bij € 5.000 vaste kosten per jaar (een aanname) zijn dat ongeveer 650 abonnees.
 
-Wat er in het jaarabonnement kan zitten (voorstel, nog niet besloten): back-up van foto's en stem, samen een dagboek met partner of familie, stemmen bewaren, het dagboek nalaten aan een naaste, alle extra's uit het winkeltje, en korting op het gedrukte boek. Niet in het abonnement: muntjes, meer wolkjes en alles rond toegankelijkheid. Besloten op 8 december 2026: foto's in hogere kwaliteit voor afdrukken horen erbij, zonder losse verkoop. Ook afdrukken in de eigen opmaak (stickers, kleuren, bijzondere bladzijden) hoort erbij.
+Wat er in het jaarabonnement kan zitten (voorstel, nog niet besloten): back-up van foto's en stem, samen een dagboek met partner of familie, stemmen bewaren, het dagboek nalaten aan een naaste, alle extra's uit het winkeltje, en korting op het gedrukte boek. Niet in het abonnement: muntjes, meer wolkjes en alles rond toegankelijkheid. Besloten op 8 december 2026: foto's in hogere kwaliteit voor afdrukken horen erbij, zonder losse verkoop. Ook afdrukken in de eigen opmaak (stickers, kleuren, bijzondere bladzijden) hoort erbij. Abonnees krijgen korting op het luxe gedrukte boek.
 
 Besloten (eigenaar, 7 december 2026), voor het winkeltje:
 
@@ -744,7 +744,11 @@ Wolkjes worden automatisch vertaald naar de taal van de lezer, zodat gedachten u
 - Besloten op 4 december 2026: "Loslaten als wolk" vanuit de tuin vraagt eerst om bevestiging.
 - Besloten op 4 december 2026: de instelling "De wind komt van" vervalt. Diepte is afstand; dat is genoeg.
 - Besloten op 4 december 2026: zelf afdrukken als pdf is gratis, in lagere resolutie en met het standaard lettertype en de standaard lijstjes. Het gedrukte boek is betaald, in hoge kwaliteit en in de eigen stijl.
-- Afdrukken en het abonnement (8 december 2026, besluit eigenaar): de gratis afdrukbare versie is netjes maar sober, zonder kleuren en zonder eigen opmaak. Afdrukken zoals het in de app staat, met stickers, bijzondere bladzijden, kleuren en eigen opmaak, valt onder het jaarabonnement. Nog te beslissen: geldt dat ook voor een besteld gedrukt boek (nu staat er dat dat per bestelling betaald is en in de eigen stijl), of is een los besteld boek altijd in de eigen stijl?
+- Afdrukken en het abonnement (8 december 2026, besluit eigenaar), drie vormen:
+  - De standaardversie zonder opmaak: gratis te downloaden en zelf te printen. Netjes, maar zonder kleuren en eigen opmaak.
+  - Het luxe gedrukte boek, met alle opmaak die in de digitale versie is gemaakt (stickers, bijzondere bladzijden, kleuren, lijstjes): iedereen kan het bestellen. Zonder abonnement tegen de gewone prijs, met abonnement met korting.
+  - Zelf afdrukken in de eigen opmaak (als pdf) hoort bij het jaarabonnement, net als de grote foto's.
+  - Nog te beslissen: hoe hoog de korting is.
 - Eerst zien, dan kiezen (8 december 2026, besluit eigenaar): op het moment dat iemand kiest hoe er afgedrukt wordt, laat de app beide versies naast elkaar zien: de sobere gratis afdruk en de afdruk in eigen opmaak (bij het abonnement). Zo gebouwd in de demo, in het scherm Afdrukken. De voorbeelden staan ook als pdf in `docs/voorbeeld-boek/` (`voorbeeld-gratis-afdruk.pdf` en `voorbeeld-boek.pdf`).
 - Besloten op 4 december 2026: bijzondere dagen herhalen standaard niet; 30 dagen om een verwijderd moment terug te halen is akkoord.
 
