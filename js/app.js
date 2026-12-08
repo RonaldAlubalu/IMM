@@ -62,7 +62,7 @@
 
   /* ---------- Wat bewaard blijft (in de browser) ---------- */
   var SLEUTEL = 'imm-demo-1';
-  var P = { daden: [], stijl: { lijst: 'wit', letter: 'rond', papier: 'creme', omslag: 'rood', randje: 'uit' }, stickers: {}, naam: '', lint: '', munten: 12, welkom: true, groot: false, geluid: false, links: false, openOp: 'lucht', geboorte: '', momenten: [], wijzig: {}, weg: {}, laatstWeg: '', begraven: {}, planten: [], plantWeg: {}, gedachten: null, mensen: null, wolken: [], dag: '', volg: 1, pin: '1234', delen: {}, inkomend: { staat: 'vraag', mijn: '' }, versie: 2 };
+  var P = { daden: [], stijl: { lijst: 'wit', letter: 'rond', papier: 'creme', omslag: 'rood', randje: 'uit' }, stickers: {}, naam: '', lint: '', munten: 12, welkom: true, groot: false, geluid: false, links: false, openOp: 'lucht', geboorte: '', profiel: '', momenten: [], wijzig: {}, weg: {}, laatstWeg: '', begraven: {}, planten: [], plantWeg: {}, gedachten: null, mensen: null, wolken: [], dag: '', volg: 1, pin: '1234', delen: {}, inkomend: { staat: 'vraag', mijn: '' }, versie: 2 };
   try { var oud = JSON.parse(localStorage.getItem(SLEUTEL) || '{}'); for (var k in oud) P[k] = oud[k]; } catch (e) {}
   if (!P.gedachten) P.gedachten = V.gedachten.slice();
   if (!P.mensen) P.mensen = V.mensen.slice();
@@ -666,6 +666,27 @@
     if (S.f.tekst.trim()) return true;
     S.fout = T.schrijf.eerstIets; teken(); return false;
   }
+  /* Profielfoto: klein en vierkant (uit het midden gesneden), blijft op dit toestel */
+  function leesProfiel(bestand, klaar) {
+    var r = new FileReader();
+    r.onload = function () {
+      var i = new Image();
+      i.onload = function () {
+        var z = Math.min(i.width, i.height), c = document.createElement('canvas'); c.width = c.height = 240;
+        c.getContext('2d').drawImage(i, (i.width - z) / 2, (i.height - z) / 2, z, z, 0, 0, 240, 240);
+        klaar(c.toDataURL('image/jpeg', 0.85));
+      };
+      i.src = r.result;
+    };
+    r.readAsDataURL(bestand);
+  }
+  var PROFIELDIER = ['robin', 'konijn', 'vlinder', 'uil', 'zon', 'ster', 'bloem', 'boom'];
+  function profielBeeld(maat) {
+    if (!P.profiel) return ic('mens', maat);
+    var st = P.profiel.indexOf('sticker:') === 0;
+    return h('img', { class: 'profiel' + (st ? ' diertje' : ''), src: st ? A + STICKER[P.profiel.slice(8)] + '.png' : P.profiel, alt: '' });
+  }
+  function zetMenuknop() { var k = document.getElementById('menuknop'); if (k) zet(k, [profielBeeld(26)]); }
   var MAXFOTO = 3; // bewust weinig: alleen de bijzondere foto's, zoals in een fotoboek
   function leesFoto(bestand, klaar) {
     var r = new FileReader();
@@ -1445,6 +1466,17 @@
       h('div', { class: 'kaart zand', style: 'gap:4px' },
         h('strong', null, T.menu.account),
         h('span', { style: 'font-size:16px;line-height:22px;font-weight:600' }, T.menu.accountUitleg),
+        h('div', { class: 'profielrij' },
+          h('span', { class: 'profielrond', 'aria-hidden': 'true' }, profielBeeld(30)),
+          h('label', { class: 'fotoknop', style: 'flex-grow:0' }, P.profiel && P.profiel.indexOf('sticker:') ? T.menu.profielAnder : T.menu.profielKies,
+            h('input', { id: 'gprofiel', type: 'file', accept: 'image/*', class: 'verborgen', onchange: function (e) { var b = e.target.files && e.target.files[0]; if (b) leesProfiel(b, function (u) { P.profiel = u; if (!bewaar()) { P.profiel = ''; bewaar(); bericht(T.bewaar.vol); } zetMenuknop(); teken(); }); } })),
+          P.profiel && h('button', { class: 'tekstknop', onclick: function () { G.fx('tik'); P.profiel = ''; bewaar(); zetMenuknop(); teken(); } }, T.menu.profielWeg)),
+        h('span', { class: 'veld', style: 'margin-top:4px' }, T.menu.profielDier),
+        h('div', { class: 'profieldieren' }, PROFIELDIER.map(function (k) {
+          var aan = P.profiel === 'sticker:' + k;
+          return h('button', { class: 'kiesdier' + (aan ? ' gekozen' : ''), 'aria-label': T.winkel.stickerNaam[k], 'aria-pressed': aan ? 'true' : 'false', onclick: function () { G.fx('tik'); P.profiel = 'sticker:' + k; bewaar(); zetMenuknop(); teken(); } }, h('img', { src: A + STICKER[k] + '.png', alt: '' }));
+        })),
+        h('span', { class: 'klein' }, T.menu.profielUitleg),
         h('label', { class: 'veld', for: 'gnaam', style: 'margin-top:6px' }, T.omslag.naamVeld),
         veld(P, 'naam', { id: 'gnaam', maxLength: 30, style: 'height:52px', na: function () { bewaar(); } }),
         h('label', { class: 'veld', for: 'gjaar', style: 'margin-top:6px' }, T.menu.geboortejaar),
@@ -1641,7 +1673,7 @@
     el.scherm.appendChild(el.bries = h('div', { id: 'bries', 'aria-hidden': 'true' }));
     el.scherm.appendChild(h('div', { id: 'boven' },
       h('div', { id: 'munten', class: 'zacht', role: 'status', 'aria-label': T.vast.muntjes }, h('img', { src: A + 'iconen/munt.png', alt: '' }), el.muntTal = h('span')),
-      h('button', { id: 'menuknop', class: 'zacht', 'aria-label': T.vast.menu, onclick: function () { G.fx('tik'); S.menu = true; teken(true); } }, ic('mens', 26))));
+      h('button', { id: 'menuknop', class: 'zacht', 'aria-label': T.vast.menu, onclick: function () { G.fx('tik'); S.menu = true; teken(true); } }, profielBeeld(26))));
     el.scherm.appendChild(el.wind = h('button', { id: 'wind', class: 'zacht', 'aria-label': T.vast.wind, onclick: function () { vlaag(1); } }, ic('wind', 28), h('img', { src: A + 'iconen/munt.png', alt: '' })));
     el.scherm.appendChild(el.stormknop = h('button', { id: 'stormknop', 'aria-label': T.vast.blaasStorm, onclick: blaasStorm }, ic('wind', 34)));
     el.scherm.appendChild(el.flits = h('div', { class: 'flits', 'aria-hidden': 'true' }));

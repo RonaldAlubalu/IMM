@@ -415,6 +415,8 @@ window.TEKST = {
     titel: 'Menu',
     account: 'Jouw account',
     accountUitleg: 'Inloggen gaat met je e-mailadres en een code, zonder wachtwoord. Je blijft 30 dagen ingelogd. In deze demo hoeft dat niet.',
+    profielKies: 'Kies een foto', profielAnder: 'Andere foto', profielWeg: 'Weghalen', profielDier: 'Of kies een plaatje uit de tuin',
+    profielUitleg: 'Je profielfoto zie alleen jij, en de mensen met wie je zelf iets deelt.',
     geboortejaar: 'Geboortejaar',
     geboortejaarUitleg: 'Zo weet het dagboek waar een herinnering op je levenslijn hoort.',
     instellingen: 'Instellingen',

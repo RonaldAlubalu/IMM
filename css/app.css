@@ -472,3 +472,15 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 .testkaart ul,.testvragen{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:16px;line-height:1.4;color:var(--lei)}
 .testvragen{font-size:17px;flex-shrink:0}
 #mening{width:100%;box-sizing:border-box;flex-shrink:0;padding:12px 14px;border:2px solid #8A7B5C;border-radius:16px;background:#fff;font:inherit;font-size:17px;color:var(--lei);resize:vertical}
+
+/* Profielfoto bij je account en op de menuknop */
+.profielrij{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+.profielrond{width:64px;height:64px;border-radius:50%;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--lei);box-shadow:0 0 0 2px rgba(138,123,92,.55)}
+.profielrond img{width:100%;height:100%;object-fit:cover}
+#menuknop img.profiel{width:42px;height:42px;border-radius:50%;object-fit:cover}
+#menuknop img.profiel.diertje{width:38px;height:38px;border-radius:0;object-fit:contain}
+.profielrond img.diertje{width:78%;height:78%;object-fit:contain}
+.profieldieren{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kiesdier{min-height:60px;padding:6px;border:0;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center}
+.kiesdier img{width:44px;height:44px;object-fit:contain}
+.kiesdier.gekozen{box-shadow:inset 0 0 0 3px var(--lei)}

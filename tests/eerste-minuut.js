@@ -296,6 +296,14 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: 'Sluiten' }).click();
     // Testversie: een reactie schrijven; er wordt niets vanzelf verstuurd
     await page.getByRole('button', { name: 'Menu en account' }).click();
+    // Profielfoto kiezen bij je account: staat daarna ook op de menuknop, en blijft na herladen
+    await page.locator('#gprofiel').setInputFiles(path.join(__dirname, '..', 'assets', 'tuin', 'bloem.png'));
+    await page.locator('.profielrond img').waitFor();
+    ok('profielfoto: bij je account en op de menuknop', await page.locator('#menuknop img.profiel').count() === 1 && await page.getByRole('button', { name: 'Weghalen' }).count() === 1);
+    await foto('9-profielfoto');
+    await page.getByRole('button', { name: 'uil', exact: true }).click();
+    ok('profielfoto: een diertje kiezen in plaats van een foto', await page.locator('#menuknop img.profiel.diertje').getAttribute('src').then((u) => u.endsWith('uil.png')) && await page.locator('.kiesdier.gekozen').count() === 1);
+    await foto('9-profieldier');
     await page.getByRole('button', { name: /^Vertel wat je ervan vindt/ }).click();
     await page.getByRole('button', { name: 'Versturen' }).click();
     ok('reactie: leeg versturen kan niet', await page.locator('[data-rol=mening]').count() === 1);
