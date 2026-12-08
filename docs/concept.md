@@ -516,6 +516,21 @@ Besluit eigenaar, 8 december 2026: foto's hoeven niet op volledig formaat. Verkl
 - De profielfoto is een klein vierkant plaatje.
 - Per bladzijde blijft het aantal foto's beperkt (nu drie), zoals in een fotoboek.
 
+### Makkelijk te verhuizen
+
+Eis van de eigenaar (8 december 2026): de app moet zonder problemen weg kunnen bij TransIP en naar een andere hostingpartij. Daar houden we bij het bouwen zo rekening mee:
+
+- Alleen standaardonderdelen die elke hostingpartij biedt: een gewone Linux-server, een gangbare open database (voorstel: PostgreSQL) en bestandsopslag met een standaardkoppeling. Geen diensten die alleen bij één aanbieder bestaan.
+- De hele installatie staat als script in de repo. Een nieuwe server opzetten is dan het script draaien, niet handwerk uit het hoofd.
+- De app draait in vaste pakketten (containers), zodat hij overal hetzelfde werkt.
+- Instellingen en sleutels staan los van de code, per server in te vullen. Nooit in de repo.
+- De eigen domeinnaam wijst naar de server. Verhuizen is voor gebruikers onzichtbaar: alleen de verwijzing van de domeinnaam verandert. De domeinnaam staat bij voorkeur los van de hostingpartij geregistreerd.
+- Back-ups zijn versleuteld en staan ook buiten de hostingpartij, zodat een verhuizing of een storing nooit van één partij afhangt.
+- Het terugzetten van een back-up op een lege server wordt geoefend, minstens één keer voor de start en daarna geregeld. Dat is tegelijk de proef voor een verhuizing.
+- Verhuizen in stappen: nieuwe server opzetten, gegevens kopiëren, controleren, kort stilzetten voor de laatste gegevens, domeinnaam omzetten. De oude server blijft nog even staan als terugvaloptie.
+- De AI-dienst voor moderatie en vertalen zit achter één eigen tussenlaag, zodat ook die aanbieder te wisselen is.
+- De nieuwe partij moet ook in de EU staan.
+
 ### Waar groei het meest kost
 
 1. Moderatie. Elk wolkje wordt gecontroleerd; een automatische controle doet het eerste werk, meldingen vragen mensen. Dit groeit mee met het aantal wolkjes en is de grootste kostenpost.
@@ -695,6 +710,7 @@ Wolkjes worden automatisch vertaald naar de taal van de lezer, zodat gedachten u
 - De wind en je land (8 december 2026): geen locatie via de telefoon, nooit gps. Twee instellingen in het menu: "Waar de wind vandaan komt" (mijn land, Europa of de hele wereld; bepaalt van wie je wolkjes ziet) en "Waar mijn wolkjes vandaan komen" (mijn land of niet delen; bij niet delen telt je wolkje voor iedereen als van ver weg). Alleen het land telt, nooit een plaats, en niemand ziet het.
 - Techniek en groei (8 december 2026): er is een hoofdstuk "Techniek van de echte app" als voorstel. Besluit eigenaar: foto's worden op het toestel verkleind en gecomprimeerd, niet op volledig formaat bewaard.
 - Server (8 december 2026, besluit eigenaar): deze app krijgt een eigen VPS bij TransIP. Alle diensten staan altijd op een aparte server.
+- Verhuisbaar (8 december 2026, eis eigenaar): de app moet zonder problemen naar een andere hostingpartij kunnen. Uitwerking in "Techniek van de echte app", onder "Makkelijk te verhuizen".
 - Idee van de eigenaar (8 december 2026, nog niet besloten): met een abonnement is alles in het winkeltje open. Aandachtspunten: wat je los hebt gekocht blijft altijd van jou; stopt het abonnement, dan blijft je dagboek zoals het is, maar kun je geen nieuwe extra's meer kiezen; setjes die al gekozen of geplakt zijn verdwijnen nooit van een bladzijde.
 - Bladzijden in het dagboek (5 december 2026): vijf sjablonen (Verhaal, Foto groot, Plakboek, Brief, Speciale dag). Het dagboek kiest zelf wat past; bij Wijzigen kun je het omzetten. De bladzijde heeft een zachte papierstructuur.
 - Ademmoment (5 december 2026): zit nu al in de demo. Een wolkje ademt met zachte golven; het start via de zon of de maan en via het menu, waar ook de hint staat. Eén regel uitleg vervaagt na een paar tellen; verder zonder tekst of stem.
