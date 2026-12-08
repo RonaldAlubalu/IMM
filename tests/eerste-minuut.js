@@ -300,7 +300,7 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: /^Hout/ }).click();
     await page.getByRole('button', { name: /^Groen/ }).last().click();
     ok('winkeltje: zeven omslagen met een plaatje', await page.locator('[data-rol=winkel] img.boekje').count() === 7);
-    ok('winkeltje: het dagboek op het bankje krijgt de gekozen omslag', (await page.locator('#boek img').getAttribute('src')).endsWith('dagboek-groen.png'));
+    ok('winkeltje: het dagboek op het bankje krijgt de gekozen omslag', (await page.locator('#boek img').getAttribute('src')).endsWith('dagboek-groen.png') && await page.locator('#boek img.sierboek').count() === 1);
     // Een ander landschap: lucht en tuin wisselen, ook 's nachts
     await page.getByRole('button', { name: /^Polder/ }).click();
     ok('winkeltje: landschap eerst bekijken, nog niet gekozen', await page.locator('[data-rol=landproef] .landproef img').count() === 2 && await page.locator('#wereld').evaluate((w) => ![...w.querySelectorAll('img.tegel')].some((i) => (i.getAttribute('src') || '').includes('polder'))));

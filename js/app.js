@@ -502,7 +502,7 @@
   }
   function bouwTuin(nieuwePlant) {
     var t = el.tuin; t.textContent = '';
-    t.appendChild(h('button', { id: 'boek', class: 'kaal', 'aria-label': T.tuin.dagboekOpen, onclick: openDagboek }, h('span'), h('img', { src: boekPlaatje(P.stijl.omslag), alt: '' })));
+    t.appendChild(h('button', { id: 'boek', class: 'kaal', 'aria-label': T.tuin.dagboekOpen, onclick: openDagboek }, h('span'), h('img', { src: boekPlaatje(P.stijl.omslag), class: P.stijl.omslag && P.stijl.omslag !== 'rood' ? 'sierboek' : '', alt: '' })));
     t.appendChild(h('button', { id: 'schep', class: 'kaal', 'aria-label': T.tuin.schep, onclick: function () { G.fx('schep'); beginSchrijven('plekje'); } }, h('span'), h('img', { src: A + 'tuin/schepplat.png', alt: '' })));
     planten().forEach(function (p) {
       t.appendChild(h('button', { class: 'kaal plant', 'aria-label': p.bordje || T.tuin.plant, style: 'left:' + p.left + 'px;top:' + p.top + 'px;' + (p.id === nieuwePlant ? 'animation:pop 1s ease-out both' : ''), onclick: function () { G.fx('schep'); S.opgegraven = p; S.losZeker = false; teken(true); } },
