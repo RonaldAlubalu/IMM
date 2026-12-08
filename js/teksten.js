@@ -35,7 +35,7 @@ window.TEKST = {
     papier: { naam: 'Kleur van het papier', keuzes: [['creme', 'Crème', '#FFFCF3', true], ['roze', 'Roze', '#FBE9E6'], ['blauw', 'Blauw', '#E6EEF8'], ['groen', 'Groen', '#E8F1E2']] },
     letter: { naam: 'Lettertype van je bladzijden', keuzes: [['rond', 'Rond', '', true], ['klassiek', 'Klassiek', '']] },
     lijst: { naam: 'Lijstje om je foto\'s', keuzes: [['wit', 'Wit randje', '#FFFFFF', true], ['hout', 'Hout', '#B08456'], ['instant', 'Instantfoto', '#FFFFFF'], ['goud', 'Goudkleurig', '#D9BC6C']] },
-    omslag: { naam: 'Kleur van de omslag', keuzes: [['rood', 'Rood', '#A8322C', true], ['blauw', 'Blauw', '#2F4A6B'], ['groen', 'Groen', '#3F6B4F'], ['oker', 'Oker', '#A9772B']] },
+    omslag: { naam: 'Omslag van je dagboek', keuzes: [['rood', 'Rood', '#A8322C', true], ['groen', 'Groen met eikenblad', '#3F6B4F'], ['blauw', 'Blauw met sterren', '#2F3566'], ['sier', 'Rood met goud', '#B4512F'], ['roze', 'Roze met bloemen', '#B0566B'], ['oker', 'Oker met levensboom', '#B07A2C'], ['zee', 'Zeegroen met golven', '#2F7482']] },
     randje: { naam: 'Seizoensrandje', keuzes: [['uit', 'Uit', '', true], ['aan', 'Aan', '']] },
     achtergrond: { naam: 'Landschap', keuzes: [['eigen', 'Tuin', '#BFE3B4', true], ['polder', 'Polder', '#A9CFA0'], ['duinen', 'Duinen', '#EAD9B0'], ['bos', 'Bos', '#8DB48A'], ['heide', 'Heide', '#B99AC0']] },
     achtergrondUitleg: 'Een ander landschap verandert de lucht en de tuin. Je bankje, je dagboek en je plantjes blijven waar ze zijn.',

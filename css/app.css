@@ -282,7 +282,7 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 [data-lijst=hout] .bladzijde .foto,[data-lijst=goud] .bladzijde .foto{box-shadow:inset 0 0 0 1px rgba(60,40,10,.25),0 4px 12px rgba(70,55,30,.25)}
 [data-lijst=instant] .bladzijde .foto{border-width:8px 8px 30px;border-radius:2px}
 [data-lijst=instant] .fotos img{border-width:4px 4px 14px;border-radius:2px}
-[data-omslag=blauw]{--kaft:#2F4A6B}[data-omslag=groen]{--kaft:#3F6B4F}[data-omslag=oker]{--kaft:#A9772B}
+[data-omslag=blauw]{--kaft:#2F3566}[data-omslag=groen]{--kaft:#3F6B4F}[data-omslag=oker]{--kaft:#A9772B}[data-omslag=sier]{--kaft:#A8472C}[data-omslag=roze]{--kaft:#A8566A}[data-omslag=zee]{--kaft:#2F7482}
 .terugkaart{flex-shrink:0;display:flex;gap:12px;align-items:center;padding:12px;border:0;border-radius:18px;background:#fff;text-align:left;box-shadow:0 2px 8px rgba(90,70,40,.12)}
 .terugkaart img{width:84px;height:84px;object-fit:cover;border-radius:10px;flex-shrink:0}
 .terugkaart span{display:flex;flex-direction:column;gap:3px;min-width:0}
@@ -299,6 +299,7 @@ textarea{padding:12px 14px;font-size:var(--tekst);line-height:1.4;resize:none}
 .stickervel{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .stickervel>*{aspect-ratio:1;min-width:0}
 [data-rol=sticker] .stickervel{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.keuze.staal img.boekje{width:52px;height:50px;object-fit:contain;flex-shrink:0}
 .keuze.staal i.plaatje{width:48px;height:48px;border-radius:12px;background-size:210%;background-position:28% 72%}
 .setknop{margin-top:4px}
 .setkop{display:flex;align-items:baseline;gap:10px;margin-top:6px;font-size:15px;font-weight:700;color:var(--bruin)}

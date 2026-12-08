@@ -299,6 +299,8 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     await page.getByRole('button', { name: /^Blauw/ }).first().click();
     await page.getByRole('button', { name: /^Hout/ }).click();
     await page.getByRole('button', { name: /^Groen/ }).last().click();
+    ok('winkeltje: zeven omslagen met een plaatje', await page.locator('[data-rol=winkel] img.boekje').count() === 7);
+    ok('winkeltje: het dagboek op het bankje krijgt de gekozen omslag', (await page.locator('#boek img').getAttribute('src')).endsWith('dagboek-groen.png'));
     // Een ander landschap: lucht en tuin wisselen, ook 's nachts
     await page.getByRole('button', { name: /^Polder/ }).click();
     ok('winkeltje: polder als landschap', await page.locator('#wereld').evaluate((w) => { const u = [...w.querySelectorAll('img.tegel')].map((i) => i.getAttribute('src')).join(' '); return ['lucht-polder.jpg', 'lucht-polder-nacht.jpg', 'tuin-polder.jpg', 'tuin-polder-nacht.jpg'].every((n) => u.includes(n)); }));
