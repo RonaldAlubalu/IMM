@@ -723,7 +723,7 @@
     tekenVast();
     zet(el.onder, [S.open && laagWolk(vers), S.opgegraven && laagOpgegraven(vers)], vers);
     tekenDagboek(vers);
-    zet(el.boven, [S.stap === 'kies' && laagKies(vers), S.stap === 'bewaar' && laagBewaar(vers), S.stap === 'bordje' && laagBordje(vers), S.bewerk && laagBewerk(vers), S.menu && laagMenu(vers), S.winkel && laagWinkel(vers), S.sticker && laagSticker(vers), S.landProef && laagLandProef(vers), S.adem && laagAdem(vers), S.pad && laagPad(vers), S.info === 'hulp' && laagHulp(vers), S.info === 'privacy' && laagPrivacy(vers), P.welkom && !S.info && laagWelkom()], vers);
+    zet(el.boven, [S.stap === 'kies' && laagKies(vers), S.stap === 'bewaar' && laagBewaar(vers), S.stap === 'bordje' && laagBordje(vers), S.bewerk && laagBewerk(vers), S.menu && laagMenu(vers), S.winkel && laagWinkel(vers), S.mening && laagMening(vers), S.sticker && laagSticker(vers), S.landProef && laagLandProef(vers), S.adem && laagAdem(vers), S.pad && laagPad(vers), S.info === 'hulp' && laagHulp(vers), S.info === 'privacy' && laagPrivacy(vers), P.welkom && !S.info && laagWelkom()], vers);
   }
   function tekenVast() {
     el.muntTal.textContent = P.munten;
@@ -1454,6 +1454,7 @@
       h('div', { class: 'twee' }, T.weer.keuzes.map(function (w) {
         return h('button', { class: 'weerknop' + (S.weer === w.soort ? ' gekozen' : ''), 'aria-pressed': S.weer === w.soort ? 'true' : 'false', onclick: function () { beginWeer(w.soort); } }, w.naam, h('small', null, w.uitleg));
       })),
+      rij(T.test.knop, T.test.knopUitleg, '›', function () { G.fx('tik'); S.menu = false; S.mening = { tekst: '' }; teken(true); }),
       rij(T.adem.knop, T.adem.hint, '›', beginAdem),
       rij(T.winkel.titel, T.winkel.kort, '›', function () { G.fx('tik'); S.menu = false; S.winkel = true; teken(true); }),
       h('span', { class: 'kopje' }, T.menu.instellingen),
@@ -1585,12 +1586,34 @@
       h('p', { class: 'lopend' }, T.privacy.intro),
       T.privacy.blokken.map(function (b) { return h('div', { class: 'kaart', style: 'flex-shrink:0' }, h('strong', null, b[0]), h('span', { class: 'lopend' }, b[1])); }));
   }
+  /* Testversie: een reactie schrijven en zelf versturen (deelmenu van het toestel, anders een e-mail) */
+  function laagMening(vers) {
+    var dicht = function () { S.mening = null; teken(); };
+    var stuur = function () {
+      var t = (document.getElementById('mening').value || '').trim();
+      if (!t) { bericht(T.test.leeg); return; }
+      G.fx('tik');
+      var klaar = function () { dicht(); };
+      if (navigator.share) navigator.share({ title: T.test.onderwerp, text: T.test.onderwerp + '\n\n' + t }).then(klaar, function () {});
+      else { location.href = 'mailto:' + T.test.mail + '?subject=' + encodeURIComponent(T.test.onderwerp) + '&body=' + encodeURIComponent(t); klaar(); }
+    };
+    var veld = h('textarea', { id: 'mening', rows: '6', placeholder: T.test.plek, 'aria-label': T.test.veld, oninput: function () { S.mening.tekst = this.value; } });
+    veld.value = S.mening.tekst || '';
+    return h('div', { class: 'laag blad' + (vers ? ' nieuw' : ''), 'data-rol': 'mening', style: 'gap:10px', role: 'dialog', 'aria-modal': 'true' },
+      kop(T.test.titel, T.vast.sluiten, dicht),
+      h('p', { class: 'uitleg' }, T.test.uitleg),
+      h('ul', { class: 'testvragen' }, T.test.vragen.map(function (x) { return h('li', null, x); })),
+      veld,
+      h('button', { class: 'groteknop groen', style: 'min-height:52px;font-size:17px', onclick: stuur }, T.test.verstuur),
+      h('p', { class: 'klein' }, T.test.verstuurUitleg));
+  }
   function laagWelkom() {
     return h('div', { id: 'welkom', class: 'laag', role: 'dialog', 'aria-modal': 'true' },
       h('div', { class: 'vel' },
         h('h1', { class: 'titel', style: 'font-size:28px' }, T.welkom.titel),
         h('p', { class: 'lopend' }, T.welkom.een),
         h('p', { class: 'lopend' }, T.welkom.twee),
+        h('div', { class: 'kaart zand testkaart' }, h('strong', null, T.test.kop), h('ul', null, T.test.punten.map(function (x) { return h('li', null, x); }))),
         h('button', { class: 'groteknop warm', onclick: function () { P.welkom = false; bewaar(); teken(); if (wachtBericht) { bericht(wachtBericht); wachtBericht = ''; } } }, T.welkom.begrepen),
         h('button', { class: 'groteknop licht', style: 'min-height:52px;font-size:17px;border-color:var(--lei)', onclick: function () { S.info = 'hulp'; teken(true); } }, T.welkom.hulplijnen),
         h('button', { class: 'meld', style: 'color:var(--lei);font-size:16px', onclick: function () { S.info = 'privacy'; teken(true); } }, T.welkom.gegevens)));

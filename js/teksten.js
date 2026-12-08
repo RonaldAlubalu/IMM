@@ -470,6 +470,19 @@ window.TEKST = {
       ['Jij houdt de regie', 'Je kunt alles inzien, downloaden en voorgoed verwijderen.']
     ]
   },
+  // Testversie: de melding bij het welkom en de knop voor een reactie. Het adres mag leeg blijven; dan kiest de tester zelf hoe het bericht verstuurd wordt.
+  test: {
+    kop: 'Dit is een testversie',
+    punten: ['Alles wat je invult blijft op dit toestel. Er gaat niets naar een server.', 'Het winkeltje is gratis; inloggen en delen met anderen werken nog niet echt.', 'Wis je de gegevens van je browser, dan is je dagboek weg.'],
+    knop: 'Vertel wat je ervan vindt', knopUitleg: 'Je helpt mee de app beter te maken',
+    titel: 'Wat vind je ervan?',
+    uitleg: 'Schrijf gerust kort op wat je opviel. Deze vragen helpen je op weg:',
+    vragen: ['Wat vond je fijn?', 'Wat begreep je niet meteen?', 'Wat miste je?', 'Zou je de app gebruiken? Waarom wel of niet?'],
+    veld: 'Jouw reactie', plek: 'Typ hier…',
+    verstuur: 'Versturen', verstuurUitleg: 'Je kiest daarna zelf hoe je het bericht stuurt, bijvoorbeeld met WhatsApp of e-mail. Er wordt niets vanzelf verstuurd.',
+    onderwerp: 'In My Memory: mijn reactie op de testversie', mail: '',
+    leeg: 'Schrijf eerst iets op.'
+  },
   welkom: {
     titel: 'Welkom',
     een: 'Een rustige plek voor je herinneringen en gedachten.',

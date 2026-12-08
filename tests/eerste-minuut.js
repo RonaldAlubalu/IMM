@@ -27,6 +27,7 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
 
     // Eerste start: de melding over hulp
     ok('welkom met hulpmelding', await tekst('geen vervanging van professionele hulp').isVisible());
+    ok('welkom: melding dat dit een testversie is', await tekst('Dit is een testversie').isVisible() && await page.locator('#welkom .groteknop.warm').evaluate((b) => b.getBoundingClientRect().bottom <= innerHeight));
     await foto('0-welkom');
     await page.getByRole('button', { name: 'Ik begrijp het' }).click();
 
@@ -293,6 +294,17 @@ const ok = (wat, goed) => { console.log((goed ? 'goed  ' : 'FOUT  ') + wat); if 
     ok('vraag: nog iets vertellen opent het schrijfvel met de vraag', await page.locator('[data-rol=kies], .vel').getByText('Wat was je eerste fiets?').first().isVisible());
     await page.getByRole('button', { name: 'Annuleren' }).click();
     await page.getByRole('button', { name: 'Sluiten' }).click();
+    // Testversie: een reactie schrijven; er wordt niets vanzelf verstuurd
+    await page.getByRole('button', { name: 'Menu en account' }).click();
+    await page.getByRole('button', { name: /^Vertel wat je ervan vindt/ }).click();
+    await page.getByRole('button', { name: 'Versturen' }).click();
+    ok('reactie: leeg versturen kan niet', await page.locator('[data-rol=mening]').count() === 1);
+    await page.locator('#mening').fill('Fijn rustig. De wolken begreep ik niet meteen.');
+    await foto('9-reactie');
+    await page.evaluate(() => { window.__gedeeld = ''; navigator.share = (d) => { window.__gedeeld = d.text; return Promise.resolve(); }; });
+    await page.getByRole('button', { name: 'Versturen' }).click();
+    await page.waitForTimeout(200);
+    ok('reactie: gaat naar het deelmenu van het toestel', await page.evaluate(() => window.__gedeeld.includes('De wolken begreep ik niet meteen')) && await page.locator('[data-rol=mening]').count() === 0);
     // Winkeltje: papier en omslag kiezen, en een sticker plakken
     await page.getByRole('button', { name: 'Menu en account' }).click();
     await page.getByRole('button', { name: /^Winkeltje/ }).click();
