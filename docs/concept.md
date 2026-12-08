@@ -522,6 +522,27 @@ Open vragen voor de eigenaar:
 - Een tweede toestel toevoegen: via de herstelcode, of door het te bevestigen op het eerste toestel?
 - Overlijden: kan iemand de herstelcode aan een naaste nalaten?
 
+## Inspiratie uit Day One
+
+Beoordeling van 8 december 2026, op verzoek van de eigenaar; kiezen volgt nog. Day One is een bekende dagboek-app. Wat zij vragen en bieden (opgezocht op 8 december 2026): gratis basis, Silver voor $ 49,99 per jaar en Gold voor $ 74,99 per jaar, met een gratis proefmaand en geen maandabonnement.
+
+| Idee | Hebben wij het al? | Oordeel |
+| --- | --- | --- |
+| "Op deze dag": een herinnering van dezelfde datum uit eerdere jaren | Ja: "Vandaag in jouw leven" in de Terugblik, en speciale dagen die elk jaar terug kunnen komen (standaard uit) | Niets toevoegen. Bewust rustiger dan Day One: niet iedereen wil ongevraagd herinnerd worden |
+| Schrijfvragen | Ja: de Vragen in het dagboek, en seintjes die standaard uit staan | Niets toevoegen |
+| Sjablonen voor bladzijden | Ja: vijf sjablonen, gratis | Niets toevoegen |
+| Stemopnames uitschrijven naar tekst | Ja: de telefoon doet het zelf, gratis. Bij Day One is dit betaald | Niets toevoegen; dit is bij ons een pluspunt |
+| Alles kunnen exporteren | Deels: een versleuteld bestand en de sobere pdf, beide gratis | Overwegen: ook een gewoon tekstbestand, leesbaar zonder de app. Klein werk, geeft vertrouwen |
+| Korting op gedrukte boeken voor abonnees (25% bij Silver, 35% bij Gold) | Besloten dat er korting komt; hoogte nog open, ons voorstel was 15% | Overwegen: 20 tot 25%, als de drukprijs dat toelaat. De markt is dit gewend |
+| Gratis proefmaand van het abonnement | Nee | Overwegen: past goed, mits het vanzelf stopt en nooit stil overgaat in betalen zonder duidelijke melding |
+| Meer toestellen tegelijk, alleen betaald | Open vraag bij Beveiliging ("tweede toestel") | Bij die vraag meenemen. Past in het abonnement, omdat het de server belast |
+| Gratis maar één foto per bladzijde, betaald meer | Nee: bij ons drie foto's per bladzijde voor iedereen | Niet doen. Een foto bij een herinnering is geen luxe |
+| AI die samenvat, titels voorstelt of met je praat over je dagboek (Gold) | Nee | Niet doen. Botst met het besluit dat tekst uit het dagboek nooit naar een andere partij gaat |
+
+Over de prijs: ons rekenvoorbeeld van € 12 per jaar, en de € 15 die de eigenaar noemde, liggen ver onder Day One. Met back-up, grote foto's, afdrukken in eigen opmaak en boekkorting is € 20 tot € 25 per jaar goed te verdedigen; € 15 is vooral een lage drempel. Nog geen besluit.
+
+Bronnen: [Day One, prijzen en functies](https://dayoneapp.com/guides/premium-subscription/day-one-pricing-features-guide/), [Day One, abonnement kiezen](https://dayoneapp.com/premium), [9to5Mac over het Gold-abonnement](https://9to5mac.com/2026/04/08/day-one-journaling-app-introduces-gold-plan-with-ai-summaries-and-daily-chat/)
+
 ## Techniek van de echte app
 
 Voorstel van 8 december 2026, nog geen besluit. De demo heeft geen server en schaalt daardoor vanzelf; de code van de demo wordt voor de echte app opnieuw opgezet. Dit hoofdstuk beschrijft waar we bij het bouwen rekening mee houden, zodat de app van honderd naar honderdduizend gebruikers kan groeien zonder opnieuw te beginnen.
