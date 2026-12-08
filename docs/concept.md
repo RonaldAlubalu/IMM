@@ -511,7 +511,13 @@ Voorstel van 8 december 2026, nog geen besluit. De demo heeft geen server en sch
 Besluit eigenaar, 8 december 2026: foto's hoeven niet op volledig formaat. Verkleinen en comprimeren is gebruikelijk en gebeurt op het toestel, vóór het versleutelen en versturen.
 
 - Een foto wordt verkleind (de demo doet dit al: langste zijde 900 beeldpunten) en als gecomprimeerd bestand bewaard. Dat scheelt ongeveer een factor tien tot twintig ten opzichte van de foto uit de camera.
-- Voor het gedrukte boek is meer scherpte nodig. Voorstel: een grotere versie alleen bewaren voor wie een boek wil kunnen bestellen, of die pas vragen bij het bestellen. Nog te beslissen.
+- Besluit eigenaar (8 december 2026): een foto blijft goed genoeg bewaard om af te drukken, maar met grenzen. Er komt een maximum aan de bestandsgrootte en een controle voor het afdrukken.
+- Voorstel voor de uitwerking, getallen nog te bevestigen (inschattingen, niet gemeten):
+  - Twee versies per foto, zoals bedrijven voor fotoboeken doen: een kleine voor het scherm (langste zijde 900 beeldpunten, ongeveer 0,1 tot 0,2 MB) en een drukversie (langste zijde hooguit 2400 beeldpunten, hooguit ongeveer 1,5 MB).
+  - 2400 beeldpunten is scherp tot ongeveer 20 cm breed in druk (300 beeldpunten per inch). Dat is genoeg voor een hele bladzijde in een gewoon boekformaat.
+  - Een grotere foto wordt op het toestel teruggebracht tot die grens; het origineel uit de camera gaat nooit naar de server.
+  - Controle bij het boek: is een foto te klein voor de gekozen plek, dan staat er een rustige melding bij ("deze foto wordt in druk niet scherp") en kun je hem kleiner plaatsen of toch zo laten.
+  - De drukversie telt mee in de opslag van de back-up van foto's (het betaalde deel).
 - Stemopnames worden in een zuinig spraakformaat bewaard, niet als muziekkwaliteit.
 - De profielfoto is een klein vierkant plaatje.
 - Per bladzijde blijft het aantal foto's beperkt (nu drie), zoals in een fotoboek.
@@ -551,7 +557,7 @@ Eis van de eigenaar (8 december 2026): de app moet zonder problemen weg kunnen b
 - Waar foto's en stemopnames komen te staan als de schijf van de VPS te klein wordt.
 - Wanneer het geheugen van de VPS omhoog moet (inschatting, niet gemeten: 1 GB is genoeg voor een test en de eerste honderden gebruikers; het geheugen wordt eerder te klein dan de opslag).
 - Echte app voor de telefoon, of eerst een web-app die je op je beginscherm zet.
-- Of er een grotere fotoversie voor het boek bewaard wordt, en voor wie.
+- De precieze grenzen voor de drukversie van een foto (voorstel: 2400 beeldpunten, 1,5 MB) en of iedereen die krijgt of alleen wie de foto-back-up heeft.
 - Hoe lang een stemopname maximaal mag duren.
 
 ## Geen vervanging van hulp
@@ -711,6 +717,7 @@ Wolkjes worden automatisch vertaald naar de taal van de lezer, zodat gedachten u
 - Techniek en groei (8 december 2026): er is een hoofdstuk "Techniek van de echte app" als voorstel. Besluit eigenaar: foto's worden op het toestel verkleind en gecomprimeerd, niet op volledig formaat bewaard.
 - Server (8 december 2026, besluit eigenaar): deze app krijgt een eigen VPS bij TransIP. Alle diensten staan altijd op een aparte server.
 - Verhuisbaar (8 december 2026, eis eigenaar): de app moet zonder problemen naar een andere hostingpartij kunnen. Uitwerking in "Techniek van de echte app", onder "Makkelijk te verhuizen".
+- Foto's voor druk (8 december 2026, besluit eigenaar): een foto blijft goed genoeg bewaard om af te drukken, met een maximum aan bestandsgrootte en een controle bij het afdrukken. Uitwerking als voorstel in "Techniek van de echte app".
 - Idee van de eigenaar (8 december 2026, nog niet besloten): met een abonnement is alles in het winkeltje open. Aandachtspunten: wat je los hebt gekocht blijft altijd van jou; stopt het abonnement, dan blijft je dagboek zoals het is, maar kun je geen nieuwe extra's meer kiezen; setjes die al gekozen of geplakt zijn verdwijnen nooit van een bladzijde.
 - Bladzijden in het dagboek (5 december 2026): vijf sjablonen (Verhaal, Foto groot, Plakboek, Brief, Speciale dag). Het dagboek kiest zelf wat past; bij Wijzigen kun je het omzetten. De bladzijde heeft een zachte papierstructuur.
 - Ademmoment (5 december 2026): zit nu al in de demo. Een wolkje ademt met zachte golven; het start via de zon of de maan en via het menu, waar ook de hint staat. Eén regel uitleg vervaagt na een paar tellen; verder zonder tekst of stem.
