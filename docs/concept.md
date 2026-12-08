@@ -538,7 +538,8 @@ Besluit eigenaar, 8 december 2026: foto's hoeven niet op volledig formaat. Verkl
 - Besluit eigenaar (8 december 2026): foto's in hogere kwaliteit, voor dubbele bladzijden of een groot boekformaat, horen bij het jaarabonnement. Er komt geen losse, eenmalige betaling voor: dan zou iemand betalen en toch de kleine foto's hebben, want het origineel wordt niet bewaard. Dat is niet eerlijk.
   - De app meldt dit duidelijk, bij het afsluiten van het abonnement en bij het maken van een boek: "Grote foto's voor afdrukken zijn er alleen voor foto's die je toevoegt nadat je het abonnement hebt afgesloten."
   - Eerdere foto's blijven op de gewone grootte, tenzij iemand ze opnieuw kiest.
-  - Nog uit te werken: hoe hoog de grens ligt (voorstel: 4000 beeldpunten, ongeveer 4 MB, niet gemeten) en wat er met de grote versies gebeurt als het abonnement stopt.
+  - Besluit eigenaar (8 december 2026): stopt het abonnement, dan blijven de grote foto's nog drie maanden bewaard. Daarna worden ze verwijderd en blijft de gewone versie over. De app meldt dit bij het opzeggen en nog een keer kort voor het einde van die drie maanden, zodat iemand nog een boek kan bestellen of opnieuw kan instappen.
+  - Nog uit te werken: hoe hoog de grens ligt (voorstel: 4000 beeldpunten, ongeveer 4 MB, niet gemeten).
 - Idee van de eigenaar (8 december 2026), overgenomen in het voorstel: de kleine versie staat bij de app-server en wordt in de app getoond; de grote drukversie staat apart in bestandsopslag met de S3-standaard, bij een andere dienst. Gevolgen:
   - De app blijft snel en de schijf van de VPS raakt niet vol; de grote bestanden worden alleen opgehaald voor een boek of een export.
   - Beide versies zijn op het toestel versleuteld, dus ook de opslagdienst kan de foto's niet bekijken.
@@ -584,7 +585,6 @@ Eis van de eigenaar (8 december 2026): de app moet zonder problemen weg kunnen b
 - Wanneer het geheugen van de VPS omhoog moet (inschatting, niet gemeten: 1 GB is genoeg voor een test en de eerste honderden gebruikers; het geheugen wordt eerder te klein dan de opslag).
 - Echte app voor de telefoon, of eerst een web-app die je op je beginscherm zet.
 - Of iedereen de gewone drukversie krijgt of alleen wie de foto-back-up heeft.
-- Wat er met de grote foto's gebeurt als het jaarabonnement stopt.
 - Hoe lang een stemopname maximaal mag duren.
 
 ## Geen vervanging van hulp
